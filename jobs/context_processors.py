@@ -44,7 +44,7 @@ def site_ads(request):
         'ads_by_type': by_type,
         'pending_ad_posts': pending_ad_posts,
         'pending_tuition_profiles': pending_tuition_profiles,
-        'feature_catalog': FEATURES if request.path == '/' else [],
-        'feature_query': request.GET.get('feature', '').strip() if request.path == '/' else '',
-        'feature_matches': search_features(request.GET.get('feature', '')) if request.path == '/' else [],
+        'feature_catalog': FEATURES if request.path in {'/', '/explore/'} else [],
+        'feature_query': request.GET.get('feature', '').strip() if request.path in {'/', '/explore/'} else '',
+        'feature_matches': search_features(request.GET.get('feature', '')) if request.path in {'/', '/explore/'} else [],
     }

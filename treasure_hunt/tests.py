@@ -438,7 +438,7 @@ class TreasureHuntTests(TestCase):
 
     def test_home_bottom_navigation_omits_health(self):
         import re
-        response = self.client.get('/')
+        response = self.client.get('/explore/')
         nav = re.search(r'<nav class="opc-bottom-nav".*?</nav>', response.content.decode(), re.S).group()
         self.assertNotIn('/health/', nav)
         self.assertIn('/flicks/', nav)
@@ -616,7 +616,8 @@ class TreasureHuntTests(TestCase):
 
     def test_treasure_feature_link_preserves_existing_homepage(self):
         self.client.logout()
-        response = self.client.get(reverse('home'))
+        self.assertRedirects(self.client.get(reverse('home')), self.url('index'))
+        response = self.client.get(reverse('explore'))
         self.assertContains(response, 'Everything nearby.')
         self.assertContains(response, 'href="/treasure-hunt/"')
         response = self.client.get(self.url('index'))
@@ -633,7 +634,7 @@ class TreasureHuntTests(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.context['total_points'], 10)
         self.assertEqual([row.pk for row in response.context['entries']], [entry.pk])
-        self.assertContains(response, 'href="/#all-features"')
+        self.assertContains(response, 'href="/explore/#all-features"')
         self.assertContains(response, '<span>Flick</span>')
         self.client.logout()
         self.assertEqual(self.client.get(self.url('points')).status_code, 302)

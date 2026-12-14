@@ -1,4 +1,4 @@
-from django.views.generic import TemplateView
+from django.views.generic import TemplateView, RedirectView
 from django.contrib import admin
 from django.urls import path, include
 from django.views.i18n import set_language
@@ -43,7 +43,8 @@ urlpatterns = [
     path('news/', include('newsdesk.urls')),
     path('network/', include('portal.network_urls')),
     path('admin/',                  admin.site.urls),
-    path('',                        views.home,               name='home'),
+    path('', RedirectView.as_view(pattern_name='treasure_hunt:index', permanent=False), name='home'),
+    path('explore/', views.home, name='explore'),
     path('favicon.ico',             views.favicon,            name='favicon'),
     path('api/pincode/<str:pin>/',  postal_areas.pincode_lookup, name='api_pincode_lookup'),
 

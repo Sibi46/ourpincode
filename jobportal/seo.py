@@ -68,7 +68,7 @@ def metadata(request):
         'canonical': origin() + request.path, 'indexable': False, 'type': 'website',
         'image': origin() + '/static/images/ourpincod.jpeg',
     }
-    if name == 'home':
+    if name in {'home', 'explore'}:
         data.update(title='Selaiyur 600073 Jobs, Shops & Offers | OURPINCODE',
                     description='Discover local shops, businesses, jobs and offers in Selaiyur, pincode 600073. Connect with your neighbourhood on OURPINCODE.', indexable=True)
     elif name == 'job_list':
@@ -109,7 +109,7 @@ def metadata(request):
         data['indexable'] = False
     data['robots'] = 'index,follow' if data['indexable'] else 'noindex,follow'
     nodes = []
-    if name == 'home':
+    if name in {'home', 'explore'}:
         graph = {'@context': 'https://schema.org', '@graph': [
             {'@type': 'Organization', '@id': origin() + '/#organization', 'name': 'OURPINCODE', 'url': origin() + '/', 'logo': data['image']},
             {'@type': 'WebSite', '@id': origin() + '/#website', 'name': 'OURPINCODE', 'url': origin() + '/', 'publisher': {'@id': origin() + '/#organization'}},
@@ -181,7 +181,7 @@ class CanonicalSitemap(Sitemap):
 
 class PublicPagesSitemap(CanonicalSitemap):
     def items(self):
-        pages = ['home']
+        pages = ['explore']
         if public_jobs().exists():
             pages.append('job_list')
         if public_businesses().exists():

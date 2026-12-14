@@ -44,7 +44,7 @@ class SEOTests(TestCase):
         paths = []
         for section in ['pages', 'jobs', 'businesses', 'news']:
             paths.extend(self.locations(self.client.get(f'/sitemaps/{section}.xml')))
-        self.assertIn('https://ourpincode.com/', paths)
+        self.assertIn('https://ourpincode.com/explore/', paths)
         self.assertIn(f'https://ourpincode.com/jobs/{self.job.pk}/', paths)
         self.assertIn(f'https://ourpincode.com/business/{self.business.company_id}/', paths)
         for forbidden in ['/admin/', '/login/', '/network/', '/api/', '/coupons/', '/news/birthday/']:
@@ -73,9 +73,9 @@ class SEOTests(TestCase):
         self.assertNotIn('https://ourpincode.com/jobs/', self.locations(self.client.get('/sitemaps/pages.xml')))
 
     def test_home_metadata_and_json_ld(self):
-        response = self.client.get('/', HTTP_USER_AGENT='Googlebot')
+        response = self.client.get('/explore/', HTTP_USER_AGENT='Googlebot')
         self.assertContains(response, '<title>Selaiyur 600073 Jobs, Shops &amp; Offers | OURPINCODE</title>', html=True)
-        self.assertContains(response, '<link rel="canonical" href="https://ourpincode.com/">', html=True)
+        self.assertContains(response, '<link rel="canonical" href="https://ourpincode.com/explore/">', html=True)
         self.assertContains(response, 'content="index,follow"')
         self.assertNotIn('X-Robots-Tag', response)
         self.assertContains(response, 'property="og:title"')
@@ -87,7 +87,7 @@ class SEOTests(TestCase):
 
     def test_unique_public_metadata(self):
         titles = []
-        for path in ['/', '/jobs/', '/businesses/', f'/jobs/{self.job.pk}/', f'/business/{self.business.company_id}/']:
+        for path in ['/explore/', '/jobs/', '/businesses/', f'/jobs/{self.job.pk}/', f'/business/{self.business.company_id}/']:
             response = self.client.get(path)
             self.assertEqual(response.status_code, 200)
             self.assertContains(response, 'content="index,follow"')
@@ -131,8 +131,8 @@ class SEOTests(TestCase):
                 self.assertIn('noindex', response['X-Robots-Tag'])
 
     def test_tracking_urls_consolidate_without_noindex(self):
-        response = self.client.get('/?utm_source=test')
-        self.assertContains(response, 'href="https://ourpincode.com/"')
+        response = self.client.get('/explore/?utm_source=test')
+        self.assertContains(response, 'href="https://ourpincode.com/explore/"')
         self.assertNotIn('X-Robots-Tag', response)
 
     def test_www_redirect_preserves_path_and_query(self):
