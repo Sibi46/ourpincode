@@ -1,10 +1,12 @@
 from django.urls import path
 from . import views
-from . import workflow
+from . import workflow, onboarding
 
 app_name = 'treasure_hunt'
 urlpatterns = [
     path('', views.index, name='index'),
+    path('account/', onboarding.account, name='account'),
+    path('shop-owner/register/', onboarding.register_shop, name='register_shop'),
     path('points/', views.my_points, name='points'),
     path('shop-owner/', workflow.owner_submit, name='owner_submit'),
     path('shop-owner/approval-notice/', workflow.approval_notice, name='approval_notice'),

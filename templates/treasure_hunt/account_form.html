@@ -1,0 +1,14 @@
+{% load static %}<style>[data-hunt-account-form] [hidden]{display:none!important}[data-account-popup] [data-account-close]{float:right;width:auto;display:inline-flex;min-height:36px;padding:6px 12px;margin:0 0 10px}[data-account-popup] h2{clear:both}[data-hunt-account-form] button[type=submit]{width:100%}</style>
+<h2 id="hunt-account-title">Create your account</h2><p data-account-description>Create an account first, then continue.</p>
+<form method="post" action="{% url 'treasure_hunt:account' %}" data-hunt-account-form>
+{% csrf_token %}{{ account_form.intent }}{{ account_form.non_field_errors }}
+<p>{{ account_form.mode.label_tag }}{{ account_form.mode }}</p>
+<div data-account-create-field><p>{{ account_form.name.label_tag }}{{ account_form.name }}{{ account_form.name.errors }}</p></div>
+<p>{{ account_form.phone.label_tag }}{{ account_form.phone }}{{ account_form.phone.errors }}</p>
+<p>{{ account_form.password.label_tag }}{{ account_form.password }}{{ account_form.password.errors }}</p>
+<div data-account-create-field><p>{{ account_form.confirm_password.label_tag }}{{ account_form.confirm_password }}{{ account_form.confirm_password.errors }}</p></div>
+<p class="th-error" data-account-error role="alert" hidden></p>
+<p class="th-small">Your account is for pincode 600073. Shop registration is the next step when you choose Register as Shop.</p>
+<button type="submit" class="th-button th-primary-action" data-account-submit>Create account &amp; continue</button>
+</form>
+<script src="{% static 'js/treasure-hunt-account.js' %}?v=1" defer></script>

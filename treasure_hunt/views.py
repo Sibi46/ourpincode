@@ -62,7 +62,8 @@ def index(request):
     ) if request.user.is_authenticated else []
     if request.user.is_authenticated:
         hunts = hunts.exclude(participations__user=request.user)
-    return render(request, 'treasure_hunt/index.html', {'hunts': hunts, 'entries': entries,
+    from .onboarding import AccountForm
+    return render(request, 'treasure_hunt/index.html', {'account_form': AccountForm(initial={'intent': 'participate', 'mode': 'create'}), 'hunts': hunts, 'entries': entries,
         'manager': is_manager(request.user), 'pin_form': pin_form})
 
 
