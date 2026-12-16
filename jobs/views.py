@@ -430,6 +430,13 @@ def login_view(request):
         raw_next, allowed_hosts={request.get_host()}, require_https=request.is_secure()
     ) else ''
 
+    hunt_signup_url = ''
+    if next_url.startswith('/treasure-hunt/'):
+        from urllib.parse import urlsplit, parse_qs
+        account_intent = parse_qs(urlsplit(next_url).query).get('intent', [''])[0]
+        intent = 'shop' if '/shop-owner/' in next_url or account_intent == 'shop' else 'participate'
+        hunt_signup_url = '/treasure-hunt/account/?intent=' + intent
+
     if request.user.is_authenticated:
         return redirect(next_url or 'dashboard')
 
@@ -437,7 +444,7 @@ def login_view(request):
         username = request.POST.get('username', '').strip()
         password = request.POST.get('password', '')
         user = authenticate(request, username=username, password=password)
-        if user:
+        if user and user.is_active:
             login(request, user)
             if request.headers.get('X-Requested-With') == 'XMLHttpRequest':
                 from django.http import JsonResponse as _JR
@@ -455,13 +462,13 @@ def login_view(request):
                 from django.http import JsonResponse as _JR
                 return _JR({'success': False, 'error': error_msg, 'not_registered': True})
             messages.error(request, error_msg)
-            return render(request, 'login.html', {'next': next_url, 'not_registered': True, 'tried_username': username})
+            return render(request, 'login.html', {'hunt_signup_url': hunt_signup_url, 'next': next_url, 'not_registered': True, 'tried_username': username})
         if request.headers.get('X-Requested-With') == 'XMLHttpRequest':
             from django.http import JsonResponse as _JR
             return _JR({'success': False, 'error': 'Invalid phone/email or password.'})
         messages.error(request, 'Invalid phone/email or password.')
 
-    return render(request, 'login.html', {'next': next_url})
+    return render(request, 'login.html', {'hunt_signup_url': hunt_signup_url, 'next': next_url})
 
 
 def logout_view(request):

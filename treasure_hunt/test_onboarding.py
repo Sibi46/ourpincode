@@ -34,9 +34,12 @@ class HuntOnboardingTests(TestCase):
 
     def test_anonymous_buttons_open_account_flow_and_shop_requires_login(self):
         response = self.client.get(reverse('treasure_hunt:index'))
-        self.assertContains(response, 'data-hunt-account="shop"')
-        self.assertContains(response, 'data-hunt-account="participate"')
-        self.assertContains(response, 'data-account-popup')
+        self.assertContains(response, '/treasure-hunt/account/?intent=shop')
+        self.assertContains(response, '/treasure-hunt/account/?intent=participate')
+        self.assertNotContains(response, 'data-account-popup')
+        page = self.client.get(self.url + '?intent=shop')
+        self.assertContains(page, 'reg-card hunt-legacy-account')
+        self.assertContains(page, 'next=/treasure-hunt/shop-owner/register/')
         self.assertEqual(self.client.get(self.shop_url).status_code, 302)
         self.assertFalse(CompanyProfile.objects.exists())
 
@@ -154,3 +157,13 @@ class HuntOnboardingTests(TestCase):
         self.assertEqual(self.send_code().status_code, 429)
         secure = Client(enforce_csrf_checks=True)
         self.assertEqual(secure.post(reverse('treasure_hunt:send_signup_otp'), {'phone': '9876543201'}).status_code, 403)
+
+
+    def test_old_sign_in_keeps_shop_signup_link_and_blocks_inactive_account(self):
+        url = reverse('login') + '?next=' + self.shop_url
+        response = self.client.get(url)
+        self.assertTemplateUsed(response, 'login.html')
+        self.assertContains(response, '/treasure-hunt/account/?intent=shop')
+        user = User.objects.create_user('inactive-owner', phone='9876543201', password='ExistingPass', is_active=False)
+        self.client.post(url, {'username': user.phone, 'password': 'ExistingPass'})
+        self.assertNotIn('_auth_user_id', self.client.session)

@@ -2,7 +2,7 @@
 <h2 id="hunt-account-title">Create your account</h2><p data-account-description>Create an account first, then continue.</p>
 <form method="post" action="{% url 'treasure_hunt:account' %}" data-hunt-account-form data-otp-send-url="{% url 'treasure_hunt:send_signup_otp' %}">
 {% csrf_token %}{{ account_form.intent }}{{ account_form.non_field_errors }}
-<p>{{ account_form.mode.label_tag }}{{ account_form.mode }}</p>
+{% if legacy_account_ui %}<input type="hidden" name="mode" value="create"><p>Already have an account? <a href="{% url 'login' %}?next={{ account_next|urlencode }}">Sign in</a></p>{% else %}<p>{{ account_form.mode.label_tag }}{{ account_form.mode }}</p>{% endif %}
 <div data-account-create-field><p>{{ account_form.name.label_tag }}{{ account_form.name }}{{ account_form.name.errors }}</p></div>
 <p>{{ account_form.phone.label_tag }}{{ account_form.phone }}{{ account_form.phone.errors }}</p>
 <p>{{ account_form.password.label_tag }}<span class="th-password-wrap">{{ account_form.password }}<button type="button" class="th-password-eye" data-account-password="{{ account_form.password.id_for_label }}" aria-controls="{{ account_form.password.id_for_label }}" aria-label="Show password" aria-pressed="false"><i class="fas fa-eye" aria-hidden="true"></i></button></span>{{ account_form.password.errors }}</p>

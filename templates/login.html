@@ -42,13 +42,13 @@
         <div style="font-size:13px;color:#7c2d12;margin-bottom:10px">
           <strong>{{ tried_username }}</strong> is not registered yet.<br>Please create your account first.
         </div>
-        <a href="/?signup=1" style="display:inline-block;background:#0a66c2;color:#fff;font-size:14px;font-weight:700;padding:10px 28px;border-radius:10px;text-decoration:none">
+        <a href="{{ hunt_signup_url|default:'/?signup=1' }}" style="display:inline-block;background:#0a66c2;color:#fff;font-size:14px;font-weight:700;padding:10px 28px;border-radius:10px;text-decoration:none">
           📝 Register Now
         </a>
       </div>
       {% else %}
       <div style="text-align:center;margin-top:16px;font-size:14px;color:#666">
-        Don't have an account? <a href="/?signup=1" style="color:#0a66c2;font-weight:700;text-decoration:none">Create Account</a>
+        Don't have an account? <a href="{{ hunt_signup_url|default:'/?signup=1' }}" style="color:#0a66c2;font-weight:700;text-decoration:none">Create Account</a>
       </div>
       {% endif %}
     </form>

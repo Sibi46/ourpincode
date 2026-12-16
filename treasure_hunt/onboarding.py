@@ -93,7 +93,8 @@ def account(request):
         if request.headers.get('X-Requested-With') == 'XMLHttpRequest':
             return JsonResponse({'success': False, 'errors': form.errors.get_json_data()}, status=status if status != 200 else 400)
         status = status if status != 200 else 400
-    return render(request, 'treasure_hunt/account.html', {'account_form': form}, status=status)
+    return render(request, 'treasure_hunt/account.html', {'account_form': form, 'legacy_account_ui': True,
+        'account_next': destination(intent)}, status=status)
 
 
 class ShopForm(forms.Form):
