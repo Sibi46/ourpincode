@@ -7,7 +7,20 @@
   const error = form.querySelector('[data-account-error]');
   const heading = document.getElementById('hunt-account-title');
   let sending = false;
+  function setPasswordVisibility(button, visible) {
+    const input = document.getElementById(button.dataset.accountPassword);
+    if (!input) return;
+    input.type = visible ? 'text' : 'password';
+    button.setAttribute('aria-pressed', String(visible));
+    const label = input.name === 'confirm_password' ? 'confirm password' : 'password';
+    button.setAttribute('aria-label', (visible ? 'Hide ' : 'Show ') + label);
+    button.querySelector('i').className = visible ? 'fas fa-eye-slash' : 'fas fa-eye';
+  }
+  form.querySelectorAll('[data-account-password]').forEach(button => {
+    button.addEventListener('click', () => setPasswordVisibility(button, button.getAttribute('aria-pressed') !== 'true'));
+  });
   function update() {
+    form.querySelectorAll('[data-account-password]').forEach(button => setPasswordVisibility(button, false));
     const create = mode.value === 'create';
     heading.textContent = create ? 'Create your account' : 'Sign in to continue';
     form.querySelectorAll('[data-account-create-field]').forEach(el => { el.hidden = !create; });
