@@ -330,7 +330,7 @@
                     </div>
                 </div>
 
-                <form method="POST" action="/register/process/" id="employerForm" enctype="multipart/form-data"
+                <form method="POST" action="{% if hunt_shop_registration %}{% url 'treasure_hunt:register_shop' %}{% else %}/register/process/{% endif %}" id="employerForm" enctype="multipart/form-data"
                       onsubmit="injectField(this,'org_name',document.getElementById('emp-org-input').value);
                                 injectField(this,'first_name',document.getElementById('emp-owner-input').value);
                                 injectField(this,'phone',(document.getElementById('empPhone2')||document.getElementById('empPhone')).value);
@@ -387,19 +387,20 @@
 
                     <!-- ── Substep 2: Details + Password (after OTP) ── -->
                     <div id="emp-substep2" class="hidden">
+                        {% if hunt_shop_registration %}{{ form.non_field_errors }}{% for field in form %}{{ field.errors }}{% endfor %}<p style="padding:12px;background:#e7f7ed;border-radius:10px;color:#166534">Your account is ready. Name and phone are filled automatically. Complete your shop details below.</p>{% endif %}
                         <div class="form-group full">
                             <label id="emp-org-label"><i class="fas fa-building"></i> Business Name *</label>
-                            <input type="text" id="emp-org-input" name="org_name" placeholder="Enter your company name" required style="text-transform:uppercase" oninput="var s=this.selectionStart;this.value=this.value.toUpperCase();this.setSelectionRange(s,s)">
+                            <input type="text" id="emp-org-input" name="org_name" {% if hunt_shop_registration %}value="{{ form.shop_name.value|default:'' }}"{% endif %} placeholder="Enter your company name" required style="text-transform:uppercase" oninput="var s=this.selectionStart;this.value=this.value.toUpperCase();this.setSelectionRange(s,s)">
                         </div>
                         <div class="form-group full">
                             <label><i class="fas fa-user"></i> Owner Name *</label>
-                            <input type="text" id="emp-owner-input" name="owner_name" pattern="[\p{L}\p{M} ]+" title="Use letters and spaces only" data-person-name placeholder="Enter owner / contact person name" required>
+                            <input type="text" id="emp-owner-input" name="owner_name" {% if hunt_shop_registration %}value="{{ request.user.get_full_name }}" readonly{% endif %} pattern="[\p{L}\p{M} ]+" title="Use letters and spaces only" data-person-name placeholder="Enter owner / contact person name" required>
                         </div>
                         <div class="form-group full">
                             <label><i class="fab fa-whatsapp" style="color:#25D366"></i> Business Mobile Number (WhatsApp) *</label>
                             <div class="otp-input-row" style="gap:8px">
                                 <span class="country-code">+91</span>
-                                <input type="tel" id="empPhone2" name="phone" placeholder="10-digit mobile number" maxlength="10" inputmode="numeric" style="flex:1;padding:10px 12px;border:1.5px solid #dde1ea;border-radius:10px;font-size:14px;outline:none" oninput="this.value=this.value.replace(/\D/g,'').slice(0,10)">
+                                <input type="tel" id="empPhone2" name="phone" {% if hunt_shop_registration %}value="{{ request.user.phone|default:request.user.business_phone }}" readonly{% endif %} placeholder="10-digit mobile number" maxlength="10" inputmode="numeric" style="flex:1;padding:10px 12px;border:1.5px solid #dde1ea;border-radius:10px;font-size:14px;outline:none" oninput="this.value=this.value.replace(/\D/g,'').slice(0,10)">
                             </div>
                         </div>
                         <div class="form-group full">
@@ -411,7 +412,7 @@
                             <label for="emp-category">Business category</label>
                             <select id="emp-category" name="industry" aria-describedby="emp-category-help" style="width:100%;max-width:100%;box-sizing:border-box;padding:12px;border:1.5px solid #dde1ea;border-radius:10px;background:#fff;font:inherit">
                                 <option value="">Select a business category</option>
-                                {% for category in business_categories %}<option value="{{ category }}">{{ category }}</option>{% endfor %}
+                                {% for category in business_categories %}<option value="{{ category }}" {% if hunt_shop_registration and form.category.value == category %}selected{% endif %}>{{ category }}</option>{% endfor %}
                             </select>
                             <small id="emp-category-help" style="display:block;margin-top:6px;color:#64748b">Choose what your business does. Select Other if it is not listed.</small>
                         </div>
@@ -423,14 +424,14 @@
                             <label for="emp-banner-upload">Business banner</label>
                             <input type="file" id="emp-banner-upload" name="banner_image" accept="image/*">
                         </div>
-                        <div class="form-row">
+                        <div class="form-row" {% if hunt_shop_registration %}hidden style="display:none"{% endif %}>
                             <div class="form-group">
                                 <label><i class="fas fa-lock"></i> Password *</label>
-                                <input type="password" data-password-eye name="password" id="emp-pwd" minlength="8" placeholder="Create password (min 8 chars)" required>
+                                <input {% if hunt_shop_registration %}disabled{% endif %} type="password" data-password-eye name="password" id="emp-pwd" minlength="8" placeholder="Create password (min 8 chars)" required>
                             </div>
                             <div class="form-group">
                                 <label><i class="fas fa-lock"></i> Confirm Password *</label>
-                                <input type="password" data-password-eye name="confirm_password" id="emp-pwd2" minlength="8" placeholder="Repeat password" required>
+                                <input {% if hunt_shop_registration %}disabled{% endif %} type="password" data-password-eye name="confirm_password" id="emp-pwd2" minlength="8" placeholder="Repeat password" required>
                             </div>
                         </div>
                         <div id="emp-pwd-error" style="color:#c62828;font-size:13px;margin-bottom:12px;display:none">
@@ -440,6 +441,7 @@
                             <input type="checkbox" name="agree_terms" required style="margin-top:2px;width:16px;height:16px;accent-color:#0a66c2;flex-shrink:0;cursor:pointer">
                             <span style="font-size:12px;color:#555;line-height:1.5">I agree to the <a href="/terms/" target="_blank" style="color:#0a66c2;font-weight:600">Terms &amp; Conditions</a> and <a href="/privacy/" target="_blank" style="color:#0a66c2;font-weight:600">Privacy Policy</a>.</span>
                         </div>
+                        {% if hunt_shop_registration %}<div class="form-group full">{{ form.address.label_tag }}{{ form.address }}</div><div class="form-group full">{{ form.area.label_tag }}{{ form.area }}</div>{% endif %}
                         <button type="submit" class="submit-btn" id="emp-submit-btn"
                                 onclick="if(document.getElementById('emp-pwd').value!==document.getElementById('emp-pwd2').value){document.getElementById('emp-pwd-error').style.display='block';event.preventDefault();}else{document.getElementById('emp-pwd-error').style.display='none';}">
                             <i class="fas fa-check-circle"></i>
@@ -977,6 +979,7 @@ document.addEventListener('DOMContentLoaded', function() {
 {% endif %}
 {% include "includes/email_autofill.html" %}
 <script src="{% static 'js/form-validation.js' %}?v=2" defer></script>
+{% if hunt_shop_registration %}<script>document.addEventListener('DOMContentLoaded',function(){selectType('shop');openBusinessRegistration();document.getElementById('emp-submit-label').textContent='Register shop & continue';document.getElementById('emp-category').required=true;});</script>{% endif %}
 {% include 'includes/geocoding_attribution.html' %}
 </body>
 </html>

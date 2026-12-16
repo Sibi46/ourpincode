@@ -1,4 +1,4 @@
-﻿from django.test import TestCase, Client, override_settings
+from django.test import TestCase, Client, override_settings
 from django.urls import reverse
 from django.core.cache import cache
 from jobs.models import User, CompanyProfile, ShopProfile
@@ -37,11 +37,12 @@ class HuntOnboardingTests(TestCase):
         self.assertEqual(user.user_type, 'individual'); self.assertEqual(user.admin_role, '')
         self.assertFalse(CompanyProfile.objects.exists())
         response = self.client.get(self.shop_url)
+        self.assertTemplateUsed(response, 'register.html')
         self.assertEqual(response.context['form']['owner_name'].value(), 'New Owner')
         self.assertEqual(response.context['form']['phone'].value(), user.phone)
         response = self.client.post(self.shop_url, {'owner_name': 'Forged Owner', 'phone': '9876543299',
-            'shop_name': 'My Ice Cream Shop', 'category': business_category_names()[0],
-            'address': 'One Main Road', 'area': 'Selaiyur', 'pincode': '600073'})
+            'org_name': 'My Ice Cream Shop', 'industry': business_category_names()[0],
+            'address': 'One Main Road', 'area': 'Selaiyur', 'emp_pincode': '600073'})
         self.assertRedirects(response, reverse('treasure_hunt:owner_submit'))
         user.refresh_from_db()
         self.assertEqual(user.get_full_name(), 'New Owner'); self.assertEqual(user.phone, '9876543201')

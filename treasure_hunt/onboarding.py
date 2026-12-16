@@ -96,6 +96,7 @@ class ShopForm(forms.Form):
     area = forms.CharField(max_length=100, label='Area / locality', initial='Selaiyur')
     pincode = forms.ChoiceField(choices=[('600073', '600073')], initial='600073')
     logo = forms.ImageField(required=False, label='Shop logo (optional)')
+    banner_image = forms.ImageField(required=False, label='Shop banner (optional)')
 
     def __init__(self, *args, user, **kwargs):
         super().__init__(*args, **kwargs)
@@ -108,7 +109,12 @@ class ShopForm(forms.Form):
 def register_shop(request):
     if CompanyProfile.objects.filter(user=request.user).exists():
         return redirect('treasure_hunt:owner_submit')
-    form = ShopForm(request.POST if request.method == 'POST' else None, request.FILES or None, user=request.user)
+    data = request.POST.copy() if request.method == 'POST' else None
+    if data is not None and 'org_name' in data:
+        data['shop_name'] = data.get('org_name', '')
+        data['category'] = data.get('industry', '')
+        data['pincode'] = data.get('emp_pincode', '')
+    form = ShopForm(data, request.FILES or None, user=request.user)
     if request.method == 'POST' and form.is_valid():
         with transaction.atomic():
             user = User.objects.select_for_update().get(pk=request.user.pk, is_active=True)
@@ -119,8 +125,9 @@ def register_shop(request):
                 user.address = data['address']
                 user.city = data['area']
                 user.save(update_fields=['user_type', 'pincode', 'address', 'city'])
-                profile = CompanyProfile.objects.create(user=user, company_name=data['shop_name'], industry=data['category'], logo=data.get('logo'))
+                profile = CompanyProfile.objects.create(user=user, company_name=data['shop_name'], industry=data['category'], logo=data.get('logo'), banner_image=data.get('banner_image'))
                 ShopProfile.objects.update_or_create(user=user, defaults={'shop_name': data['shop_name'],
-                    'shop_type': data['category'], 'owner_name': user.get_full_name(), 'logo': profile.logo})
+                    'shop_type': data['category'], 'owner_name': user.get_full_name(), 'logo': profile.logo, 'banner_image': profile.banner_image})
         return redirect('treasure_hunt:owner_submit')
-    return render(request, 'treasure_hunt/register_shop.html', {'form': form})
+    return render(request, 'register.html', {'form': form, 'hunt_shop_registration': True,
+        'business_categories': business_category_names()})
