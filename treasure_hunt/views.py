@@ -53,18 +53,7 @@ def editable(hunt):
 
 @require_safe
 def index(request):
-    hunts = open_hunts().filter(pincode='600073').annotate(shop_count=Count('stops'))
-    pin_form = PinLookupForm(request.GET if 'pincode' in request.GET else None)
-    if pin_form.is_bound:
-        hunts = hunts.filter(pincode=pin_form.cleaned_data['pincode']) if pin_form.is_valid() else hunts.none()
-    entries = Participation.objects.filter(user=request.user).select_related('hunt').annotate(
-        earned=Coalesce(Sum('visits__point_events__amount'), Value(0), output_field=IntegerField())
-    ) if request.user.is_authenticated else []
-    if request.user.is_authenticated:
-        hunts = hunts.exclude(participations__user=request.user)
-    from .onboarding import AccountForm
-    return render(request, 'treasure_hunt/index.html', {'account_form': AccountForm(initial={'intent': 'participate', 'mode': 'create'}), 'hunts': hunts, 'entries': entries,
-        'manager': is_manager(request.user), 'pin_form': pin_form})
+    return render(request, 'treasure_hunt/index.html', {'landing_only': True})
 
 
 @login_required
@@ -513,3 +502,26 @@ def review_selfie(request, visit_id):
         else:
             messages.info(request, 'This selfie has already been reviewed or is not awaiting review.')
     return redirect('treasure_hunt:participant', entry_id=entry.pk)
+
+
+@login_required
+@require_http_methods(['GET', 'POST'])
+def play(request):
+    if request.method == 'POST':
+        try:
+            hunt_id = int(request.POST.get('hunt', ''))
+        except (TypeError, ValueError):
+            return HttpResponseBadRequest('Choose an available hunt.')
+        return start(request, pk=hunt_id)
+    available = open_hunts().filter(pincode='600073')
+    entry = Participation.objects.filter(user=request.user, hunt__in=available).order_by('-started_at', '-pk').first()
+    if entry:
+        return redirect('treasure_hunt:progress', pk=entry.hunt_id)
+    choices = []
+    for hunt in available.prefetch_related('stops__questions', 'stops__shop__user'):
+        if hunt.configuration_errors():
+            continue
+        stop = hunt.stops.order_by('position').first()
+        if stop:
+            choices.append({'hunt': hunt, 'clue': hunt.first_clue or stop.clue})
+    return render(request, 'treasure_hunt/play.html', {'choices': choices, 'landing_only': True})

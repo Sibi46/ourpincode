@@ -67,7 +67,7 @@ class HuntOnboardingTests(TestCase):
 
     def test_participant_create_logs_in_without_creating_shop(self):
         response = self.create('participate')
-        self.assertEqual(response.json()['url'], reverse('treasure_hunt:index'))
+        self.assertEqual(response.json()['url'], reverse('treasure_hunt:play'))
         self.assertIn('_auth_user_id', self.client.session)
         self.assertFalse(CompanyProfile.objects.exists())
 

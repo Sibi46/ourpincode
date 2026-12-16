@@ -594,8 +594,9 @@ class TreasureHuntTests(TestCase):
 
     def test_landing_activity_links_and_join_guidance(self):
         response = self.client.get(self.url('index'))
+        self.assertContains(response, self.url('play'))
+        self.assertNotContains(response, 'How to play')
         for activity in ('scan', 'questions', 'selfie'):
-            self.assertContains(self.client.get(self.url('index')), self.url('action', activity))
             response = self.client.get(self.url('action', activity))
             self.assertContains(response, 'Join a hunt first')
             self.assertContains(response, self.url('detail', self.hunt.pk))
@@ -621,7 +622,10 @@ class TreasureHuntTests(TestCase):
         self.assertContains(response, 'Everything nearby.')
         self.assertContains(response, 'href="/treasure-hunt/"')
         response = self.client.get(self.url('index'))
-        self.assertContains(response, 'The Great Pin Code')
+        self.assertContains(response, 'images/tresurehuntplay.png')
+        self.assertContains(response, 'images/tresurehuntshop.png')
+        self.assertNotContains(response, 'th-game-footer')
+        self.assertNotContains(response, 'th-game-nav')
 
     def test_points_page_shows_only_current_players_scores_and_fixed_navigation(self):
         entry = self.start_hunt()

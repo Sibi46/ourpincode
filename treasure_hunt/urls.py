@@ -8,6 +8,7 @@ urlpatterns = [
     path('account/send-otp/', otp.send_signup_otp, name='send_signup_otp'),
     path('account/', onboarding.account, name='account'),
     path('shop-owner/register/', onboarding.register_shop, name='register_shop'),
+    path('play/', views.play, name='play'),
     path('points/', views.my_points, name='points'),
     path('shop-owner/', workflow.owner_submit, name='owner_submit'),
     path('shop-owner/approval-notice/', workflow.approval_notice, name='approval_notice'),

@@ -363,3 +363,28 @@ class HuntWorkflowTests(TestCase):
             submitted_by=self.owners[1], clue='Another clue', questions=submission.questions)
         self.assertEqual(self.decision(second, position=2).status_code, 200)
         self.assertEqual(self.draft.stops.count(), 1)
+
+
+    def test_play_shows_coming_soon_until_approved_route_is_started(self):
+        self.login(self.a)
+        response = self.client.get(self.url('play'))
+        self.assertContains(response, 'Coming soon')
+        self.assertNotContains(response, 'ADMIN FIRST CLUE')
+        self.admin_start(); self.login(self.a)
+        response = self.client.get(self.url('play'))
+        self.assertContains(response, 'ADMIN FIRST CLUE')
+        self.assertNotContains(response, 'OWNER CLUE 2')
+        self.assertFalse(Participation.objects.filter(user=self.a).exists())
+        response = self.client.post(self.url('play'), {'hunt': self.hunt.pk})
+        self.assertRedirects(response, self.url('progress', self.hunt.pk))
+        self.assertRedirects(self.client.get(self.url('play')), self.url('progress', self.hunt.pk))
+
+    def test_play_does_not_expose_clues_to_guests_or_closed_hunts(self):
+        self.admin_start(); self.client.logout()
+        self.assertEqual(self.client.get(self.url('play')).status_code, 302)
+        self.hunt.active = False; self.hunt.save(update_fields=['active'])
+        self.login(self.a)
+        self.assertContains(self.client.get(self.url('play')), 'Coming soon')
+        self.assertEqual(self.client.post(self.url('play'), {'hunt': 'invalid'}).status_code, 400)
+        self.assertEqual(self.client.post(self.url('play'), {'hunt': self.hunt.pk}).status_code, 403)
+        self.assertFalse(Participation.objects.filter(user=self.a).exists())

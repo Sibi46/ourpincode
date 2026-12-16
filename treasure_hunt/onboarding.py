@@ -38,7 +38,7 @@ class AccountForm(forms.Form):
 def destination(intent):
     if intent == 'shop':
         return reverse('treasure_hunt:register_shop')
-    return reverse('treasure_hunt:index')
+    return reverse('treasure_hunt:play')
 
 
 @require_http_methods(['GET', 'POST'])
