@@ -26,11 +26,37 @@
     form.querySelectorAll('[data-account-create-field]').forEach(el => { el.hidden = !create; });
     form.elements.name.required = create;
     form.elements.confirm_password.required = create;
+    form.elements.otp.required = create;
+    form.elements.otp.disabled = !create;
     form.elements.password.minLength = create ? 8 : 1;
     form.elements.password.autocomplete = create ? 'new-password' : 'current-password';
-    submit.textContent = create ? 'Create account & continue' : 'Sign in & continue';
+    submit.textContent = create ? 'Verify OTP & create account' : 'Sign in & continue';
     error.hidden = true;
   }
+  const sendOTP = form.querySelector('[data-account-send-otp]');
+  const otpStatus = form.querySelector('[data-account-otp-status]');
+  let resendAt = 0;
+  sendOTP.addEventListener('click', async () => {
+    if (Date.now() < resendAt) { otpStatus.textContent = 'Please wait before resending.'; return; }
+    if (!form.elements.phone.reportValidity()) return;
+    sendOTP.disabled = true;
+    otpStatus.textContent = 'Sending OTP...';
+    try {
+      const data = new FormData(); data.set('phone', form.elements.phone.value);
+      const response = await fetch(form.dataset.otpSendUrl, {method:'POST', credentials:'same-origin',
+        headers:{'X-CSRFToken':form.elements.csrfmiddlewaretoken.value}, body:data});
+      const result = await response.json();
+      otpStatus.textContent = result.message || result.error || 'Could not send OTP. Please try again.';
+      if (result.success) {
+        resendAt = Date.now() + 60000;
+        sendOTP.textContent = 'Resend OTP';
+        form.elements.otp.value = '';
+        form.elements.otp.focus();
+      }
+    } catch (_) { otpStatus.textContent = 'Could not send OTP. Please try again.'; }
+    finally { sendOTP.disabled = false; }
+  });
+  form.elements.phone.addEventListener('input', () => { form.elements.otp.value = ''; otpStatus.textContent = ''; });
   mode.addEventListener('change', update);
   document.querySelectorAll('[data-hunt-account]').forEach(link => link.addEventListener('click', event => {
     if (!popup || typeof popup.showModal !== 'function') return;

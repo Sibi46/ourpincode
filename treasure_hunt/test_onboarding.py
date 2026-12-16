@@ -1,6 +1,10 @@
 from django.test import TestCase, Client, override_settings
 from django.urls import reverse
 from django.core.cache import cache
+from django.contrib.auth.hashers import make_password
+from unittest.mock import patch
+import time
+import uuid
 from jobs.models import User, CompanyProfile, ShopProfile
 from jobs.business_categories import business_category_names
 
@@ -20,7 +24,13 @@ class HuntOnboardingTests(TestCase):
         return data
 
     def create(self, intent='shop', **changes):
-        return self.client.post(self.url, self.payload(intent, **changes), HTTP_X_REQUESTED_WITH='XMLHttpRequest')
+        data = self.payload(intent, **changes)
+        if data['mode'] == 'create' and 'otp' not in changes:
+            token = uuid.uuid4().hex
+            session = self.client.session; session['hunt_signup_challenge'] = token; session.save()
+            cache.set('hunt-signup:' + token, {'phone': data['phone'], 'hash': make_password('123456'), 'expires': time.time() + 300}, 300)
+            data['otp'] = '123456'
+        return self.client.post(self.url, data, HTTP_X_REQUESTED_WITH='XMLHttpRequest')
 
     def test_anonymous_buttons_open_account_flow_and_shop_requires_login(self):
         response = self.client.get(reverse('treasure_hunt:index'))
@@ -93,3 +103,54 @@ class HuntOnboardingTests(TestCase):
         self.assertFalse(CompanyProfile.objects.exists())
         user = User.objects.get(); CompanyProfile.objects.create(user=user, company_name='Existing Shop')
         self.assertRedirects(self.client.get(self.shop_url), reverse('treasure_hunt:owner_submit'))
+
+
+    def send_code(self, phone='9876543201', code='123456'):
+        with override_settings(TWO_FACTOR_API_KEY='local-test-key'), patch('treasure_hunt.otp.generate_code', return_value=code), patch('treasure_hunt.otp.requests.get') as sms:
+            sms.return_value.json.return_value = {'Status': 'Success'}
+            return self.client.post(reverse('treasure_hunt:send_signup_otp'), {'phone': phone})
+
+    def test_sms_otp_is_required_and_consumed_after_successful_registration(self):
+        self.assertEqual(self.client.post(self.url, self.payload()).status_code, 400)
+        self.assertFalse(User.objects.exists())
+        response = self.send_code()
+        self.assertTrue(response.json()['success'])
+        self.assertNotContains(response, '123456')
+        token = self.client.session['hunt_signup_challenge']
+        self.assertNotIn('123456', str(cache.get('hunt-signup:' + token)))
+        response = self.client.post(self.url, self.payload(otp='123456'))
+        self.assertEqual(response.status_code, 302)
+        self.assertEqual(User.objects.count(), 1)
+        self.assertIsNone(cache.get('hunt-signup:' + token))
+        self.assertNotIn('hunt_signup_challenge', self.client.session)
+
+    def test_otp_is_bound_to_phone_and_session_and_expires(self):
+        self.send_code()
+        self.assertEqual(self.client.post(self.url, self.payload(otp='123456', phone='9876543202')).status_code, 400)
+        other = Client()
+        self.assertEqual(other.post(self.url, self.payload(otp='123456')).status_code, 400)
+        token = self.client.session['hunt_signup_challenge']
+        challenge = cache.get('hunt-signup:' + token); challenge['expires'] = time.time() - 1
+        cache.set('hunt-signup:' + token, challenge, 300)
+        self.assertEqual(self.client.post(self.url, self.payload(otp='123456')).status_code, 400)
+        self.assertFalse(User.objects.exists())
+
+    def test_five_wrong_attempts_invalidate_otp_and_resend_invalidates_old_code(self):
+        self.send_code()
+        for _ in range(5):
+            self.assertEqual(self.client.post(self.url, self.payload(otp='999999')).status_code, 400)
+        self.assertEqual(self.client.post(self.url, self.payload(otp='123456')).status_code, 400)
+        cache.delete('hunt-otp-cooldown:9876543201')
+        self.assertTrue(self.send_code(code='654321').json()['success'])
+        self.assertEqual(self.client.post(self.url, self.payload(otp='123456')).status_code, 400)
+        self.assertEqual(self.client.post(self.url, self.payload(otp='654321')).status_code, 302)
+
+    def test_sms_failure_missing_key_and_resend_cooldown(self):
+        with override_settings(TWO_FACTOR_API_KEY=''):
+            response = self.client.post(reverse('treasure_hunt:send_signup_otp'), {'phone': '9876543201'})
+            self.assertEqual(response.status_code, 503)
+            self.assertNotIn('hunt_signup_challenge', self.client.session)
+        self.send_code()
+        self.assertEqual(self.send_code().status_code, 429)
+        secure = Client(enforce_csrf_checks=True)
+        self.assertEqual(secure.post(reverse('treasure_hunt:send_signup_otp'), {'phone': '9876543201'}).status_code, 403)

@@ -1,10 +1,11 @@
 from django.urls import path
 from . import views
-from . import workflow, onboarding
+from . import workflow, onboarding, otp
 
 app_name = 'treasure_hunt'
 urlpatterns = [
     path('', views.index, name='index'),
+    path('account/send-otp/', otp.send_signup_otp, name='send_signup_otp'),
     path('account/', onboarding.account, name='account'),
     path('shop-owner/register/', onboarding.register_shop, name='register_shop'),
     path('points/', views.my_points, name='points'),

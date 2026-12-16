@@ -20,6 +20,7 @@ class AccountForm(forms.Form):
     name = forms.CharField(max_length=100, required=False, label='Full name', widget=forms.TextInput(attrs={'autocomplete': 'name'}))
     phone = forms.RegexField(r'^[6-9][0-9]{9}$', max_length=10, label='Phone number', widget=forms.TextInput(attrs={'type': 'tel', 'inputmode': 'numeric', 'autocomplete': 'tel', 'maxlength': 10}))
     password = forms.CharField(max_length=128, widget=forms.PasswordInput(attrs={'autocomplete': 'new-password'}))
+    otp = forms.RegexField(r'^[0-9]{6}$', required=False, label='6-digit OTP', widget=forms.TextInput(attrs={'inputmode': 'numeric', 'autocomplete': 'one-time-code', 'maxlength': 6}))
     confirm_password = forms.CharField(max_length=128, required=False, label='Confirm password', widget=forms.PasswordInput(attrs={'autocomplete': 'new-password'}))
 
     def clean(self):
@@ -69,13 +70,21 @@ def account(request):
             elif matches.exists():
                 form.add_error('phone', 'This phone number already has an account. Choose Sign in.')
             else:
+                from .otp import verify_signup
+                otp_error = verify_signup(request, data['phone'], data.get('otp', ''))
+                if otp_error:
+                    form.add_error('otp', otp_error)
                 try:
                     with transaction.atomic():
-                        user = User.objects.create_user(username=data['phone'], phone=data['phone'],
-                            first_name=data['name'].strip(), password=data['password'], user_type='individual', pincode='600073')
+                        if not form.errors:
+                            user = User.objects.create_user(username=data['phone'], phone=data['phone'],
+                                first_name=data['name'].strip(), password=data['password'], user_type='individual', pincode='600073')
                 except IntegrityError:
                     form.add_error('phone', 'This phone number already has an account. Choose Sign in.')
             if user:
+                if data['mode'] == 'create':
+                    from .otp import consume_signup
+                    consume_signup(request)
                 login(request, user, backend='django.contrib.auth.backends.ModelBackend')
                 url = destination(data['intent'])
                 if request.headers.get('X-Requested-With') == 'XMLHttpRequest':
