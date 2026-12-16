@@ -278,6 +278,51 @@ class HuntWorkflowTests(TestCase):
         self.assertFalse(Hunt.objects.filter(pk=self.draft.pk).exists())
         self.assertFalse(ShopSubmission.objects.filter(pk=submission.pk).exists())
 
+    def test_delete_shop_reassigns_players_and_only_removes_its_points(self):
+        self.admin_start(); a = self.join(self.a); b = self.join(self.b)
+        first = self.hunt.stops.get(position=1); first_id = first.pk; token = first.qr_token
+        self.complete(a, first); flick_id = a.visits.get(stop=first).flick_id
+        second = self.hunt.stops.get(position=2)
+        self.login(self.a); self.client.post(self.url('check_in', second.qr_token))
+        self.login(self.b); self.client.post(self.url('check_in', first.qr_token))
+        self.login(self.admin)
+        response = self.client.post(self.url('delete_shop', self.hunt.pk, first_id), {'confirmation': 'DELETE'})
+        self.assertEqual(response.status_code, 302)
+        self.hunt.refresh_from_db(); a.refresh_from_db(); b.refresh_from_db()
+        self.assertFalse(self.hunt.active)
+        self.assertFalse(Stop.objects.filter(pk=first_id).exists())
+        self.assertFalse(Visit.objects.filter(stop_id=first_id).exists())
+        self.assertEqual(points_summary(a)['earned_points'], 10)
+        self.assertEqual(points_summary(b)['earned_points'], 0)
+        self.assertEqual((a.selected_stop_id, b.selected_stop_id), (second.pk, second.pk))
+        self.assertEqual(self.hunt.first_clue, second.clue)
+        self.assertTrue(Flick.objects.filter(pk=flick_id).exists())
+        self.assertTrue(CompanyProfile.objects.filter(pk=self.shops[0].pk).exists())
+        self.login(self.a)
+        self.assertEqual(self.client.post(self.url('check_in', token)).status_code, 404)
+
+    def test_delete_shop_requires_super_admin_csrf_confirmation_and_matching_hunt(self):
+        stop = self.hunt.stops.first(); url = self.url('delete_shop', self.hunt.pk, stop.pk)
+        self.login(self.staff); self.assertEqual(self.client.post(url, {'confirmation': 'DELETE'}).status_code, 403)
+        secure = Client(enforce_csrf_checks=True); secure.force_login(self.admin)
+        self.assertEqual(secure.post(url, {'confirmation': 'DELETE'}).status_code, 403)
+        self.login(self.admin)
+        self.assertEqual(self.client.get(url).status_code, 200)
+        self.assertEqual(self.client.post(url, {'confirmation': 'no'}).status_code, 400)
+        self.assertEqual(self.client.post(self.url('delete_shop', self.draft.pk, stop.pk), {'confirmation': 'DELETE'}).status_code, 404)
+        self.assertTrue(Stop.objects.filter(pk=stop.pk).exists())
+
+    def test_delete_approved_only_shop_cleans_submission_and_notification(self):
+        submission = self.submit(); self.decision(submission); submission.refresh_from_db()
+        stop_id = submission.approved_stop_id
+        self.login(self.admin)
+        self.assertEqual(self.client.post(self.url('delete_shop', self.draft.pk, stop_id), {'confirmation': 'DELETE'}).status_code, 302)
+        self.assertFalse(ShopSubmission.objects.filter(pk=submission.pk).exists())
+        self.assertFalse(UserNotification.objects.filter(title='Treasure Hunt shop approved').exists())
+        self.draft.refresh_from_db()
+        self.assertFalse(self.draft.active); self.assertEqual(self.draft.first_clue, '')
+        self.assertTrue(CompanyProfile.objects.filter(pk=self.shops[0].pk).exists())
+
     def test_owner_cannot_submit_as_another_business_and_nonowners_cannot_submit(self):
         self.login(self.a)
         self.assertEqual(self.client.get(self.url('owner_submit')).status_code, 403)

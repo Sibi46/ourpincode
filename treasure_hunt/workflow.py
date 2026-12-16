@@ -276,3 +276,43 @@ def approval_notice(request):
         'message': notice.message, 'link': notice.link} if notice else None})
     response['Cache-Control'] = 'private, no-store'
     return response
+
+
+class DeleteShopForm(DeleteForm):
+    confirmation = forms.CharField(label='Type DELETE to permanently remove this shop from the hunt')
+
+
+@game.manager_only
+@require_http_methods(['GET', 'POST'])
+def delete_shop(request, pk, stop_id):
+    hunt = get_object_or_404(Hunt, pk=pk)
+    stop = get_object_or_404(Stop, pk=stop_id, hunt=hunt)
+    form = DeleteShopForm(request.POST if request.method == 'POST' else None)
+    if request.method == 'POST' and form.is_valid():
+        with transaction.atomic():
+            hunt = get_object_or_404(Hunt.objects.select_for_update(), pk=pk)
+            stop = get_object_or_404(Stop.objects.select_for_update(), pk=stop_id, hunt=hunt)
+            first_id = hunt.stops.order_by('position').values_list('pk', flat=True).first()
+            audit(request, hunt, 'hunt_shop_delete', {'stop': stop.pk, 'shop_name': stop.display_shop_name,
+                'visits_deleted': Visit.objects.filter(stop=stop).count()})
+            submissions = ShopSubmission.objects.filter(hunt=hunt, approved_stop=stop)
+            links = [reverse('treasure_hunt:owner_qr', args=[sid]) for sid in submissions.values_list('pk', flat=True)]
+            UserNotification.objects.filter(title='Treasure Hunt shop approved', link__in=links).delete()
+            submissions.delete()
+            Visit.objects.filter(stop=stop).delete()
+            stop.delete()
+            hunt.active = False
+            if first_id == stop_id:
+                first = hunt.stops.order_by('position').first()
+                hunt.first_clue = first.clue if first else ''
+            hunt.save(update_fields=['active', 'first_clue'])
+            from .services import next_stop
+            for entry in hunt.participations.select_for_update():
+                entry.selected_stop = next_stop(entry)
+                entry.completed_at = ((entry.completed_at or timezone.now())
+                    if entry.selected_stop is None and hunt.stops.exists() else None)
+                entry.save(update_fields=['selected_stop', 'completed_at'])
+        messages.success(request, 'Shop removed from this hunt, including its questions, visits and points. The hunt is paused; review the route before resuming.')
+        return redirect('treasure_hunt:manage_hunt', pk=pk)
+    return render(request, 'treasure_hunt/delete_shop.html', {'hunt': hunt, 'stop': stop, 'form': form,
+        'visit_count': Visit.objects.filter(stop=stop).count()}, status=400 if request.method == 'POST' else 200)

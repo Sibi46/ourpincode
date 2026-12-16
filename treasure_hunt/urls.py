@@ -18,6 +18,7 @@ urlpatterns = [
     path('action/<str:activity>/', views.action, name='action'),
     path('manage/', views.manage, name='manage'),
     path('manage/<int:pk>/', views.manage_hunt, name='manage_hunt'),
+    path('manage/<int:pk>/shops/<int:stop_id>/delete/', workflow.delete_shop, name='delete_shop'),
     path('manage/<int:pk>/shops/add/', views.manage_stop, name='add_stop'),
     path('manage/<int:pk>/shops/<int:stop_id>/', views.manage_stop, name='edit_stop'),
     path('manage/qr/<int:stop_id>/', views.print_qr, name='print_qr'),
