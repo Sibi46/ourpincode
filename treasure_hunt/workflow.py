@@ -7,22 +7,21 @@ from django.contrib.auth.decorators import login_required
 from django.core import signing
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.db import transaction
-from django.db.models import Q, Max
+from django.db.models import Q, Max, Case, When, IntegerField
 from django.http import HttpResponseBadRequest, HttpResponse, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.utils import timezone
 from django.views.decorators.http import require_http_methods, require_POST
 
-from jobs.models import CompanyProfile, AdminActivity, UserNotification
+from jobs.models import CompanyProfile, AdminActivity, UserNotification, User
 from .models import Hunt, Stop, Question, Participation, ShopSubmission, Visit
 from .forms import QuestionSet, StopForm
 from . import views as game
 
 
 def accepting_hunts():
-    return Hunt.objects.filter(active=False, deleted_at__isnull=True, closed_at__isnull=True,
-        participations__isnull=True).filter(Q(closes_at__isnull=True) | Q(closes_at__gt=timezone.now()))
+    return Hunt.objects.filter(deleted_at__isnull=True, closed_at__isnull=True).filter(Q(closes_at__isnull=True) | Q(closes_at__gt=timezone.now()))
 
 
 class ProposalForm(forms.Form):
@@ -82,8 +81,8 @@ def owner_submit(request):
     if request.method == 'POST' and form.is_valid() and questions.is_valid():
         with transaction.atomic():
             hunt = Hunt.objects.select_for_update().get(pk=form.cleaned_data['hunt'].pk)
-            if not game.editable(hunt):
-                form.add_error('hunt', 'This hunt is no longer accepting shop changes.')
+            if not accepting_hunts().filter(pk=hunt.pk).exists():
+                form.add_error('hunt', 'This hunt is closed and no longer accepts shop submissions.')
             elif hunt.stops.filter(shop=shop).exists():
                 form.add_error('hunt', 'Your shop is already part of this route.')
             else:
@@ -99,18 +98,26 @@ def owner_submit(request):
                     submission.review_note = ''
                     submission.reviewed_by = submission.reviewed_at = None
                     submission.save()
+                    reviewers = User.objects.filter(is_active=True).filter(Q(is_superuser=True) | Q(admin_role='super_admin'))
+                    UserNotification.objects.bulk_create([UserNotification(user=admin,
+                        title='Treasure Hunt shop awaiting approval',
+                        message=f'{submission.shop_name} submitted a clue and {len(submission.questions)} question(s) for {hunt.title}.',
+                        link=reverse('treasure_hunt:review_submission', args=[submission.pk])) for admin in reviewers])
+                    audit(request, hunt, 'hunt_shop_submitted', {'submission': submission.pk,
+                        'shop_name': submission.shop_name, 'questions': len(submission.questions)})
                     messages.success(request, 'Shop clue and questions submitted. Super Admin will review and set your position.')
                     return redirect('treasure_hunt:owner_submit')
     submissions = ShopSubmission.objects.filter(submitted_by=request.user).select_related('hunt', 'approved_stop')
     return render(request, 'treasure_hunt/owner_submit.html', {
-        'shop': shop, 'form': form, 'question_forms': questions, 'submissions': submissions})
+        'shop': shop, 'form': form, 'question_forms': questions, 'submissions': submissions,
+        'accepting_registration': form.fields['hunt'].queryset.exists()})
 
 
 @game.manager_only
 @require_http_methods(['GET'])
 def submission_queue(request):
-    submissions = ShopSubmission.objects.select_related('hunt', 'shop', 'submitted_by').order_by('status', '-created_at')
-    return render(request, 'treasure_hunt/submissions.html', {'submissions': submissions})
+    submissions = ShopSubmission.objects.select_related('hunt', 'shop', 'submitted_by').annotate(review_order=Case(When(status='pending', then=0), When(status='rejected', then=1), default=2, output_field=IntegerField())).order_by('review_order', '-updated_at')
+    return render(request, 'treasure_hunt/submissions.html', {'submissions': submissions, 'pending_count': submissions.filter(status='pending').count()})
 
 
 def review_token(request, submission):
@@ -178,6 +185,8 @@ def review_submission(request, pk):
                             link=reverse('treasure_hunt:owner_qr', args=[submission.pk]),
                             defaults={'notif_type': 'success', 'message':
                                 f'{submission.shop_name} is approved for {hunt.title}. Your shop QR is ready.'})
+                    UserNotification.objects.filter(title='Treasure Hunt shop awaiting approval',
+                        link=reverse('treasure_hunt:review_submission', args=[submission.pk])).update(is_read=True)
                     audit(request, hunt, 'hunt_shop_' + submission.status,
                           {'submission': submission.pk, 'position': form.cleaned_data.get('position'), 'note': submission.review_note})
                     messages.success(request, 'Shop submission ' + submission.status + '.')
@@ -244,7 +253,9 @@ def delete_hunt(request, pk):
                 'shops_deleted': hunt.stops.count()})
             notice_links = [reverse('treasure_hunt:owner_qr', args=[pk])
                 for pk in hunt.shop_submissions.values_list('pk', flat=True)]
-            UserNotification.objects.filter(title='Treasure Hunt shop approved', link__in=notice_links).delete()
+            notice_links += [reverse('treasure_hunt:review_submission', args=[sid])
+                for sid in hunt.shop_submissions.values_list('pk', flat=True)]
+            UserNotification.objects.filter(title__in=['Treasure Hunt shop approved', 'Treasure Hunt shop awaiting approval'], link__in=notice_links).delete()
             Visit.objects.filter(participation__hunt=hunt).delete()
             hunt.participations.all().delete()
             hunt.delete()
@@ -297,7 +308,8 @@ def delete_shop(request, pk, stop_id):
                 'visits_deleted': Visit.objects.filter(stop=stop).count()})
             submissions = ShopSubmission.objects.filter(hunt=hunt, approved_stop=stop)
             links = [reverse('treasure_hunt:owner_qr', args=[sid]) for sid in submissions.values_list('pk', flat=True)]
-            UserNotification.objects.filter(title='Treasure Hunt shop approved', link__in=links).delete()
+            links += [reverse('treasure_hunt:review_submission', args=[sid]) for sid in submissions.values_list('pk', flat=True)]
+            UserNotification.objects.filter(title__in=['Treasure Hunt shop approved', 'Treasure Hunt shop awaiting approval'], link__in=links).delete()
             submissions.delete()
             Visit.objects.filter(stop=stop).delete()
             stop.delete()
