@@ -625,7 +625,7 @@ class TreasureHuntTests(TestCase):
         self.assertContains(response, 'images/tresurehuntplay.png')
         self.assertContains(response, 'images/tresurehuntshop.png')
         self.assertNotContains(response, 'th-game-footer')
-        self.assertNotContains(response, 'th-game-nav')
+        self.assertContains(response, 'th-game-nav th-mobile-entry-nav')
 
     def test_points_page_shows_only_current_players_scores_and_fixed_navigation(self):
         entry = self.start_hunt()

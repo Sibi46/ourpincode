@@ -53,7 +53,7 @@ def editable(hunt):
 
 @require_safe
 def index(request):
-    return render(request, 'treasure_hunt/index.html', {'landing_only': True})
+    return render(request, 'treasure_hunt/index.html', {'landing_only': True, 'mobile_landing_nav': True})
 
 
 @login_required
