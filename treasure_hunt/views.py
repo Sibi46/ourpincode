@@ -524,4 +524,4 @@ def play(request):
         stop = hunt.stops.order_by('position').first()
         if stop:
             choices.append({'hunt': hunt, 'clue': hunt.first_clue or stop.clue})
-    return render(request, 'treasure_hunt/play.html', {'choices': choices, 'landing_only': True})
+    return render(request, 'treasure_hunt/play.html', {'choices': choices, 'landing_only': True, 'show_play_nav': True})

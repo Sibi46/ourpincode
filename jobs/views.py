@@ -1158,8 +1158,10 @@ def employer_dashboard(request, profile_editor=None):
     from .account import dashboard_profile_context
     editor = dashboard_profile_context(user, profile)
     editor.update(profile_editor or {})
+    from treasure_hunt.models import ShopSubmission
+    hunt_submissions = ShopSubmission.objects.filter(submitted_by=user, shop__user=user, hunt__deleted_at__isnull=True).select_related('hunt', 'approved_stop').order_by('-updated_at')[:10]
     return render(request, 'employer_dashboard.html', {
-        **editor,
+        **editor, 'hunt_submissions': hunt_submissions,
         'active_features': active_features, 'pending_features': pending_features,
         'registered_businesses': CompanyProfile.objects.filter(user__is_active=True).exclude(
             company_name='').select_related('user').order_by('-pk')[:20],

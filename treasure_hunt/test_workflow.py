@@ -425,3 +425,31 @@ class HuntWorkflowTests(TestCase):
         self.client.post(self.url('manage_hunt', self.hunt.pk), {'action': 'close'})
         self.login(owner)
         self.assertFalse(self.client.get(self.url('owner_submit')).context['form'].fields['hunt'].queryset.filter(pk=self.hunt.pk).exists())
+
+
+    def test_business_dashboard_shows_own_hunt_application_and_approval_message(self):
+        submission = self.submit()
+        other = self.submit(self.owners[1])
+        self.login(self.owners[0])
+        response = self.client.get('/employer/dashboard/')
+        self.assertContains(response, 'data-sec="treasure-hunt"')
+        self.assertContains(response, 'Set clue &amp; questions / Apply')
+        self.assertContains(response, 'Waiting for Super Admin approval.')
+        self.assertEqual([item.pk for item in response.context['hunt_submissions']], [submission.pk])
+        self.decision(submission)
+        self.login(self.owners[0])
+        response = self.client.get('/employer/dashboard/')
+        self.assertContains(response, 'Super Admin approved your shop.')
+        self.assertContains(response, 'data-hunt-approval')
+        self.assertContains(response, self.url('owner_qr', submission.pk))
+        self.assertNotContains(response, self.url('owner_qr', other.pk))
+
+    def test_coming_soon_has_navigation_and_business_registration_action(self):
+        self.login(self.a)
+        response = self.client.get(self.url('play'))
+        self.assertContains(response, 'Coming soon')
+        self.assertContains(response, 'Register Your Business')
+        self.assertContains(response, self.url('register_shop'))
+        self.assertContains(response, 'class="th-game-nav"')
+        for label in ['Home', 'Points', 'Flick', 'Explore']:
+            self.assertContains(response, '<span>' + label + '</span>')

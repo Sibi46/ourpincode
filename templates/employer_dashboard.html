@@ -243,6 +243,7 @@
     <h2>{% ui "Your workspace" %}</h2>
     <a class="ig-tab" href="{% url 'logout' %}" style="color:#b42318">{% ui "Sign out" %}</a>
     <button type="button" class="ig-tab" onclick="showSection('my-profile',this)" data-sec="my-profile">{% ui "Edit Profile" %}</button>
+    <button type="button" class="ig-tab" onclick="showSection('treasure-hunt',this)" data-sec="treasure-hunt">Treasure Hunt</button>
     <button type="button" class="ig-tab" onclick="showSection('account-tools',this)" data-sec="account-tools">{% ui "Account services" %}</button>
     <button type="button" class="ig-tab" onclick="showSection('paid-pending',this)" data-sec="paid-pending">Payment Review ({{ paid_pending_jobs.count }})</button>
     <button type="button" class="ig-tab" onclick="showSection('expired-jobs',this)" data-sec="expired-jobs">Expired ({{ expired_jobs.count }})</button>
@@ -274,6 +275,18 @@
   <div class="ig-content">
   {% for message in messages %}<div class="account-notice" role="status" style="padding:14px;margin-bottom:16px;background:#edf8ef;border:1px solid #bddbc4;border-radius:10px">{{ message }}</div>{% endfor %}
   <div id="igToast" class="ig-toast"></div>
+  <section class="dash-section" id="sec-treasure-hunt" data-sec="treasure-hunt">
+    <h2>Treasure Hunt</h2><p>Set your shop clue and 1 to 5 questions, then submit them for Super Admin approval.</p>
+    <p><a href="{% url 'treasure_hunt:register_shop' %}" class="business-follow-button" style="display:inline-flex;align-items:center;justify-content:center;padding:12px 18px;border-radius:10px;background:#14533e;color:#fff;text-decoration:none;font-weight:700">Set clue &amp; questions / Apply</a></p>
+    {% for item in hunt_submissions %}<article style="padding:18px;margin:16px 0;border:1px solid #dbe5df;border-radius:12px;overflow-wrap:anywhere">
+      <h3>{{ item.hunt.title }}</h3>
+      {% if item.status == 'approved' %}<p role="status" style="padding:12px;border-radius:8px;background:#e7f7ed;color:#166534"><strong>Super Admin approved your shop.</strong> Your Treasure Hunt QR code is ready.</p>{% if item.approved_stop %}<p>Route position: {{ item.approved_stop.position }}</p><a href="{% url 'treasure_hunt:owner_qr' item.pk %}">View / print shop QR</a>{% endif %}
+      {% elif item.status == 'pending' %}<p role="status" style="padding:12px;border-radius:8px;background:#fff6df;color:#805200">Submitted. Waiting for Super Admin approval.</p>
+      {% else %}<p role="status" style="padding:12px;border-radius:8px;background:#fff0ed;color:#a51b25">Changes requested. Update your clue/questions and apply again.</p>{% endif %}
+      {% if item.review_note %}<p><strong>Admin message:</strong> {{ item.review_note }}</p>{% endif %}
+      <p><a href="{% url 'treasure_hunt:owner_submit' %}">View clue, questions &amp; application</a></p>
+    </article>{% empty %}<p>You have not applied for a Treasure Hunt yet. Use the button above to submit your shop clue and questions.</p>{% endfor %}
+  </section>
     <section class="dash-section" id="sec-coupons" data-sec="coupons">
       <h2>Business coupons</h2>
       <p>Share your Salesman Support ID with your salesman to receive coupons. Give the printed coupons to customers; they enter the code and spin to receive points.</p>
@@ -1620,6 +1633,7 @@ function postAction(url){
 </div>
 {% include "includes/email_autofill.html" %}
 {% include "includes/quiz_popup.html" %}
+{% include 'includes/hunt_approval_popup.html' %}
 </body>
 </html>
 
