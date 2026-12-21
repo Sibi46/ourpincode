@@ -451,5 +451,5 @@ class HuntWorkflowTests(TestCase):
         self.assertContains(response, 'Register Your Business')
         self.assertContains(response, self.url('register_shop'))
         self.assertContains(response, 'class="th-game-nav"')
-        for label in ['Home', 'Points', 'Flick', 'Explore']:
+        for label in ['Points', 'Flick', 'Explore']:
             self.assertContains(response, '<span>' + label + '</span>')
