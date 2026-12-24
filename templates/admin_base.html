@@ -79,6 +79,7 @@
 
     {% endif %}
     <nav class="ap-nav">
+      {% if request.user.is_superuser or request.user.admin_role == 'super_admin' %}<a href="{% url 'site_analytics' %}" class="ap-nav-link"><i class="fas fa-chart-line" aria-hidden="true"></i> Site Analytics</a>{% endif %}
 
       {% if request.user.admin_role == 'super_admin' %}
       <a href="{% url 'hierarchy_workspace' %}" class="ap-nav-link"><i class="fas fa-users"></i> Admin hierarchy</a>

@@ -27,6 +27,7 @@ try:
 except ImportError:
     pass
 
+SITE_ANALYTICS_ENABLED = os.environ.get('SITE_ANALYTICS_ENABLED', '1') == '1'
 GA4_MEASUREMENT_ID = os.environ.get('GA4_MEASUREMENT_ID', '').strip()
 
 
@@ -131,6 +132,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'django.contrib.sitemaps',
     'jobs',
+    'site_analytics',
     'health',
     'vouchers',
     'community',
@@ -164,6 +166,7 @@ MIDDLEWARE = [
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'jobs.business_workspaces.ManagedBusinessSessionMiddleware',
+    'site_analytics.middleware.TrafficMiddleware',
     'jobportal.pincode_policy.PincodePolicyMiddleware',
     'jobs.assigned_admin.AssignedAdminMiddleware',
     'jobs.marketing.MarketingMiddleware',

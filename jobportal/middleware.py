@@ -78,7 +78,7 @@ class LoginRequiredMiddleware:
                 return self.get_response(request)
 
             # Allow exact home
-            if path in {'/', '/explore/', '/favicon.ico', '/robots.txt', '/sitemap.xml', '/api/nearby-jobs/', '/area/select/'} or path.startswith('/sitemaps/'):
+            if path in {'/site-analytics/engagement/', '/', '/explore/', '/favicon.ico', '/robots.txt', '/sitemap.xml', '/api/nearby-jobs/', '/area/select/'} or path.startswith('/sitemaps/'):
                 return self.get_response(request)
 
             # Allow all public prefixes

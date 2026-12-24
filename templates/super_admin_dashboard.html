@@ -87,6 +87,7 @@
 {% endblock %}
 
 {% block content %}
+<p><a class="sa-action" href="{% url 'site_analytics' %}">Site Analytics: visitors, page views &amp; quick exits</a></p>
 <p><a class="sa-action" href="{% url 'treasure_hunt:submissions' %}">Treasure Hunt shop approvals ({{ hunt_pending_submissions_count }})</a></p>
 <p><a class="sa-action" href="{% url 'treasure_hunt:manage' %}">Treasure Hunt: shops, clues, questions &amp; QR codes</a></p>
 <p><a class="sa-action" href="{% url 'day_admin' %}">PincodeDay &amp; Promotion Admins</a></p>
