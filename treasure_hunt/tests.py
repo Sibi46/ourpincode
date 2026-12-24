@@ -622,8 +622,8 @@ class TreasureHuntTests(TestCase):
         self.assertContains(response, 'Everything nearby.')
         self.assertContains(response, 'href="/treasure-hunt/"')
         response = self.client.get(self.url('index'))
-        self.assertContains(response, 'images/tresurehuntplay.png')
-        self.assertContains(response, 'images/tresurehuntshop.png')
+        self.assertContains(response, 'images/th2.jpeg')
+        self.assertContains(response, 'images/th3.jpeg')
         self.assertNotContains(response, 'th-game-footer')
         self.assertContains(response, 'th-game-nav th-mobile-entry-nav')
 
