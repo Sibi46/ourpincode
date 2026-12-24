@@ -623,7 +623,7 @@ class TreasureHuntTests(TestCase):
         self.assertContains(response, 'href="/treasure-hunt/"')
         response = self.client.get(self.url('index'))
         self.assertContains(response, 'images/play-local-hero.webp')
-        self.assertContains(response, 'Play local.')
+        self.assertContains(response, 'Participate local.')
         self.assertNotContains(response, 'th-game-footer')
         self.assertContains(response, 'mobile-nav')
 
