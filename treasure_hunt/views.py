@@ -19,7 +19,7 @@ from django.utils import timezone
 from django.views.decorators.http import require_http_methods, require_POST, require_safe
 
 from .forms import HuntForm, StopForm, QuestionSet, AnswersForm, SelfieForm, PinLookupForm
-from .models import Hunt, Stop, Question, Participation, Visit
+from .models import Hunt, Stop, Question, Participation, Visit, PointEvent
 from .services import award_points, deduct_wrong_answer, finish_shop, points_summary, scoreboard, open_hunts, next_stop, clue_text
 from .flicks import upload_url
 
@@ -53,7 +53,12 @@ def editable(hunt):
 
 @require_safe
 def index(request):
-    return render(request, 'treasure_hunt/index.html', {'landing_only': True, 'mobile_landing_nav': True})
+    from jobportal.seo import public_offers
+    points = (PointEvent.objects.filter(visit__participation__user=request.user).aggregate(total=Sum('amount'))['total'] or 0) if request.user.is_authenticated else 0
+    return render(request, 'treasure_hunt/index.html', {
+        'landing_points': points,
+        'landing_offers': list(public_offers().select_related('owner')[:3]),
+    })
 
 
 @login_required
