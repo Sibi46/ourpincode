@@ -13,7 +13,7 @@ from django.views.decorators.http import require_POST, require_safe, require_htt
 from treasure_hunt.views import manager_only, is_manager
 from .models import Challenge, Question, Run, Attempt
 from .forms import ChallengeForm, QuestionForm
-from .services import assign_question, submit_answer, user_score, run_score
+from .services import assign_question, submit_answer, user_score, run_score, referral_stats
 
 
 def signup_url(path):
@@ -22,7 +22,7 @@ def signup_url(path):
 @require_safe
 def index(request):
     entries = Run.objects.filter(user=request.user).select_related('challenge') if request.user.is_authenticated else []
-    return render(request, 'relay_quiz/index.html', {'challenges': Challenge.objects.filter(active=True).annotate(question_count=Count('questions')), 'entries': entries, 'score': user_score(request.user), 'manager': is_manager(request.user)})
+    return render(request, 'relay_quiz/index.html', {'challenges': Challenge.objects.filter(active=True).annotate(question_count=Count('questions')), 'entries': entries, 'score': user_score(request.user), 'referrals': referral_stats(request.user), 'manager': is_manager(request.user)})
 
 @require_safe
 def detail(request, pk, token=None):
@@ -87,7 +87,7 @@ def progress(request, pk):
             answer_result = entry.attempts.filter(pk=UUID(result_token), answered_at__isnull=False).first()
         except (ValueError, TypeError):
             pass
-    return render(request, 'relay_quiz/progress.html', {'challenge': entry.challenge, 'entry': entry, 'attempt': attempt, 'answer_result': answer_result, 'options': options, 'score': run_score(entry), 'solved': len(solved & active_ids), 'total': len(active_ids), 'complete': complete, 'share_url': share_url, 'whatsapp_url': 'https://wa.me/?text=' + quote(text, safe=''), 'friends': entry.share_credits.count()})
+    return render(request, 'relay_quiz/progress.html', {'challenge': entry.challenge, 'entry': entry, 'attempt': attempt, 'answer_result': answer_result, 'options': options, 'score': run_score(entry), 'solved': len(solved & active_ids), 'total': len(active_ids), 'complete': complete, 'share_url': share_url, 'whatsapp_url': 'https://wa.me/?text=' + quote(text, safe=''), 'friends': entry.share_credits.count(), 'referrals': referral_stats(request.user, entry)})
 
 @login_required
 @require_POST

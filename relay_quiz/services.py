@@ -58,3 +58,18 @@ def run_score(run):
     answers = run.answer_credits.aggregate(total=Sum('amount'))['total'] or 0
     sharing = run.share_credits.aggregate(total=Sum('amount'))['total'] or 0
     return {'answers': answers, 'sharing': sharing, 'total': answers + sharing}
+
+
+def referral_stats(user, run=None):
+    """Count distinct direct invitees; visits and downstream shares do not count."""
+    if not user.is_authenticated:
+        return {'started': 0, 'played': 0, 'correct': 0}
+    from .models import Run
+    invited = Run.objects.filter(inviter__user=user).exclude(user=user)
+    if run is not None:
+        invited = invited.filter(inviter=run)
+    return {
+        'started': invited.values('user_id').distinct().count(),
+        'played': invited.filter(attempts__answered_at__isnull=False).values('user_id').distinct().count(),
+        'correct': invited.filter(answer_credits__isnull=False).values('user_id').distinct().count(),
+    }

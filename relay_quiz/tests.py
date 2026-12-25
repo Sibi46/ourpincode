@@ -177,12 +177,14 @@ class RelayQuizTests(TestCase):
             AnswerCredit.objects.create(run=run,question=run.current_attempt.question,amount=10)
         with self.assertRaises(IntegrityError),transaction.atomic():
             Run.objects.create(challenge=self.challenge,user=self.player)
-    def test_combined_home_and_points_page_include_relay_scores(self):
+    def test_home_and_points_page_keep_relay_scores_separate(self):
         self.solved_run()
         response=self.client.get(reverse('treasure_hunt:index'))
-        self.assertEqual(response.context['landing_points'],10)
+        self.assertEqual(response.context['landing_points'],0)
+        self.assertEqual(response.context['landing_relay_points'],10)
         response=self.client.get(reverse('treasure_hunt:points'))
-        self.assertEqual(response.context['total_points'],10)
+        self.assertEqual(response.context['total_points'],0)
+        self.assertEqual(response.context['relay_score']['total'],10)
         self.assertContains(response,'Relay Quiz Challenge')
     def test_signup_return_destination_is_internal_safe_and_survives_login(self):
         run=self.solved_run();path=self.url('invite',run.share_token)
@@ -319,3 +321,23 @@ class RelayQuizTests(TestCase):
             self.assertContains(response,'How to play' if path!=self.url('detail',self.challenge.pk) else 'How to play and earn points')
             self.assertContains(response,'No points are deducted.')
             self.assertContains(response,'Your friend joins through your link')
+
+    def test_direct_link_member_counts_are_unique_and_separate_from_bonus(self):
+        from .services import referral_stats
+        parent=self.solved_run()
+        self.assertEqual(referral_stats(self.player, parent), {'started':0,'played':0,'correct':0})
+        child=self.start(self.friend, str(parent.share_token))
+        self.start(self.friend, str(parent.share_token))
+        self.assertEqual(referral_stats(self.player, parent), {'started':1,'played':0,'correct':0})
+        self.answer(child,'A')
+        self.assertEqual(referral_stats(self.player, parent), {'started':1,'played':1,'correct':0})
+        self.answer(child)
+        self.assertEqual(referral_stats(self.player, parent), {'started':1,'played':1,'correct':1})
+        self.assertEqual(user_score(self.player)['sharing'],5)
+        self.solved_run(self.third, str(child.share_token))
+        self.assertEqual(referral_stats(self.player, parent), {'started':1,'played':1,'correct':1})
+        self.client.force_login(self.player)
+        for path in [self.url('index'),self.url('progress',self.challenge.pk)]:
+            self.assertContains(self.client.get(path),'data-relay-played>1</strong>')
+        self.client.logout()
+        self.assertNotContains(self.client.get(self.url('index')),'Your link activity')

@@ -1,5 +1,6 @@
 {% extends 'relay_quiz/base.html' %}
 {% block relay_content %}<header class="relay-hero"><p class="relay-kicker">ANSWER. SHARE. KEEP IT GOING.</p><h1>Relay Quiz Challenge</h1><p>Answer correctly to earn points, challenge a friend and keep the relay moving through your community.</p></header><div class="relay-scores"><div><span>Your answer points</span><strong>{{ score.answers }}</strong></div><div><span>Your sharing bonus</span><strong>{{ score.sharing }}</strong></div><div><span>Total relay points</span><strong>{{ score.total }}</strong></div></div>
+{% if request.user.is_authenticated %}{% include 'relay_quiz/referral_stats.html' %}{% endif %}
 <section class="relay-card" id="how-to-play"><h2>How to play &amp; earn points</h2>{% include 'relay_quiz/instructions.html' %}</section>
 {% if manager %}<p><a class="relay-button" href="{% url 'relay_quiz:manage' %}">Super Admin: questions &amp; settings</a></p>{% endif %}
 {% if entries %}<section><h2>Your relays</h2><div class="relay-grid">{% for entry in entries %}<article class="relay-card"><h3>{{ entry.challenge.title }}</h3><p>{% if entry.challenge.active %}Ready to continue{% else %}Paused &middot; points saved{% endif %}</p><a class="relay-button" href="{% url 'relay_quiz:progress' entry.challenge_id %}">Continue relay</a></article>{% endfor %}</div></section>{% endif %}

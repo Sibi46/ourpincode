@@ -10,12 +10,14 @@ After the player's first correct answer, Copy link and WhatsApp actions expose t
 
 The six new tables store challenges, questions, player runs, answer attempts, answer credits and sharing credits. Unique constraints and challenge/run row locks enforce scoring and attribution. Correct-answer values are never placed in participant form fields. Answers are authenticated POST/CSRF operations and rate limited. Public invitations show a player alias instead of phone numbers. Challenge creation and answer-bank management require active Super Admin access.
 
-Homepage and My points include both confirmed Treasure Hunt points and Relay Quiz points; the existing rewards wallet is not modified. The Relay game scores are not cash. The existing Quiz and Puzzles cards retain their Coming soon dialogs.
+Homepage and My points display Treasure Hunt and Relay Quiz totals separately; the existing rewards wallet is not modified. The Relay game scores are not cash. The existing Quiz and Puzzles cards retain their Coming soon dialogs.
 
 Deployment: install the registered `relay_quiz` app migration, collect static assets and restart only the Mypincod services. Migration 0001 adds the six tables and preserves existing users, quizzes and Treasure Hunt progress. Do not reverse it after live participants join. No example challenges or questions are added to production automatically.
 
-Validation includes 26 relay tests plus 146 existing quiz/hunt/onboarding/SEO/pincode tests; a real migration rehearsal; and a three-player browser relay with admin-authored questions, wrong-answer retry, correct awards, invitation signup return, copied link, WhatsApp link, replay deduplication, combined points and 320-1440px layouts.
+Validation includes 27 relay tests plus 146 existing quiz/hunt/onboarding/SEO/pincode tests; a real migration rehearsal; and a three-player browser relay with admin-authored questions, wrong-answer retry, correct awards, invitation signup return, copied link, WhatsApp link, replay deduplication, separate game points and 320-1440px layouts.
 
 Question images are optional JPEG, PNG or WebP uploads, limited to 5 MB and 16 megapixels. Uploads are decoded, normalized and stripped of metadata; administrators can preview them and provide an accessible description. Migration 0002 adds the image and description fields without changing existing questions or credits.
 
 The lobby, challenge page and play screen explain participation and scoring. Each accepted answer opens a one-time result dialog titled ?Challenge your friends?. Personal Copy link and WhatsApp controls unlock after the first correct answer. Refreshing does not reopen the result; eligible players can reopen sharing manually. Wrong answers keep their retry flow and never deduct points.
+
+Your link activity counts distinct directly invited members who started, submitted an answer (right or wrong), and answered correctly. Repeat answers, link visits and downstream invitations do not inflate the count. The lobby deduplicates members across challenges; a challenge screen counts only that challenge. Existing saved runs and answers supply the counts without a migration.
