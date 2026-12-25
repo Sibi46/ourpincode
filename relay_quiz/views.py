@@ -22,7 +22,12 @@ def signup_url(path):
 @require_safe
 def index(request):
     entries = Run.objects.filter(user=request.user).select_related('challenge') if request.user.is_authenticated else []
-    return render(request, 'relay_quiz/index.html', {'challenges': Challenge.objects.filter(active=True).annotate(question_count=Count('questions')), 'entries': entries, 'score': user_score(request.user), 'referrals': referral_stats(request.user), 'manager': is_manager(request.user)})
+    entries = list(entries)
+    by_challenge = {entry.challenge_id: entry for entry in entries}
+    challenges = list(Challenge.objects.filter(active=True).annotate(question_count=Count('questions')))
+    for challenge in challenges:
+        challenge.player_entry = by_challenge.get(challenge.pk)
+    return render(request, 'relay_quiz/index.html', {'challenges': challenges, 'entries': entries, 'score': user_score(request.user), 'referrals': referral_stats(request.user), 'manager': is_manager(request.user)})
 
 @require_safe
 def detail(request, pk, token=None):

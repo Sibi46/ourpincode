@@ -1,5 +1,5 @@
 {% extends 'base.html' %}{% load static %}
 {% block title %}Relay Quiz Challenge | OURPINCODE{% endblock %}
-{% block extra_css %}<link rel="stylesheet" href="{% static 'css/relay-quiz.css' %}?v=2">{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/relay-quiz.css' %}?v=3">{% endblock %}
 {% block register_business_button %}{% endblock %}
 {% block content %}<main class="relay-app"><nav class="relay-crumbs"><a href="{% url 'treasure_hunt:index' %}">Home</a><a href="{% url 'relay_quiz:index' %}">Relay Quiz Challenge</a><a href="{% url 'treasure_hunt:points' %}">My points</a></nav>{% block relay_content %}{% endblock %}<p class="relay-footnote">Points are game scores, not cash. A question earns answer points once per player. A friend earns you a sharing bonus only after their first correct answer in this challenge.</p></main>{% endblock %}
