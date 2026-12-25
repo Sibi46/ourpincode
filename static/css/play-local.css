@@ -23,3 +23,5 @@
 
 
 .section-head:has(.points){flex-wrap:wrap}.section-head .points{display:flex;flex-wrap:wrap;gap:5px;white-space:normal;align-items:center}
+
+@media(min-width:701px){body{padding-bottom:86px}.mobile-nav{display:flex;position:fixed;z-index:9;bottom:0;left:0;right:0;justify-content:center;align-items:center;background:#fff;border-top:1px solid var(--line);padding:8px 24px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -5px 18px #19233808}.mobile-nav a{display:flex;flex:1;max-width:180px;min-height:52px;align-items:center;justify-content:center;flex-direction:column;gap:3px;color:#192338b3;font-size:13px;font-weight:650;border-radius:10px}.mobile-nav span{font-size:25px;line-height:1}.mobile-nav a.active,.mobile-nav a:hover{color:var(--orange);background:#fff4e7}#toast{bottom:100px}}
