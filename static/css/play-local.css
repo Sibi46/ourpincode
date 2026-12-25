@@ -9,3 +9,5 @@
 .save{display:inline-flex;align-items:center;justify-content:center}
 
 .brand .original-logo{display:block;width:44px;height:44px;object-fit:contain;border-radius:8px;flex-shrink:0}@media(max-width:700px){.brand .original-logo{width:34px;height:34px}}
+
+.brand-wordmark .wordmark-our,.brand-wordmark .wordmark-code{color:#f2541b}.brand-wordmark .wordmark-pin,.brand-wordmark .wordmark-domain{color:#192338}
