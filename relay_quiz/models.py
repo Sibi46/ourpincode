@@ -21,6 +21,8 @@ class Challenge(models.Model):
 class Question(models.Model):
     challenge = models.ForeignKey(Challenge, on_delete=models.CASCADE, related_name='questions')
     text = models.CharField(max_length=1000)
+    image = models.ImageField(upload_to='relay_questions/%Y/%m/', blank=True)
+    image_alt = models.CharField(max_length=200, blank=True, verbose_name='Image description')
     option_a = models.CharField(max_length=300)
     option_b = models.CharField(max_length=300)
     option_c = models.CharField(max_length=300)

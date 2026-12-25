@@ -80,7 +80,14 @@ def progress(request, pk):
     share_url = settings.SITE_URL.rstrip('/') + reverse('relay_quiz:invite', args=[entry.share_token]) if solved else ''
     text = 'Join my Relay Quiz Challenge: ' + entry.challenge.title + ' ' + share_url
     options = [(letter, getattr(attempt.question, 'option_' + letter.lower())) for letter in 'ABCD'] if attempt else []
-    return render(request, 'relay_quiz/progress.html', {'challenge': entry.challenge, 'entry': entry, 'attempt': attempt, 'options': options, 'score': run_score(entry), 'solved': len(solved & active_ids), 'total': len(active_ids), 'complete': complete, 'share_url': share_url, 'whatsapp_url': 'https://wa.me/?text=' + quote(text, safe=''), 'friends': entry.share_credits.count()})
+    result_token = request.session.pop('relay_result_' + str(pk), None)
+    answer_result = None
+    if result_token:
+        try:
+            answer_result = entry.attempts.filter(pk=UUID(result_token), answered_at__isnull=False).first()
+        except (ValueError, TypeError):
+            pass
+    return render(request, 'relay_quiz/progress.html', {'challenge': entry.challenge, 'entry': entry, 'attempt': attempt, 'answer_result': answer_result, 'options': options, 'score': run_score(entry), 'solved': len(solved & active_ids), 'total': len(active_ids), 'complete': complete, 'share_url': share_url, 'whatsapp_url': 'https://wa.me/?text=' + quote(text, safe=''), 'friends': entry.share_credits.count()})
 
 @login_required
 @require_POST
@@ -119,6 +126,8 @@ def answer(request, pk):
                     messages.success(request, f'Correct! +{attempt.awarded_points} points.' if attempt.awarded_points else 'Correct. You already earned points for this question.')
                 else:
                     messages.info(request, 'Not quite. No points deducted. Try this different question.')
+        if changed:
+            request.session['relay_result_' + str(pk)] = str(attempt.pk)
     except ValidationError as error:
         messages.error(request, error.messages[0])
     return redirect('relay_quiz:progress', pk=pk)
@@ -151,13 +160,16 @@ def manage_question(request, pk, question_id=None):
     with transaction.atomic():
         challenge = get_object_or_404(Challenge.objects.select_for_update(), pk=pk)
         item = get_object_or_404(Question, pk=question_id, challenge=challenge) if question_id else Question(challenge=challenge)
-        form = QuestionForm(request.POST or None, instance=item)
+        old_name, storage = item.image.name, item.image.storage
+        form = QuestionForm(request.POST or None, request.FILES or None, instance=item)
         if request.method == 'POST' and form.is_valid():
             remaining = challenge.questions.filter(active=True).exclude(pk=item.pk).count() + int(form.cleaned_data['active'])
             if challenge.active and remaining < 2:
                 form.add_error('active', 'Keep at least two active questions, or pause the challenge first.')
             else:
-                form.save()
+                saved = form.save()
+                if old_name and old_name != saved.image.name and old_name.startswith('relay_questions/'):
+                    transaction.on_commit(lambda: storage.delete(old_name))
                 messages.success(request, 'Question saved.')
                 return redirect('relay_quiz:manage_challenge', pk=pk)
     return render(request, 'relay_quiz/manage_question.html', {'challenge': challenge, 'form': form, 'item': item})

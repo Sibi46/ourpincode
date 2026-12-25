@@ -1,4 +1,9 @@
 from datetime import timedelta
+import io
+import tempfile
+from PIL import Image
+from django.conf import settings
+from django.core.files.uploadedfile import SimpleUploadedFile
 from urllib.parse import quote
 from unittest.mock import patch
 from django.core.cache import cache
@@ -22,6 +27,9 @@ class RelayQuizTests(TestCase):
         cls.challenge = Challenge.objects.create(title='Local Relay', active=True)
         cls.questions = [Question.objects.create(challenge=cls.challenge, text='Private bank question '+str(i), option_a='First', option_b='Second', option_c='Third', option_d='Fourth', correct_answer='B') for i in range(3)]
     def setUp(self):
+        files=tempfile.TemporaryDirectory(prefix='.relay-image-test-', dir=settings.BASE_DIR)
+        media=override_settings(MEDIA_ROOT=files.name);media.enable()
+        self.addCleanup(files.cleanup);self.addCleanup(media.disable)
         cache.clear()
         self.client.force_login(self.player)
     def url(self, name, *args):
@@ -230,3 +238,84 @@ class RelayQuizTests(TestCase):
         self.assertFalse(Challenge.objects.filter(title='Bad reward').exists())
         response=self.client.post(self.url('add_question',self.challenge.pk),{'text':'Repeated options','option_a':'Same','option_b':'same','option_c':'Third','option_d':'Fourth','correct_answer':'A','active':'on'})
         self.assertContains(response,'four distinct')
+
+    def image_upload(self, name='question.jpg'):
+        content=io.BytesIO()
+        image=Image.new('RGB',(120,80),'orange')
+        exif=Image.Exif();exif[315]='Private image metadata'
+        image.save(content,'JPEG',exif=exif)
+        return SimpleUploadedFile(name,content.getvalue(),content_type='image/jpeg')
+
+    def image_question_payload(self, upload=None):
+        return {'text':'Look at the illustration and choose an answer','image':upload or self.image_upload(),'image_alt':'An orange rectangle','option_a':'First','option_b':'Second','option_c':'Third','option_d':'Fourth','correct_answer':'B','active':'on'}
+
+    def test_super_admin_question_image_is_sanitized_and_shown_with_options(self):
+        self.client.force_login(self.admin)
+        response=self.client.post(self.url('add_question',self.challenge.pk),self.image_question_payload(self.image_upload('question.jpeg')))
+        self.assertEqual(response.status_code,302)
+        item=Question.objects.get(text='Look at the illustration and choose an answer')
+        self.assertTrue(item.image.name.startswith('relay_questions/'))
+        self.assertTrue(item.image.name.endswith('.jpg'))
+        with item.image.open('rb') as stream:
+            with Image.open(stream) as image:
+                self.assertEqual(image.size,(120,80));self.assertFalse(image.getexif())
+        run=self.start();Question.objects.exclude(pk=item.pk).update(active=False)
+        run.current_attempt=None;run.save(update_fields=['current_attempt'])
+        self.client.post(self.url('next',self.challenge.pk))
+        response=self.client.get(self.url('progress',self.challenge.pk))
+        self.assertContains(response,item.image.url);self.assertContains(response,'An orange rectangle')
+        self.assertContains(response,'name="answer"',count=4)
+
+    def test_invalid_or_oversize_images_are_rejected(self):
+        self.client.force_login(self.admin)
+        svg=SimpleUploadedFile('image.svg',b'<svg><script>alert(1)</script></svg>',content_type='image/svg+xml')
+        response=self.client.post(self.url('add_question',self.challenge.pk),self.image_question_payload(svg))
+        self.assertEqual(response.status_code,200)
+        self.assertFalse(Question.objects.filter(text='Look at the illustration and choose an answer').exists())
+        image=self.image_upload();big=SimpleUploadedFile('big.jpg',image.read()+b'x'*(5*1024*1024),content_type='image/jpeg')
+        response=self.client.post(self.url('add_question',self.challenge.pk),self.image_question_payload(big))
+        self.assertContains(response,'no larger than 5 MB')
+        self.assertFalse(Question.objects.filter(text='Look at the illustration and choose an answer').exists())
+
+    def test_used_question_image_is_locked_and_replacement_cleans_old_unused_file(self):
+        self.client.force_login(self.admin)
+        self.client.post(self.url('add_question',self.challenge.pk),self.image_question_payload())
+        item=Question.objects.get(text='Look at the illustration and choose an answer');old=item.image.name;storage=item.image.storage
+        with self.captureOnCommitCallbacks(execute=True):
+            self.client.post(self.url('edit_question',self.challenge.pk,item.pk),self.image_question_payload())
+        item.refresh_from_db();self.assertNotEqual(item.image.name,old);self.assertFalse(storage.exists(old))
+        run=self.start();Attempt.objects.create(run=run,question=item)
+        locked=item.image.name
+        self.client.force_login(self.admin)
+        self.client.post(self.url('edit_question',self.challenge.pk,item.pk),self.image_question_payload())
+        item.refresh_from_db();self.assertEqual(item.image.name,locked)
+
+    def test_answer_popup_is_one_time_for_correct_and_wrong_without_score_changes(self):
+        run=self.start();first=run.current_attempt_id
+        self.answer(run,'A')
+        response=self.client.get(self.url('progress',self.challenge.pk))
+        self.assertContains(response,'data-auto-open="true"')
+        self.assertContains(response,'Challenge your friends')
+        self.assertContains(response,'Not quite.')
+        self.assertNotContains(response,'data-copy-relay')
+        self.assertEqual(user_score(self.player)['total'],0)
+        response=self.client.get(self.url('progress',self.challenge.pk))
+        self.assertNotContains(response,'data-auto-open="true"')
+        self.answer(run,'B')
+        response=self.client.get(self.url('progress',self.challenge.pk))
+        self.assertContains(response,'data-auto-open="true"')
+        self.assertContains(response,'data-copy-relay',count=2)
+        self.assertContains(response,'Correct answer!')
+        self.assertEqual(user_score(self.player)['total'],10)
+        self.assertNotContains(self.client.get(self.url('progress',self.challenge.pk)),'data-auto-open="true"')
+        self.client.post(self.url('answer',self.challenge.pk),{'attempt':str(first),'answer':'B'})
+        self.assertNotContains(self.client.get(self.url('progress',self.challenge.pk)),'data-auto-open="true"')
+        self.assertEqual(user_score(self.player)['total'],10)
+
+    def test_how_to_play_instructions_on_lobby_detail_and_progress(self):
+        self.start()
+        for path in [self.url('index'),self.url('detail',self.challenge.pk),self.url('progress',self.challenge.pk)]:
+            response=self.client.get(path)
+            self.assertContains(response,'How to play' if path!=self.url('detail',self.challenge.pk) else 'How to play and earn points')
+            self.assertContains(response,'No points are deducted.')
+            self.assertContains(response,'Your friend joins through your link')
