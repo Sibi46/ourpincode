@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="/static/fontawesome/css/all.min.css">
   {% block extra_css %}{% endblock %}
 {% include "includes/site_ui.html" %}
+{% include 'includes/brand_theme.html' %}
 </head>
 <body>
 
@@ -24,7 +25,7 @@
 
   <a href="/" class="ap-topnav-logo">
     <img src="/static/images/ourpincod.jpeg" alt="OUR PINCODE">
-    <span>OUR PINCODE</span>
+    {% include 'includes/brand_wordmark.html' %}
   </a>
 
   {% if request.user.admin_role == 'super_admin' %}

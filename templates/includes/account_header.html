@@ -1,7 +1,7 @@
 {% load interface_language %}
 {% load static %}<link rel="stylesheet" href="{% static 'css/account-shell.css' %}?v=3">
 <header class="account-header" aria-label="Site header">
-  <a class="account-logo" href="/" aria-label="Our Pincode home"><img src="/static/images/ourpincod.jpeg" alt="OUR PINCODE" width="126" height="42"></a>
+  <a class="account-logo" href="/" aria-label="Our Pincode home"><img src="/static/images/ourpincod.jpeg" alt="OUR PINCODE" width="44" height="44">{% include 'includes/brand_wordmark.html' %}</a>
   <div class="account-header-actions">
     {% include 'includes/language_switch.html' %}
     {% if request.user.is_authenticated %}

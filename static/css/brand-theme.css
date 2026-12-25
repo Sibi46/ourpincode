@@ -1,0 +1,149 @@
+/* Shared OURPINCODE brand: orange #f2541b and navy #192338. */
+:root, html[data-theme="light"] {
+  --brand-orange:#f2541b; --brand-navy:#192338;
+  --brand-bg:#fffaf5; --brand-surface:#fff; --brand-text:#192338;
+  --brand-muted:#5e6879; --brand-border:#dce1e9; --brand-soft:#fff1e5;
+  --primary:#f2541b!important; --primary-dark:#192338!important; --secondary:#192338!important;
+  --text-dark:#192338!important; --text-mid:#5e6879!important;
+  --light-bg:#fffaf5!important; --card-bg:#fff!important; --border:#dce1e9!important;
+  --opc-accent:#f2541b!important; --opc-green:#192338!important;
+  --opc-bg:#fffaf5!important; --opc-surface:#fff!important; --opc-text:#192338!important;
+  --opc-muted:#5e6879!important; --opc-line:#dce1e9!important; --opc-soft:#fff1e5!important;
+  --th-forest:#192338!important; --th-action:#192338!important;
+  --th-gold:#f2541b!important; --th-cream:#fff1e5!important;
+  --ap-bg:#fffaf5!important; --ap-surface:#fff!important;
+  --ap-sidebar:#192338!important; --ap-sidebar-2:#243148!important;
+  --ap-accent:#f2541b!important; --ap-accent-lt:#fff1e5!important;
+  --ap-text:#192338!important; --ap-muted:#5e6879!important;
+  --ap-border:#dce1e9!important; --ap-blue:#192338!important;
+  --ap-purple:#192338!important; --ap-teal:#192338!important; --ap-orange:#f2541b!important;
+}
+html[data-theme="dark"] {
+  --brand-bg:#141d2f; --brand-surface:#243148; --brand-text:#f7f8fb;
+  --brand-muted:#c5cede; --brand-border:#435068; --brand-soft:#334159;
+  --opc-bg:#141d2f!important; --opc-surface:#243148!important; --opc-text:#f7f8fb!important;
+  --opc-muted:#c5cede!important; --opc-line:#435068!important; --opc-accent:#f2541b!important;
+  --light-bg:#141d2f!important; --card-bg:#243148!important; --text-dark:#f7f8fb!important;
+  --text-mid:#c5cede!important; --border:#435068!important;
+  --ap-bg:#141d2f!important; --ap-surface:#243148!important; --ap-text:#f7f8fb!important;
+  --ap-muted:#c5cede!important; --ap-border:#435068!important;
+}
+body:not(.play-local-landing) {
+  background:var(--brand-bg)!important; color:var(--brand-text)!important;
+  font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;
+  -webkit-font-smoothing:antialiased;
+}
+body:not(.play-local-landing) :is(button,input,select,textarea) {font-family:inherit}
+body:not(.play-local-landing) :is(h1,h2,h3,h4) {color:var(--brand-text)!important}
+body:not(.play-local-landing) :is(.card,.reg-card,.auth-card,.login-card,.th-card,.ap-card,.form-card,.panel,.modal-content,.box,.type-card) {
+  background:var(--brand-surface)!important; color:var(--brand-text)!important;
+  border-color:var(--brand-border)!important; border-radius:16px;
+}
+body:not(.play-local-landing) :is(.register-wrapper,.login-wrapper,.auth-wrapper) {color:var(--brand-text)}
+body:not(.play-local-landing) :is(.reg-card,.auth-card,.login-card) {
+  border:1px solid var(--brand-border); box-shadow:0 12px 38px #19233810!important;
+}
+body:not(.play-local-landing) :is(.hunt-legacy-account h2,.reg-header h2,.form-group label,.hunt-legacy-account label,.ap-page-title) {color:var(--brand-text)!important}
+body:not(.play-local-landing) :is(.reg-header p,.hunt-legacy-account .th-small,.login-link,.reg-card>p) {color:var(--brand-muted)!important}
+body:not(.play-local-landing) :where(input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type="submit"]):not([type="button"]):not([type="range"]):not([type="color"]),select,textarea) {
+  background:var(--brand-surface)!important; color:var(--brand-text)!important;
+  border-color:var(--brand-border)!important; border-radius:10px;
+  min-height:46px; accent-color:#f2541b;
+}
+body:not(.play-local-landing) :is(input,select,textarea):focus {
+  border-color:#f2541b!important; outline:2px solid #f2541b35; outline-offset:1px;
+}
+body:not(.play-local-landing) :is(input,select,textarea):disabled {
+  background:var(--brand-soft)!important; color:var(--brand-muted)!important;
+}
+body:not(.play-local-landing) input::file-selector-button {background:#192338;color:#fff;border:0;border-radius:7px;padding:9px 12px;margin-right:12px;cursor:pointer}
+body:not(.play-local-landing) :is(input[type="checkbox"],input[type="radio"],input[type="range"],progress) {accent-color:#f2541b}
+body:not(.play-local-landing) :is(button,a,input):is(.btn,[class*="-btn"],[class*="btn-"],.th-button,.ap-btn,.button,[class*="button-"]) {
+  background:#192338!important; background-image:none!important;
+  color:#fff!important; border-color:#192338!important; border-radius:10px;
+}
+body:not(.play-local-landing) :is(button[type="submit"],input[type="submit"],.submit-btn,.btn-primary,.th-primary-action,.ap-btn-primary,.otp-verify-btn) {
+  background:#f2541b!important; background-image:none!important;
+  color:#192338!important; border-color:#f2541b!important; font-weight:700;
+}
+body:not(.play-local-landing) :is(button,a,input):is(.btn,[class*="-btn"],[class*="btn-"],.th-button,.ap-btn,.button,[class*="button-"]):hover {
+  background:#f2541b!important; color:#192338!important; border-color:#f2541b!important;
+}
+body:not(.play-local-landing) :is(button[type="submit"],input[type="submit"],.submit-btn,.btn-primary,.th-primary-action,.ap-btn-primary):hover {
+  background:#192338!important; color:#fff!important; border-color:#192338!important;
+}
+body:not(.play-local-landing) :is(.th-password-eye,.th-password-eye:hover,.toast-close,.modal-close,.close-btn,.back-btn,.password-eye,.password-toggle,.toggle-password,.toggle-pwd) {
+  background:transparent!important; background-image:none!important; color:var(--brand-text)!important;
+}
+body:not(.play-local-landing) [data-hunt-account-form] .th-password-eye {min-height:44px;border:0!important}
+body:not(.play-local-landing) :is(button,a,input):disabled {opacity:.55!important;cursor:not-allowed}
+body:not(.play-local-landing) :is(a,button,input,select,textarea):focus-visible {outline:3px solid #f2541b!important;outline-offset:3px}
+body:not(.play-local-landing) :is(.reg-card,.auth-card,.login-card,.hunt-legacy-account) a:not([class*="btn"]):not(.th-button) {color:var(--brand-text)!important;text-underline-offset:4px}
+body:not(.play-local-landing) :is(.reg-card,.auth-card,.login-card,.hunt-legacy-account) a:not([class*="btn"]):not(.th-button):hover {color:#f2541b!important}
+body:not(.play-local-landing) :is(.type-icon,.type-badge,.reg-section-pill,.collar-icon,.otp-box,.role-badge,.ap-role-pill) {
+  background:var(--brand-soft)!important; color:var(--brand-text)!important; border-color:#f2541b55!important;
+}
+body:not(.play-local-landing) :is(.type-card,.collar-card):is(:hover,.selected,.active) {border-color:#f2541b!important;background:var(--brand-soft)!important}
+body:not(.play-local-landing) :is(.account-header,.navbar,.pnav,.msg-topbar,.th-game-header,.ap-topnav) {
+  background:var(--brand-surface)!important; color:var(--brand-text)!important; border-color:var(--brand-border)!important;
+}
+body:not(.play-local-landing) :is(.ap-sidebar,.admin-sidebar,.sidebar-nav) {background:#192338!important;color:#fff!important}
+body:not(.play-local-landing) .ap-sidebar :is(a,h2,h3) {color:#fff!important}
+body:not(.play-local-landing) .ap-sidebar a:is(.active,:hover) {background:#f2541b!important;color:#192338!important}
+body:not(.play-local-landing) :is(.opc-bottom-nav,.th-game-nav) {
+  background:#192338!important; color:#fff!important; border-color:#192338!important;
+}
+body:not(.play-local-landing) :is(.opc-bottom-nav,.th-game-nav)>a {color:#fff!important}
+body:not(.play-local-landing) :is(.opc-bottom-nav,.th-game-nav)>a:is(:hover,[aria-current]) {background:#f2541b!important;color:#192338!important}
+body:not(.play-local-landing) :is(.account-dashboard-link,.account-signout-link,.pnav-create) {background:#192338!important;color:#fff!important;border-color:#192338!important}
+body:not(.play-local-landing) :is(.account-profile-icon,.th-signout,.th-account-link,.pnav-logo,.th-game-brand,.ap-topnav-logo) {color:var(--brand-text)!important}
+body:not(.play-local-landing) :is(.th-current,.th-hero,.adv-hero,.campus-hero,.page-banner,.module-hero) {background:#192338!important;background-image:none!important;color:#fff!important}
+body:not(.play-local-landing) :is(.th-current,.th-hero,.adv-hero,.campus-hero,.page-banner,.module-hero) :is(h1,h2,h3,p,.th-clue,.th-kicker) {color:#fff!important}
+body:not(.play-local-landing) :is(.th-current,.th-hero) .th-button {background:#f2541b!important;color:#192338!important;border-color:#f2541b!important}
+body:not(.play-local-landing) :is(.th-complete,.th-location-pill,.th-score-strip>div,.th-tag,.ap-stat-icon) {background:var(--brand-soft)!important;color:var(--brand-text)!important;border-color:var(--brand-border)!important}
+body:not(.play-local-landing) :is(.th-score-strip strong,.th-tag,.th-kicker,.th-location-pill,.th-small,.th-medal) {color:var(--brand-text)!important}
+body:not(.play-local-landing) .th-complete .th-medal {color:#f2541b!important}
+body:not(.play-local-landing) .th-shell a:not(.th-button) {color:var(--brand-text)!important}
+body:not(.play-local-landing) :is(.pnav-logo .ou,.pnav-logo .pc) {color:#f2541b!important}
+body:not(.play-local-landing) :is(.pnav-links a,.th-game-account a) {border-color:var(--brand-border)!important}
+body:not(.play-local-landing) .pnav-links a:is(.active,:hover) {color:var(--brand-text)!important;background:var(--brand-soft)!important}
+@media(max-width:600px) {
+  body:not(.play-local-landing) .hunt-legacy-account.reg-card {margin:20px auto;padding:24px 18px}
+}
+@media(prefers-reduced-motion:reduce) {body:not(.play-local-landing) :is(button,a,input){transition:none!important}}
+
+/* Shared identity on account, community, hunt and admin headers. */
+.site-brand-wordmark{display:inline-block!important;white-space:nowrap;font-size:20px;font-weight:800;letter-spacing:-.8px;line-height:1.15}
+.site-brand-wordmark>span{display:inline!important}
+.site-brand-wordmark .brand-our,.site-brand-wordmark .brand-code{color:#f2541b!important}
+.site-brand-wordmark .brand-pin,.site-brand-wordmark .brand-domain{color:#192338!important}
+.site-brand-wordmark .brand-domain{display:inline!important;font-size:12px!important;letter-spacing:-.3px!important}
+html[data-theme="dark"] .site-brand-wordmark .brand-pin,html[data-theme="dark"] .site-brand-wordmark .brand-domain{color:#f7f8fb!important}
+body:not(.play-local-landing) .account-header{display:flex!important;flex-wrap:wrap;gap:10px;padding-block:10px}
+body:not(.play-local-landing) .account-header .account-logo{gap:8px;min-width:0}
+body:not(.play-local-landing) .account-header .account-logo img{width:44px;height:44px;max-width:none;object-fit:contain;border-radius:8px}
+body:not(.play-local-landing) .account-header-actions{margin-left:auto;max-width:100%}
+body:not(.play-local-landing) .th-game-brand .site-brand-wordmark{font-size:20px}
+body:not(.play-local-landing) :is(.account-profile-icon,.account-theme-btn){background:var(--brand-soft)!important;color:var(--brand-text)!important}
+body:not(.play-local-landing) .th-game .th-game-brand{color:var(--brand-text)!important}
+@media(max-width:600px){.site-brand-wordmark{font-size:18px}.site-brand-wordmark .brand-domain{font-size:11px!important}body:not(.play-local-landing) .account-header .account-logo img{width:36px;height:36px}}
+
+/* Dashboard and administration modules use the same surfaces and actions. */
+body:not(.play-local-landing) :is(.ap-main,.dash-body,.dash-main,.team-wrap){background:var(--brand-bg)!important;color:var(--brand-text)!important}
+body:not(.play-local-landing) :is(.team-card,.sa-section,.dsec-card,.dash-sidebar,.team-note,.ap-stat-card){background:var(--brand-surface)!important;color:var(--brand-text)!important;border-color:var(--brand-border)!important}
+body:not(.play-local-landing) :is(.team-hero,.wallet-card){background:#192338!important;background-image:none!important;color:#fff!important}
+body:not(.play-local-landing) :is(.team-hero,.wallet-card) :is(h1,h2,h3,p){color:#fff!important}
+body:not(.play-local-landing) .team-hero .team-kicker{color:#f2541b!important}
+body:not(.play-local-landing) .team-button{background:#192338!important;color:#fff!important;border:1px solid #192338}
+body:not(.play-local-landing) .team-button.light{background:var(--brand-soft)!important;color:var(--brand-text)!important;border-color:#f2541b55}
+body:not(.play-local-landing) .team-hero .team-button{background:#f2541b!important;color:#192338!important;border-color:#f2541b}
+body:not(.play-local-landing) .team-button:hover{background:#f2541b!important;color:#192338!important}
+body:not(.play-local-landing) :is(.sa-action,.sa-section-head,.team-table th,.team-pill,.prof-ind-pill,.prof-ind-tag){background:var(--brand-surface)!important;color:var(--brand-text)!important;border-color:var(--brand-border)!important}
+body:not(.play-local-landing) :is(.sa-action:hover,.prof-ind-pill.selected,.sb-item.active){background:var(--brand-soft)!important;color:var(--brand-text)!important;border-color:#f2541b!important}
+body:not(.play-local-landing) :is(.sa-action i,.sa-section-icon,.ap-stat-icon,.dsec-header h2 i){color:#f2541b!important}
+body:not(.play-local-landing) .sa-section-icon{background:var(--brand-soft)!important}
+body:not(.play-local-landing) .ap-stat-card{border-left-color:#f2541b!important}
+body:not(.play-local-landing) :is(.sp-avatar,.cand-card-avatar){background:#192338!important;background-image:none!important;color:#fff!important}
+body:not(.play-local-landing) input::placeholder,body:not(.play-local-landing) textarea::placeholder{color:var(--brand-muted);opacity:.85}
+
+body:not(.play-local-landing) .ap-topnav-logout{background:#192338!important;color:#fff!important;border-color:#192338!important}
