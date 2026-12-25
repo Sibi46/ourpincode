@@ -40,7 +40,7 @@ class Run(models.Model):
     current_attempt = models.ForeignKey('Attempt', null=True, blank=True, on_delete=models.SET_NULL, related_name='+')
     started_at = models.DateTimeField(auto_now_add=True)
     class Meta:
-        constraints = [models.UniqueConstraint(fields=['challenge', 'user'], name='relay_one_run_per_user'), models.CheckConstraint(condition=~models.Q(inviter=models.F('pk')), name='relay_no_self_invite')]
+        constraints = [models.UniqueConstraint(fields=['challenge', 'user'], name='relay_one_run_per_user')]
 
 class Attempt(models.Model):
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
@@ -67,5 +67,3 @@ class ShareCredit(models.Model):
     recipient = models.OneToOneField(Run, on_delete=models.CASCADE, related_name='referral_credit')
     amount = models.PositiveSmallIntegerField()
     created_at = models.DateTimeField(auto_now_add=True)
-    class Meta:
-        constraints = [models.CheckConstraint(condition=~models.Q(inviter=models.F('recipient')), name='relay_no_self_credit')]

@@ -108,15 +108,7 @@ class Migration(migrations.Migration):
             constraint=models.UniqueConstraint(fields=('challenge', 'user'), name='relay_one_run_per_user'),
         ),
         migrations.AddConstraint(
-            model_name='run',
-            constraint=models.CheckConstraint(condition=models.Q(('inviter', models.F('pk')), _negated=True), name='relay_no_self_invite'),
-        ),
-        migrations.AddConstraint(
             model_name='answercredit',
             constraint=models.UniqueConstraint(fields=('run', 'question'), name='relay_answer_once_per_question'),
-        ),
-        migrations.AddConstraint(
-            model_name='sharecredit',
-            constraint=models.CheckConstraint(condition=models.Q(('inviter', models.F('recipient')), _negated=True), name='relay_no_self_credit'),
         ),
     ]
