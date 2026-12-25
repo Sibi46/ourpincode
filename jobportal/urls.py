@@ -16,6 +16,7 @@ from django.contrib.sitemaps import views as sitemap_views
 from .seo import SITEMAPS, robots, sitemap_index
 
 urlpatterns = [
+    path('relay-quiz/', include('relay_quiz.urls')),
     path('treasure-hunt/', include('treasure_hunt.urls')),
     path("coming-soon/tuition/", TemplateView.as_view(template_name="coming_soon.html", extra_context={"feature": "Tuition"})),
     path("coming-soon/school/", TemplateView.as_view(template_name="coming_soon.html", extra_context={"feature": "School"})),

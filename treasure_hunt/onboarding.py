@@ -41,12 +41,24 @@ def destination(intent):
     return reverse('treasure_hunt:play')
 
 
+def account_destination(request, intent):
+    from django.urls import resolve, Resolver404
+    value = request.POST.get('return_to', '') if request.method == 'POST' else request.GET.get('return_to', '')
+    if value.startswith('/relay-quiz/'):
+        try:
+            if resolve(value).view_name in {'relay_quiz:index', 'relay_quiz:detail', 'relay_quiz:invite'}:
+                return value
+        except Resolver404:
+            pass
+    return destination(intent)
+
+
 @require_http_methods(['GET', 'POST'])
 def account(request):
     intent = request.POST.get('intent') if request.method == 'POST' else request.GET.get('intent', 'participate')
     intent = intent if intent in {'shop', 'participate'} else 'participate'
     if request.user.is_authenticated:
-        url = destination(intent)
+        url = account_destination(request, intent)
         if request.headers.get('X-Requested-With') == 'XMLHttpRequest':
             return JsonResponse({'success': True, 'url': url})
         return redirect(url)
@@ -86,7 +98,7 @@ def account(request):
                     from .otp import consume_signup
                     consume_signup(request)
                 login(request, user, backend='django.contrib.auth.backends.ModelBackend')
-                url = destination(data['intent'])
+                url = account_destination(request, data['intent'])
                 if request.headers.get('X-Requested-With') == 'XMLHttpRequest':
                     return JsonResponse({'success': True, 'url': url})
                 return redirect(url)
@@ -94,7 +106,7 @@ def account(request):
             return JsonResponse({'success': False, 'errors': form.errors.get_json_data()}, status=status if status != 200 else 400)
         status = status if status != 200 else 400
     return render(request, 'treasure_hunt/account.html', {'account_form': form, 'legacy_account_ui': True,
-        'account_next': destination(intent)}, status=status)
+        'account_next': account_destination(request, intent), 'account_return': account_destination(request, intent) if account_destination(request, intent).startswith('/relay-quiz/') else ''}, status=status)
 
 
 class ShopForm(forms.Form):

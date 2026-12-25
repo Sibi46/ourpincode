@@ -2,6 +2,7 @@ from django.shortcuts import redirect
 
 # Pages anyone can visit without logging in
 PUBLIC_PREFIXES = [
+    '/relay-quiz/',  # Public invitations; play/admin views enforce authentication.
     '/treasure-hunt/',  # Views enforce participant, selfie and Super Admin permissions
     '/coming-soon/',  # Public feature notices linked from the homepage
     '/admin-panel/login/',       # credential entry; the view checks admin membership

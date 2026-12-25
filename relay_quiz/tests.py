@@ -1,0 +1,232 @@
+from datetime import timedelta
+from urllib.parse import quote
+from unittest.mock import patch
+from django.core.cache import cache
+from django.db import IntegrityError, transaction
+from django.test import Client, TestCase, override_settings
+from django.urls import reverse
+from django.utils import timezone
+from jobs.models import User
+from .models import Challenge, Question, Run, Attempt, AnswerCredit, ShareCredit
+from .services import user_score
+
+@override_settings(ALLOWED_HOSTS=['testserver'], SECURE_SSL_REDIRECT=False, PASSWORD_HASHERS=['django.contrib.auth.hashers.MD5PasswordHasher'])
+class RelayQuizTests(TestCase):
+    @classmethod
+    def setUpTestData(cls):
+        cls.player = User.objects.create_user('relay-player', password='local-test', pincode='600073')
+        cls.friend = User.objects.create_user('relay-friend', password='local-test', pincode='600073')
+        cls.third = User.objects.create_user('relay-third', password='local-test', pincode='600073')
+        cls.admin = User.objects.create_user('relay-admin', password='local-test', admin_role='super_admin', pincode='600073')
+        cls.staff = User.objects.create_user('relay-staff', is_staff=True, pincode='600073')
+        cls.challenge = Challenge.objects.create(title='Local Relay', active=True)
+        cls.questions = [Question.objects.create(challenge=cls.challenge, text='Private bank question '+str(i), option_a='First', option_b='Second', option_c='Third', option_d='Fourth', correct_answer='B') for i in range(3)]
+    def setUp(self):
+        cache.clear()
+        self.client.force_login(self.player)
+    def url(self, name, *args):
+        return reverse('relay_quiz:'+name,args=args)
+    def start(self, user=None, invite=''):
+        user=user or self.player
+        self.client.force_login(user)
+        response=self.client.post(self.url('start',self.challenge.pk),{'invite':invite})
+        self.assertEqual(response.status_code,302)
+        return Run.objects.get(challenge=self.challenge,user=user)
+    def answer(self, run, value='B', extra=None):
+        run.refresh_from_db()
+        return self.client.post(self.url('answer',self.challenge.pk),{'attempt':str(run.current_attempt_id),'answer':value,**(extra or {})})
+    def solved_run(self, user=None, invite=''):
+        run=self.start(user,invite)
+        self.answer(run)
+        run.refresh_from_db()
+        return run
+    def test_public_pages_and_authenticated_post_start(self):
+        self.client.logout()
+        for path in [self.url('index'),self.url('detail',self.challenge.pk)]:
+            self.assertEqual(self.client.get(path).status_code,200)
+        self.assertEqual(self.client.get(self.url('start',self.challenge.pk)).status_code,302)
+        self.assertEqual(Run.objects.count(),0)
+        self.client.force_login(self.player)
+        self.assertEqual(self.client.get(self.url('start',self.challenge.pk)).status_code,405)
+        secure=Client(enforce_csrf_checks=True);secure.force_login(self.player)
+        self.assertEqual(secure.post(self.url('start',self.challenge.pk)).status_code,403)
+        self.assertEqual(Run.objects.count(),0)
+    def test_correct_answer_credits_once_and_exposes_share_actions(self):
+        run=self.start();attempt=run.current_attempt
+        self.answer(run,extra={'points':'99999','user':self.friend.pk})
+        self.assertEqual(user_score(self.player),{'answers':10,'sharing':0,'total':10})
+        response=self.client.get(self.url('progress',self.challenge.pk))
+        self.assertContains(response,'Copy link');self.assertContains(response,'https://wa.me/')
+        self.assertContains(response,self.url('invite',run.share_token))
+        self.client.post(self.url('answer',self.challenge.pk),{'attempt':str(attempt.pk),'answer':'B'})
+        self.assertEqual(AnswerCredit.objects.count(),1)
+        self.assertEqual(user_score(self.player)['total'],10)
+    def test_wrong_answer_changes_question_without_deduction_or_answer_leak(self):
+        run=self.start();first=run.current_attempt
+        self.answer(run,'A');run.refresh_from_db()
+        self.assertNotEqual(run.current_attempt.question_id,first.question_id)
+        self.assertNotEqual(run.current_attempt_id,first.pk)
+        self.assertEqual(user_score(self.player)['total'],0)
+        response=self.client.get(self.url('progress',self.challenge.pk))
+        self.assertNotContains(response,'name="correct_answer"');self.assertNotContains(response,'data-copy-relay')
+        self.assertNotContains(response,'Private bank question '+str(self.questions.index(first.question)))
+        self.assertContains(response,'No points deducted')
+        current=run.current_attempt_id
+        self.client.post(self.url('answer',self.challenge.pk),{'attempt':str(first.pk),'answer':'B'})
+        run.refresh_from_db();self.assertEqual(run.current_attempt_id,current)
+        self.assertEqual(AnswerCredit.objects.count(),0)
+    def test_wrong_questions_cycle_and_previously_solved_questions_never_recredit(self):
+        run=self.start();self.answer(run)
+        self.client.post(self.url('next',self.challenge.pk));run.refresh_from_db()
+        for _ in range(6):
+            previous=run.current_attempt.question_id
+            self.answer(run,'A');run.refresh_from_db()
+            self.assertNotEqual(run.current_attempt.question_id,previous)
+        self.assertEqual(AnswerCredit.objects.count(),1)
+        self.assertEqual(user_score(self.player)['total'],10)
+    def test_friend_correct_awards_parent_once_and_relay_continues(self):
+        parent=self.solved_run()
+        friend=self.start(self.friend,str(parent.share_token))
+        self.answer(friend,'A');self.assertEqual(ShareCredit.objects.count(),0)
+        self.answer(friend,'B')
+        self.assertEqual(user_score(self.friend)['total'],10)
+        self.assertEqual(user_score(self.player)['total'],15)
+        self.client.post(self.url('next',self.challenge.pk));self.answer(friend)
+        self.assertEqual(user_score(self.friend)['total'],20)
+        self.assertEqual(ShareCredit.objects.count(),1)
+        third=self.solved_run(self.third,str(friend.share_token))
+        self.assertEqual(user_score(self.third)['total'],10)
+        self.assertEqual(user_score(self.friend)['total'],25)
+        self.assertEqual(ShareCredit.objects.count(),2)
+    def test_invitation_must_be_earned_and_get_never_creates_participation(self):
+        run=self.start()
+        self.client.logout()
+        self.assertEqual(self.client.get(self.url('invite',run.share_token)).status_code,404)
+        self.client.force_login(self.player);self.answer(run)
+        self.client.logout();response=self.client.get(self.url('invite',run.share_token))
+        self.assertEqual(response.status_code,200)
+        self.assertContains(response,'Sign in to start');self.assertContains(response,'return_to=')
+        self.assertEqual(Run.objects.count(),1);self.assertEqual(ShareCredit.objects.count(),0)
+    def test_self_existing_players_and_changing_invites_do_not_reassign_credit(self):
+        parent=self.solved_run()
+        self.start(self.player,str(parent.share_token))
+        parent.refresh_from_db();self.assertIsNone(parent.inviter)
+        friend=self.solved_run(self.friend)
+        self.start(self.friend,str(parent.share_token))
+        friend.refresh_from_db();self.assertIsNone(friend.inviter)
+        third=self.solved_run(self.third,str(parent.share_token))
+        self.start(self.third,str(friend.share_token))
+        third.refresh_from_db();self.assertEqual(third.inviter_id,parent.pk)
+        self.assertEqual(ShareCredit.objects.count(),1)
+    def test_ownership_and_missing_or_invalid_answer_inputs(self):
+        run=self.start();self.client.force_login(self.friend)
+        self.assertEqual(self.client.get(self.url('progress',self.challenge.pk)).status_code,404)
+        own=self.start(self.friend)
+        self.assertEqual(self.client.post(self.url('answer',self.challenge.pk),{'attempt':str(run.current_attempt_id),'answer':'B'}).status_code,404)
+        self.assertEqual(self.client.post(self.url('answer',self.challenge.pk),{'attempt':'bogus','answer':'B'}).status_code,400)
+        self.answer(own,'ZZ');self.assertEqual(AnswerCredit.objects.count(),0)
+        self.assertEqual(Attempt.objects.filter(answered_at__isnull=False).count(),0)
+    def test_paused_challenge_preserves_progress_and_prevents_awards(self):
+        run=self.start();Challenge.objects.filter(pk=self.challenge.pk).update(active=False)
+        self.answer(run)
+        self.assertEqual(AnswerCredit.objects.count(),0)
+        self.assertEqual(self.client.get(self.url('progress',self.challenge.pk)).status_code,200)
+        self.assertEqual(self.client.post(self.url('start',self.challenge.pk)).status_code,302)
+    def test_super_admin_only_question_and_reward_setup(self):
+        for user in [self.player,self.staff]:
+            self.client.force_login(user)
+            self.assertEqual(self.client.get(self.url('manage')).status_code,403)
+            self.assertEqual(self.client.post(self.url('add_question',self.challenge.pk),{}).status_code,403)
+        self.client.force_login(self.admin)
+        self.assertEqual(self.client.get(self.url('manage')).status_code,200)
+        response=self.client.post(self.url('manage'),{'title':'New draft','description':'For local friends','answer_points':20,'share_points':7})
+        self.assertEqual(response.status_code,302)
+        challenge=Challenge.objects.get(title='New draft');self.assertFalse(challenge.active)
+        response=self.client.post(self.url('manage_challenge',challenge.pk),{'title':challenge.title,'answer_points':20,'share_points':7,'active':'on'})
+        self.assertContains(response,'at least two active questions')
+        self.assertFalse(Challenge.objects.get(pk=challenge.pk).active)
+    def test_question_forms_validate_options_lock_used_content_and_can_disable(self):
+        run=self.start();q=run.current_attempt.question
+        self.client.force_login(self.admin)
+        payload={'text':'Changed content','option_a':'X','option_b':'Y','option_c':'Z','option_d':'Q','correct_answer':'A','active':'on'}
+        self.client.post(self.url('edit_question',self.challenge.pk,q.pk),payload)
+        q.refresh_from_db();self.assertNotEqual(q.text,'Changed content');self.assertEqual(q.correct_answer,'B')
+        payload.pop('active');self.client.post(self.url('edit_question',self.challenge.pk,q.pk),payload)
+        q.refresh_from_db();self.assertFalse(q.active)
+        other=self.challenge.questions.filter(active=True).first()
+        self.client.post(self.url('edit_question',self.challenge.pk,other.pk),{'text':other.text,'option_a':'Same','option_b':'Same','option_c':'C','option_d':'D','correct_answer':'B','active':'on'})
+        other.refresh_from_db();self.assertEqual(other.option_a,'First')
+    def test_reward_rates_are_snapshotted_at_join(self):
+        parent=self.solved_run()
+        Challenge.objects.filter(pk=self.challenge.pk).update(answer_points=20,share_points=7)
+        friend=self.solved_run(self.friend,str(parent.share_token))
+        self.assertEqual(user_score(self.friend)['answers'],20)
+        self.assertEqual(user_score(self.player)['sharing'],5)
+        self.assertEqual(friend.share_points,7)
+    def test_database_constraints_reject_duplicate_score_events(self):
+        run=self.solved_run()
+        with self.assertRaises(IntegrityError),transaction.atomic():
+            AnswerCredit.objects.create(run=run,question=run.current_attempt.question,amount=10)
+        with self.assertRaises(IntegrityError),transaction.atomic():
+            Run.objects.create(challenge=self.challenge,user=self.player)
+    def test_combined_home_and_points_page_include_relay_scores(self):
+        self.solved_run()
+        response=self.client.get(reverse('treasure_hunt:index'))
+        self.assertEqual(response.context['landing_points'],10)
+        response=self.client.get(reverse('treasure_hunt:points'))
+        self.assertEqual(response.context['total_points'],10)
+        self.assertContains(response,'Relay Quiz Challenge')
+    def test_signup_return_destination_is_internal_safe_and_survives_login(self):
+        run=self.solved_run();path=self.url('invite',run.share_token)
+        self.client.logout()
+        response=self.client.get(reverse('treasure_hunt:account')+'?intent=participate&return_to='+quote(path,safe=''))
+        self.assertContains(response,'name="return_to"');self.assertEqual(response.context['account_next'],path)
+        response=self.client.get(reverse('treasure_hunt:account')+'?return_to=https://evil.example/')
+        self.assertEqual(response.context['account_return'],'')
+        response=self.client.post(reverse('treasure_hunt:account'),{'mode':'login','intent':'participate','phone':'9000000001','password':'local-test','return_to':path})
+        # Unknown phones do not authenticate or create a participant.
+        self.assertEqual(response.status_code,400);self.assertEqual(Run.objects.count(),1)
+        self.client.force_login(self.friend)
+        self.assertRedirects(self.client.get(reverse('treasure_hunt:account')+'?return_to='+quote(path,safe='')),path)
+    def test_stale_next_requests_keep_current_pending_question(self):
+        run=self.start();attempt=run.current_attempt_id
+        self.client.post(self.url('next',self.challenge.pk));run.refresh_from_db()
+        self.assertEqual(run.current_attempt_id,attempt)
+        self.assertEqual(Attempt.objects.count(),1)
+    def test_share_credit_cannot_repeat_for_different_parent(self):
+        parent=self.solved_run();friend=self.solved_run(self.friend,str(parent.share_token));third=self.solved_run(self.third)
+        with self.assertRaises(IntegrityError),transaction.atomic():
+            ShareCredit.objects.create(inviter=third,recipient=friend,amount=500)
+    def test_answer_rate_limit(self):
+        run=self.start()
+        with patch('jobs.views._rate_limit',return_value=False):
+            self.assertEqual(self.answer(run).status_code,429)
+        self.assertEqual(AnswerCredit.objects.count(),0)
+
+    def test_successful_verified_signup_returns_to_friend_invitation(self):
+        parent=self.solved_run()
+        path=self.url('invite',parent.share_token)
+        self.client.logout()
+        with patch('treasure_hunt.otp.verify_signup',return_value=''),patch('treasure_hunt.otp.consume_signup'):
+            response=self.client.post(reverse('treasure_hunt:account'),{'mode':'create','intent':'participate','name':'New Friend','phone':'9000000099','password':'local-test','confirm_password':'local-test','otp':'123456','return_to':path})
+        self.assertRedirects(response,path)
+        friend=User.objects.get(username='9000000099')
+        self.assertFalse(Run.objects.filter(user=friend).exists())
+        run=self.start(friend,str(parent.share_token));self.answer(run)
+        self.assertEqual(user_score(parent.user)['sharing'],5)
+
+    def test_disabling_current_question_cannot_score_a_stale_answer(self):
+        run=self.start();old=run.current_attempt_id
+        Question.objects.filter(pk=run.current_attempt.question_id).update(active=False)
+        self.answer(run)
+        self.assertEqual(AnswerCredit.objects.count(),0)
+        self.client.post(self.url('next',self.challenge.pk));run.refresh_from_db()
+        self.assertNotEqual(old,run.current_attempt_id)
+
+    def test_challenge_points_are_bounded_and_bank_requires_distinct_options(self):
+        self.client.force_login(self.admin)
+        response=self.client.post(self.url('manage'),{'title':'Bad reward','answer_points':99999,'share_points':5})
+        self.assertEqual(response.status_code,200)
+        self.assertFalse(Challenge.objects.filter(title='Bad reward').exists())
+        response=self.client.post(self.url('add_question',self.challenge.pk),{'text':'Repeated options','option_a':'Same','option_b':'same','option_c':'Third','option_d':'Fourth','correct_answer':'A','active':'on'})
+        self.assertContains(response,'four distinct')

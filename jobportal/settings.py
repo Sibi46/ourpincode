@@ -138,6 +138,7 @@ INSTALLED_APPS = [
     'portal',
     'coupons',
     'quiz',
+    'relay_quiz',
     'newsdesk',
     'tuition',
     'treasure_hunt.apps.TreasureHuntConfig',

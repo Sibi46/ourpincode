@@ -91,6 +91,7 @@
 <p><a class="sa-action" href="{% url 'treasure_hunt:manage' %}">Treasure Hunt: shops, clues, questions &amp; QR codes</a></p>
 <p><a class="sa-action" href="{% url 'day_admin' %}">PincodeDay &amp; Promotion Admins</a></p>
 {% include "assigned_admin/main_overview.html" %}
+<p><a class="sa-action" href="{% url 'relay_quiz:manage' %}">Relay Quiz Challenge: questions, points &amp; sharing bonus</a></p>
 <!-- ── NEEDS ATTENTION BANNER ── -->
 {% if pending_jobs_count or paid_verify_count or pending_ad_posts or community_pending_count or voucher_biz_pending or voucher_slot_pending or pending_offers_count %}
 <div style="background:linear-gradient(135deg,#FEF3C7,#FEF9C3);border:1.5px solid #FCD34D;border-radius:14px;padding:14px 18px;margin-bottom:20px;display:flex;flex-wrap:wrap;gap:10px;align-items:center">

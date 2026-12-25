@@ -55,6 +55,8 @@ def editable(hunt):
 def index(request):
     from jobportal.seo import public_offers
     points = (PointEvent.objects.filter(visit__participation__user=request.user).aggregate(total=Sum('amount'))['total'] or 0) if request.user.is_authenticated else 0
+    from relay_quiz.services import user_score
+    points += user_score(request.user)['total']
     return render(request, 'treasure_hunt/index.html', {
         'landing_points': points,
         'landing_offers': list(public_offers().select_related('owner')[:3]),
@@ -70,8 +72,11 @@ def my_points(request):
     ).order_by('-started_at', '-pk'))
     for entry in entries:
         entry.pending_points = entry.pending_count * 10
+    from relay_quiz.services import user_score
+    relay_score = user_score(request.user)
     return render(request, 'treasure_hunt/points.html', {
-        'entries': entries, 'total_points': sum(entry.earned for entry in entries),
+        'relay_score': relay_score,
+        'entries': entries, 'total_points': sum(entry.earned for entry in entries) + relay_score['total'],
         'pending_points': sum(entry.pending_points for entry in entries),
     })
 

@@ -1,0 +1,163 @@
+from urllib.parse import quote
+from uuid import UUID
+from django.conf import settings
+from django.contrib import messages
+from django.contrib.auth.decorators import login_required
+from django.core.exceptions import ValidationError
+from django.db import transaction
+from django.db.models import Count
+from django.http import HttpResponseBadRequest
+from django.shortcuts import get_object_or_404, redirect, render
+from django.urls import reverse
+from django.views.decorators.http import require_POST, require_safe, require_http_methods
+from treasure_hunt.views import manager_only, is_manager
+from .models import Challenge, Question, Run, Attempt
+from .forms import ChallengeForm, QuestionForm
+from .services import assign_question, submit_answer, user_score, run_score
+
+
+def signup_url(path):
+    return reverse('treasure_hunt:account') + '?intent=participate&return_to=' + quote(path, safe='')
+
+@require_safe
+def index(request):
+    entries = Run.objects.filter(user=request.user).select_related('challenge') if request.user.is_authenticated else []
+    return render(request, 'relay_quiz/index.html', {'challenges': Challenge.objects.filter(active=True).annotate(question_count=Count('questions')), 'entries': entries, 'score': user_score(request.user), 'manager': is_manager(request.user)})
+
+@require_safe
+def detail(request, pk, token=None):
+    challenge = get_object_or_404(Challenge, pk=pk)
+    entry = Run.objects.filter(challenge=challenge, user=request.user).first() if request.user.is_authenticated else None
+    if not challenge.active and not entry and not is_manager(request.user):
+        from django.http import Http404
+        raise Http404
+    inviter = None
+    if token:
+        inviter = get_object_or_404(Run, share_token=token, challenge=challenge, user__is_active=True)
+        if not inviter.answer_credits.exists():
+            from django.http import Http404
+            raise Http404
+    return render(request, 'relay_quiz/detail.html', {'challenge': challenge, 'entry': entry, 'inviter': inviter, 'signup_url': signup_url(request.path)})
+
+@require_safe
+def invite(request, token):
+    inviter = get_object_or_404(Run, share_token=token, user__is_active=True)
+    return detail(request, pk=inviter.challenge_id, token=token)
+
+@login_required
+@require_POST
+def start(request, pk):
+    with transaction.atomic():
+        challenge = get_object_or_404(Challenge.objects.select_for_update(), pk=pk)
+        if not challenge.active or not challenge.questions.filter(active=True).exists():
+            messages.info(request, 'This challenge is not open yet. Your points stay saved.')
+            return redirect('relay_quiz:index')
+        inviter = None
+        value = request.POST.get('invite', '')
+        if value:
+            try:
+                token = UUID(value)
+            except (ValueError, TypeError):
+                return HttpResponseBadRequest('Invalid challenge link.')
+            inviter = Run.objects.filter(share_token=token, challenge=challenge, user__is_active=True).exclude(user=request.user).first()
+            if inviter and not inviter.answer_credits.exists(): inviter = None
+        entry, created = Run.objects.get_or_create(challenge=challenge, user=request.user, defaults={'inviter': inviter, 'answer_points': challenge.answer_points, 'share_points': challenge.share_points})
+        entry = Run.objects.select_for_update().get(pk=entry.pk)
+        if not entry.current_attempt_id:
+            assign_question(entry)
+    return redirect('relay_quiz:progress', pk=pk)
+
+@login_required
+@require_safe
+def progress(request, pk):
+    entry = get_object_or_404(Run.objects.select_related('challenge', 'current_attempt__question'), user=request.user, challenge_id=pk)
+    attempt = entry.current_attempt
+    if attempt and attempt.run_id != entry.pk:
+        return HttpResponseBadRequest('Return to the challenge to continue.')
+    active_ids = set(entry.challenge.questions.filter(active=True).values_list('pk', flat=True))
+    solved = set(entry.answer_credits.values_list('question_id', flat=True))
+    complete = bool(active_ids and active_ids.issubset(solved))
+    share_url = settings.SITE_URL.rstrip('/') + reverse('relay_quiz:invite', args=[entry.share_token]) if solved else ''
+    text = 'Join my Relay Quiz Challenge: ' + entry.challenge.title + ' ' + share_url
+    options = [(letter, getattr(attempt.question, 'option_' + letter.lower())) for letter in 'ABCD'] if attempt else []
+    return render(request, 'relay_quiz/progress.html', {'challenge': entry.challenge, 'entry': entry, 'attempt': attempt, 'options': options, 'score': run_score(entry), 'solved': len(solved & active_ids), 'total': len(active_ids), 'complete': complete, 'share_url': share_url, 'whatsapp_url': 'https://wa.me/?text=' + quote(text, safe=''), 'friends': entry.share_credits.count()})
+
+@login_required
+@require_POST
+def next_question(request, pk):
+    with transaction.atomic():
+        challenge = get_object_or_404(Challenge.objects.select_for_update(), pk=pk)
+        entry = get_object_or_404(Run.objects.select_for_update().select_related('current_attempt__question'), challenge=challenge, user=request.user)
+        if not challenge.active:
+            messages.info(request, 'This challenge is paused. Your points stay saved.')
+        else:
+            assign_question(entry)
+    return redirect('relay_quiz:progress', pk=pk)
+
+@login_required
+@require_POST
+def answer(request, pk):
+    from jobs.views import _rate_limit
+    if not _rate_limit('relay-answer:' + str(request.user.pk), 60, 60):
+        from django.http import HttpResponse
+        return HttpResponse('Please wait a minute before answering again.', status=429)
+    try:
+        with transaction.atomic():
+            challenge = get_object_or_404(Challenge.objects.select_for_update(), pk=pk)
+            entry = get_object_or_404(Run.objects.select_for_update().select_related('current_attempt__question', 'inviter__user'), challenge=challenge, user=request.user)
+            if not challenge.active:
+                messages.info(request, 'This challenge is paused. Your points stay saved.')
+                return redirect('relay_quiz:progress', pk=pk)
+            try:
+                attempt_id = UUID(request.POST.get('attempt', ''))
+            except (ValueError, TypeError):
+                return HttpResponseBadRequest('Invalid question. Return to the challenge.')
+            attempt = get_object_or_404(Attempt.objects.select_related('question'), pk=attempt_id, run=entry)
+            changed = submit_answer(entry, attempt, request.POST.get('answer', ''))
+            if changed:
+                if attempt.correct:
+                    messages.success(request, f'Correct! +{attempt.awarded_points} points.' if attempt.awarded_points else 'Correct. You already earned points for this question.')
+                else:
+                    messages.info(request, 'Not quite. No points deducted. Try this different question.')
+    except ValidationError as error:
+        messages.error(request, error.messages[0])
+    return redirect('relay_quiz:progress', pk=pk)
+
+@manager_only
+@require_http_methods(['GET', 'POST'])
+def manage(request):
+    form = ChallengeForm(request.POST or None)
+    if request.method == 'POST' and form.is_valid():
+        challenge = form.save()
+        messages.success(request, 'Draft created. Add at least two questions, then publish.')
+        return redirect('relay_quiz:manage_challenge', pk=challenge.pk)
+    return render(request, 'relay_quiz/manage.html', {'form': form, 'challenges': Challenge.objects.annotate(player_count=Count('runs'))})
+
+@manager_only
+@require_http_methods(['GET', 'POST'])
+def manage_challenge(request, pk):
+    with transaction.atomic():
+        challenge = get_object_or_404(Challenge.objects.select_for_update(), pk=pk)
+        form = ChallengeForm(request.POST or None, instance=challenge)
+        if request.method == 'POST' and form.is_valid():
+            form.save()
+            messages.success(request, 'Challenge settings saved. New scoring rates apply to new participants.')
+            return redirect('relay_quiz:manage_challenge', pk=pk)
+    return render(request, 'relay_quiz/manage_challenge.html', {'challenge': challenge, 'form': form, 'questions': challenge.questions.all(), 'players': challenge.runs.count(), 'answers': Attempt.objects.filter(run__challenge=challenge, answered_at__isnull=False).count()})
+
+@manager_only
+@require_http_methods(['GET', 'POST'])
+def manage_question(request, pk, question_id=None):
+    with transaction.atomic():
+        challenge = get_object_or_404(Challenge.objects.select_for_update(), pk=pk)
+        item = get_object_or_404(Question, pk=question_id, challenge=challenge) if question_id else Question(challenge=challenge)
+        form = QuestionForm(request.POST or None, instance=item)
+        if request.method == 'POST' and form.is_valid():
+            remaining = challenge.questions.filter(active=True).exclude(pk=item.pk).count() + int(form.cleaned_data['active'])
+            if challenge.active and remaining < 2:
+                form.add_error('active', 'Keep at least two active questions, or pause the challenge first.')
+            else:
+                form.save()
+                messages.success(request, 'Question saved.')
+                return redirect('relay_quiz:manage_challenge', pk=pk)
+    return render(request, 'relay_quiz/manage_question.html', {'challenge': challenge, 'form': form, 'item': item})

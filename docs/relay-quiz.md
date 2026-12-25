@@ -1,0 +1,17 @@
+# Relay Quiz Challenge
+
+Public lobby: `/relay-quiz/`. Super Admin setup: `/relay-quiz/manage/`.
+
+Create a draft, add at least two active questions (four distinct options and one correct answer each), then publish. Default answer points are 10 and sharing bonus points are 5. Answer points can be 1-1000; sharing points can be 0-1000. Rates are recorded when each participant starts; changes apply to new participants. Pause a challenge to stop new play while retaining points.
+
+The participant presses Start to receive a server-assigned question. A wrong answer earns zero points and changes the question. Unseen and unsolved questions are prioritised; previously solved questions can reappear during retries but never earn points twice. Once all active questions are solved, the player can share or return when questions are added. Question text and answers are immutable after assignment; Super Admin can disable a question and add a replacement.
+
+After the player's first correct answer, Copy link and WhatsApp actions expose their invitation URL. A new friend opens it, signs in or creates an OTP-verified account, and presses Start. The first inviter is fixed when the friend joins. The friend's first correct answer credits their answer points and one sharing bonus to the inviter. The friend can then share a separate link. Self-invites, repeat submissions, repeated questions and later changes of invitation do not generate duplicate credits. Invitation visits alone award nothing.
+
+The six new tables store challenges, questions, player runs, answer attempts, answer credits and sharing credits. Unique constraints and challenge/run row locks enforce scoring and attribution. Correct-answer values are never placed in participant form fields. Answers are authenticated POST/CSRF operations and rate limited. Public invitations show a player alias instead of phone numbers. Challenge creation and answer-bank management require active Super Admin access.
+
+Homepage and My points include both confirmed Treasure Hunt points and Relay Quiz points; the existing rewards wallet is not modified. The Relay game scores are not cash. The existing Quiz and Puzzles cards retain their Coming soon dialogs.
+
+Deployment: install the registered `relay_quiz` app migration, collect static assets and restart only the Mypincod services. Migration 0001 adds the six tables and preserves existing users, quizzes and Treasure Hunt progress. Do not reverse it after live participants join. No example challenges or questions are added to production automatically.
+
+Validation includes 21 relay tests plus 146 existing quiz/hunt/onboarding/SEO/pincode tests; a real migration rehearsal; and a three-player browser relay with admin-authored questions, wrong-answer retry, correct awards, invitation signup return, copied link, WhatsApp link, replay deduplication, combined points and 320-1440px layouts.
