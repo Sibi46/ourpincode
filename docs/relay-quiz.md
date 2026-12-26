@@ -2,6 +2,8 @@
 
 Public lobby: `/relay-quiz/`. Super Admin setup: `/relay-quiz/manage/`.
 
+Personal invitations are saved in the visitor's session for seven days before joining, so signing in and opening the lobby or plain challenge page does not lose referral attribution. The first valid invitation is retained per challenge. Joining consumes it; existing runs and self-invites never receive a new inviter. Use Copy link or WhatsApp, since ordinary challenge URLs have no inviter token. Referral status is shown on the invitation and play screens.
+
 Relay settings include an optional cover image, shop name, owner name, shop details and start/end dates. The image uses the same JPEG/PNG/WebP validation and 5 MB/16 MP limits as question images. Public challenge cards, invitation pages and the play screen show the details. Dates use India time and are inclusive; blank dates keep existing relays unrestricted. Upcoming and ended relays reject Start, Next and Answer POSTs without changing earned points. Pausing still overrides the dates. Migration 0003 only adds optional fields and leaves existing progress and awards intact.
 
 Create a draft, add at least two active questions (four distinct options and one correct answer each), then publish. Default answer points are 10 and sharing bonus points are 5. Answer points can be 1-1000; sharing points can be 0-1000. Rates are recorded when each participant starts; changes apply to new participants. Pause a challenge to stop new play while retaining points.

@@ -406,3 +406,58 @@ class RelayQuizTests(TestCase):
         response=self.client.post(self.url('manage'),payload)
         self.assertEqual(response.status_code,200)
         self.assertFalse(Challenge.objects.filter(title='Bad cover').exists())
+
+    def test_referral_survives_login_lobby_and_plain_start(self):
+        parent=self.solved_run()
+        self.client.logout()
+        self.assertEqual(self.client.get(self.url('invite',parent.share_token)).status_code,200)
+        self.assertEqual(Run.objects.count(),1)
+        self.client.force_login(self.friend)
+        self.client.get(self.url('index'))
+        response=self.client.get(self.url('detail',self.challenge.pk))
+        self.assertContains(response,str(parent.share_token))
+        child=self.start(self.friend)
+        self.assertEqual(child.inviter_id,parent.pk)
+        self.assertNotIn('relay_invite_'+str(self.challenge.pk),self.client.session)
+        self.answer(child)
+        self.assertEqual(user_score(self.player)['sharing'],5)
+        self.client.post(self.url('next',self.challenge.pk));self.answer(child)
+        self.assertEqual(user_score(self.player)['sharing'],5)
+
+    def test_first_saved_invitation_wins_and_existing_run_is_not_reassigned(self):
+        first=self.solved_run()
+        second=self.solved_run(self.third)
+        self.client.logout()
+        self.client.get(self.url('invite',first.share_token))
+        self.client.get(self.url('invite',second.share_token))
+        self.client.force_login(self.friend)
+        child=self.start(self.friend,str(second.share_token))
+        self.assertEqual(child.inviter_id,first.pk)
+        self.answer(child)
+        self.client.get(self.url('invite',second.share_token))
+        self.start(self.friend,str(second.share_token))
+        child.refresh_from_db();self.assertEqual(child.inviter_id,first.pk)
+        self.assertEqual(user_score(self.player)['sharing'],5)
+        self.assertEqual(user_score(self.third)['sharing'],0)
+
+    def test_pending_invitation_expiry_self_and_other_challenge_are_safe(self):
+        parent=self.solved_run()
+        self.client.logout();self.client.get(self.url('invite',parent.share_token))
+        session=self.client.session
+        value=session['relay_invite_'+str(self.challenge.pk)]
+        value['seen']=0
+        session['relay_invite_'+str(self.challenge.pk)]=value;session.save()
+        child=self.start(self.friend)
+        self.assertIsNone(child.inviter_id)
+        self.answer(child)
+        self.assertEqual(user_score(self.player)['sharing'],0)
+        self.client.logout();self.client.get(self.url('invite',parent.share_token))
+        self.start(self.player)
+        parent.refresh_from_db();self.assertIsNone(parent.inviter_id)
+        other=Challenge.objects.create(title='Other relay',active=True)
+        for i in range(2):
+            Question.objects.create(challenge=other,text=str(i),option_a='One',option_b='Two',option_c='Three',option_d='Four',correct_answer='B')
+        self.client.logout();self.client.get(self.url('invite',parent.share_token))
+        self.client.force_login(self.third)
+        self.client.post(self.url('start',other.pk))
+        self.assertIsNone(Run.objects.get(challenge=other,user=self.third).inviter_id)

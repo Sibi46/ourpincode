@@ -1,5 +1,6 @@
 from urllib.parse import quote
 from uuid import UUID
+from time import time
 from django.conf import settings
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
@@ -18,6 +19,27 @@ from .services import assign_question, submit_answer, user_score, run_score, ref
 
 def signup_url(path):
     return reverse('treasure_hunt:account') + '?intent=participate&return_to=' + quote(path, safe='')
+
+
+def pending_invitation(request, challenge_id):
+    """Keep the first valid invitation through login and lobby navigation."""
+    key = 'relay_invite_' + str(challenge_id)
+    value = request.session.get(key)
+    if not isinstance(value, dict):
+        return None
+    try:
+        if time() - float(value['seen']) > 7 * 86400:
+            request.session.pop(key, None)
+            return None
+        token = UUID(value['token'])
+    except (ValueError, TypeError, KeyError):
+        request.session.pop(key, None)
+        return None
+    inviter = Run.objects.filter(share_token=token, challenge_id=challenge_id, user__is_active=True).first()
+    if not inviter or not inviter.answer_credits.exists():
+        request.session.pop(key, None)
+        return None
+    return inviter
 
 @require_safe
 def index(request):
@@ -42,6 +64,14 @@ def detail(request, pk, token=None):
         if not inviter.answer_credits.exists():
             from django.http import Http404
             raise Http404
+        if not entry and (not request.user.is_authenticated or inviter.user_id != request.user.pk) and not pending_invitation(request, pk):
+            request.session['relay_invite_' + str(pk)] = {'token': str(inviter.share_token), 'seen': time()}
+    elif not entry:
+        inviter = pending_invitation(request, pk)
+    if not entry:
+        remembered = pending_invitation(request, pk)
+        if remembered and (not request.user.is_authenticated or remembered.user_id != request.user.pk):
+            inviter = remembered
     return render(request, 'relay_quiz/detail.html', {'challenge': challenge, 'entry': entry, 'inviter': inviter, 'signup_url': signup_url(request.path)})
 
 @require_safe
@@ -57,19 +87,24 @@ def start(request, pk):
         if not challenge.is_open or not challenge.questions.filter(active=True).exists():
             messages.info(request, 'This challenge is not open yet. Your points stay saved.')
             return redirect('relay_quiz:index')
-        inviter = None
+        inviter = pending_invitation(request, pk)
         value = request.POST.get('invite', '')
-        if value:
+        if value and not inviter:
             try:
                 token = UUID(value)
             except (ValueError, TypeError):
                 return HttpResponseBadRequest('Invalid challenge link.')
             inviter = Run.objects.filter(share_token=token, challenge=challenge, user__is_active=True).exclude(user=request.user).first()
             if inviter and not inviter.answer_credits.exists(): inviter = None
+        if inviter and inviter.user_id == request.user.pk:
+            inviter = None
         entry, created = Run.objects.get_or_create(challenge=challenge, user=request.user, defaults={'inviter': inviter, 'answer_points': challenge.answer_points, 'share_points': challenge.share_points})
         entry = Run.objects.select_for_update().get(pk=entry.pk)
         if not entry.current_attempt_id:
             assign_question(entry)
+        request.session.pop('relay_invite_' + str(pk), None)
+        if created and entry.inviter_id:
+            messages.success(request, 'Invitation linked. Your first correct answer will also earn your friend a sharing bonus.')
     return redirect('relay_quiz:progress', pk=pk)
 
 @login_required
