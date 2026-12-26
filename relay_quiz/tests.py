@@ -521,7 +521,8 @@ class RelayQuizTests(TestCase):
         old_attempt=child.current_attempt_id
         Challenge.objects.filter(pk=self.challenge.pk).update(end_date=timezone.localdate()-timedelta(days=1))
         response=self.client.get(self.url('invite',parent.share_token))
-        self.assertNotContains(response,'Accept challenge &amp; play again')
+        self.assertFalse(response.context['can_accept'])
+        self.assertNotContains(response,'>Accept challenge &amp; play again</button>')
         self.start(self.friend,str(parent.share_token))
         child.refresh_from_db()
         self.assertIsNone(child.inviter_id)
