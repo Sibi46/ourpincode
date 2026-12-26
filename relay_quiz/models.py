@@ -62,6 +62,7 @@ class Run(models.Model):
     challenge = models.ForeignKey(Challenge, on_delete=models.PROTECT, related_name='runs')
     user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='relay_runs')
     inviter = models.ForeignKey('self', null=True, blank=True, on_delete=models.SET_NULL, related_name='invited_runs')
+    invited_at = models.DateTimeField(null=True, blank=True)
     share_token = models.UUIDField(default=uuid.uuid4, unique=True, editable=False)
     answer_points = models.PositiveSmallIntegerField(default=10)
     share_points = models.PositiveSmallIntegerField(default=5)

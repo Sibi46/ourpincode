@@ -1,17 +1,23 @@
 from secrets import choice
 from django.core.exceptions import ValidationError
-from django.db.models import Sum
+from django.db.models import Sum, Q, F
 from django.utils import timezone
 from .models import Attempt, AnswerCredit, ShareCredit
 
 # Call assignment and scoring while holding the challenge and run row locks.
+
+def sharing_bonus_pending(run):
+    inviter = run.inviter
+    return bool(inviter and inviter.challenge_id == run.challenge_id and inviter.user_id != run.user_id
+                and inviter.user.is_active and inviter.answer_credits.exists()
+                and not ShareCredit.objects.filter(recipient=run).exists())
 def assign_question(run):
     pending = run.current_attempt
     if pending and pending.run_id == run.pk and not pending.answered_at and pending.question.active:
         return pending
     available = list(run.challenge.questions.filter(active=True).values_list('pk', flat=True))
     solved = set(run.answer_credits.values_list('question_id', flat=True))
-    if not available or set(available).issubset(solved):
+    if not available or (set(available).issubset(solved) and not sharing_bonus_pending(run)):
         return None
     previous = pending.question_id if pending else None
     candidates = [pk for pk in available if pk != previous] or available
@@ -70,6 +76,6 @@ def referral_stats(user, run=None):
         invited = invited.filter(inviter=run)
     return {
         'started': invited.values('user_id').distinct().count(),
-        'played': invited.filter(attempts__answered_at__isnull=False).values('user_id').distinct().count(),
-        'correct': invited.filter(answer_credits__isnull=False).values('user_id').distinct().count(),
+        'played': invited.filter(Q(invited_at__isnull=True) | Q(attempts__answered_at__gte=F('invited_at')), attempts__answered_at__isnull=False).values('user_id').distinct().count(),
+        'correct': invited.filter(referral_credit__isnull=False).values('user_id').distinct().count(),
     }

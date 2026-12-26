@@ -11,10 +11,11 @@ from django.http import HttpResponseBadRequest
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.views.decorators.http import require_POST, require_safe, require_http_methods
+from django.utils import timezone
 from treasure_hunt.views import manager_only, is_manager
-from .models import Challenge, Question, Run, Attempt
+from .models import Challenge, Question, Run, Attempt, ShareCredit
 from .forms import ChallengeForm, QuestionForm
-from .services import assign_question, submit_answer, user_score, run_score, referral_stats
+from .services import assign_question, submit_answer, user_score, run_score, referral_stats, sharing_bonus_pending
 
 
 def signup_url(path):
@@ -59,20 +60,22 @@ def detail(request, pk, token=None):
         from django.http import Http404
         raise Http404
     inviter = None
+    eligible = not entry or (not entry.inviter_id and not ShareCredit.objects.filter(recipient=entry).exists())
     if token:
         inviter = get_object_or_404(Run, share_token=token, challenge=challenge, user__is_active=True)
         if not inviter.answer_credits.exists():
             from django.http import Http404
             raise Http404
-        if not entry and (not request.user.is_authenticated or inviter.user_id != request.user.pk) and not pending_invitation(request, pk):
+        if eligible and (not request.user.is_authenticated or inviter.user_id != request.user.pk) and not pending_invitation(request, pk):
             request.session['relay_invite_' + str(pk)] = {'token': str(inviter.share_token), 'seen': time()}
-    elif not entry:
+    elif eligible:
         inviter = pending_invitation(request, pk)
-    if not entry:
+    if eligible:
         remembered = pending_invitation(request, pk)
         if remembered and (not request.user.is_authenticated or remembered.user_id != request.user.pk):
             inviter = remembered
-    return render(request, 'relay_quiz/detail.html', {'challenge': challenge, 'entry': entry, 'inviter': inviter, 'signup_url': signup_url(request.path)})
+    can_accept = bool(eligible and inviter and challenge.is_open and (not request.user.is_authenticated or inviter.user_id != request.user.pk))
+    return render(request, 'relay_quiz/detail.html', {'challenge': challenge, 'entry': entry, 'inviter': inviter, 'can_accept': can_accept, 'signup_url': signup_url(request.path)})
 
 @require_safe
 def invite(request, token):
@@ -98,13 +101,19 @@ def start(request, pk):
             if inviter and not inviter.answer_credits.exists(): inviter = None
         if inviter and inviter.user_id == request.user.pk:
             inviter = None
-        entry, created = Run.objects.get_or_create(challenge=challenge, user=request.user, defaults={'inviter': inviter, 'answer_points': challenge.answer_points, 'share_points': challenge.share_points})
+        entry, created = Run.objects.get_or_create(challenge=challenge, user=request.user, defaults={'inviter': inviter, 'invited_at': timezone.now() if inviter else None, 'answer_points': challenge.answer_points, 'share_points': challenge.share_points})
         entry = Run.objects.select_for_update().get(pk=entry.pk)
-        if not entry.current_attempt_id:
+        newly_linked = created and bool(entry.inviter_id)
+        if inviter and not entry.inviter_id and not ShareCredit.objects.filter(recipient=entry).exists():
+            entry.inviter = inviter
+            entry.invited_at = timezone.now()
+            entry.save(update_fields=['inviter', 'invited_at'])
+            newly_linked = True
+        if not entry.current_attempt_id or (newly_linked and entry.current_attempt.answered_at):
             assign_question(entry)
         request.session.pop('relay_invite_' + str(pk), None)
-        if created and entry.inviter_id:
-            messages.success(request, 'Invitation linked. Your first correct answer will also earn your friend a sharing bonus.')
+        if newly_linked:
+            messages.success(request, 'Invitation accepted. Your next correct answer will earn your friend a sharing bonus once in this relay.')
     return redirect('relay_quiz:progress', pk=pk)
 
 @login_required
@@ -116,7 +125,8 @@ def progress(request, pk):
         return HttpResponseBadRequest('Return to the challenge to continue.')
     active_ids = set(entry.challenge.questions.filter(active=True).values_list('pk', flat=True))
     solved = set(entry.answer_credits.values_list('question_id', flat=True))
-    complete = bool(active_ids and active_ids.issubset(solved))
+    referral_pending = sharing_bonus_pending(entry)
+    complete = bool(active_ids and active_ids.issubset(solved) and not referral_pending)
     share_url = settings.SITE_URL.rstrip('/') + reverse('relay_quiz:invite', args=[entry.share_token]) if solved else ''
     text = 'Join my Relay Quiz Challenge: ' + entry.challenge.title + ' ' + share_url
     options = [(letter, getattr(attempt.question, 'option_' + letter.lower())) for letter in 'ABCD'] if attempt else []
@@ -127,7 +137,7 @@ def progress(request, pk):
             answer_result = entry.attempts.filter(pk=UUID(result_token), answered_at__isnull=False).first()
         except (ValueError, TypeError):
             pass
-    return render(request, 'relay_quiz/progress.html', {'challenge': entry.challenge, 'entry': entry, 'attempt': attempt, 'answer_result': answer_result, 'options': options, 'score': run_score(entry), 'solved': len(solved & active_ids), 'total': len(active_ids), 'complete': complete, 'share_url': share_url, 'whatsapp_url': 'https://wa.me/?text=' + quote(text, safe=''), 'friends': entry.share_credits.count(), 'referrals': referral_stats(request.user, entry)})
+    return render(request, 'relay_quiz/progress.html', {'challenge': entry.challenge, 'entry': entry, 'attempt': attempt, 'answer_result': answer_result, 'options': options, 'score': run_score(entry), 'solved': len(solved & active_ids), 'total': len(active_ids), 'complete': complete, 'referral_pending': referral_pending, 'share_url': share_url, 'whatsapp_url': 'https://wa.me/?text=' + quote(text, safe=''), 'friends': entry.share_credits.count(), 'referrals': referral_stats(request.user, entry)})
 
 @login_required
 @require_POST
