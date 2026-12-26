@@ -2,6 +2,8 @@
 
 Public lobby: `/relay-quiz/`. Super Admin setup: `/relay-quiz/manage/`.
 
+Relay settings include an optional cover image, shop name, owner name, shop details and start/end dates. The image uses the same JPEG/PNG/WebP validation and 5 MB/16 MP limits as question images. Public challenge cards, invitation pages and the play screen show the details. Dates use India time and are inclusive; blank dates keep existing relays unrestricted. Upcoming and ended relays reject Start, Next and Answer POSTs without changing earned points. Pausing still overrides the dates. Migration 0003 only adds optional fields and leaves existing progress and awards intact.
+
 Create a draft, add at least two active questions (four distinct options and one correct answer each), then publish. Default answer points are 10 and sharing bonus points are 5. Answer points can be 1-1000; sharing points can be 0-1000. Rates are recorded when each participant starts; changes apply to new participants. Pause a challenge to stop new play while retaining points.
 
 The participant presses Start to receive a server-assigned question. A wrong answer earns zero points and changes the question. Unseen and unsolved questions are prioritised; previously solved questions can reappear during retries but never earn points twice. Once all active questions are solved, the player can share or return when questions are added. Question text, images, image descriptions and answers are immutable after assignment; Super Admin can disable a question and add a replacement.

@@ -341,3 +341,68 @@ class RelayQuizTests(TestCase):
             self.assertContains(self.client.get(path),'data-relay-played>1</strong>')
         self.client.logout()
         self.assertNotContains(self.client.get(self.url('index')),'Your link activity')
+
+    def test_relay_schedule_dates_are_inclusive_and_optional(self):
+        today=timezone.localdate()
+        c=self.challenge
+        self.assertTrue(c.is_open)
+        c.start_date=today+timedelta(days=1)
+        self.assertFalse(c.is_open);self.assertEqual(c.schedule_status,'Upcoming')
+        c.start_date=today;c.end_date=today
+        self.assertTrue(c.is_open)
+        c.start_date=None;c.end_date=today-timedelta(days=1)
+        self.assertFalse(c.is_open);self.assertEqual(c.schedule_status,'Ended')
+        c.active=False
+        self.assertEqual(c.schedule_status,'Paused')
+
+    def test_schedule_blocks_start_next_and_answer_without_changing_points(self):
+        parent=self.solved_run()
+        child=self.start(self.friend,str(parent.share_token))
+        initial=Attempt.objects.count()
+        for fields in [{'start_date':timezone.localdate()+timedelta(days=1),'end_date':None}, {'start_date':None,'end_date':timezone.localdate()-timedelta(days=1)}]:
+            Challenge.objects.filter(pk=self.challenge.pk).update(**fields)
+            self.answer(child)
+            self.client.post(self.url('next',self.challenge.pk))
+            self.assertEqual(Attempt.objects.count(),initial)
+            self.assertEqual(AnswerCredit.objects.filter(run=child).count(),0)
+            self.assertEqual(ShareCredit.objects.count(),0)
+            response=self.client.get(self.url('progress',self.challenge.pk))
+            self.assertNotContains(response,'data-relay-answer-form')
+            self.client.force_login(self.third)
+            self.client.post(self.url('start',self.challenge.pk))
+            self.assertFalse(Run.objects.filter(user=self.third).exists())
+            self.client.force_login(self.friend)
+
+    def test_admin_sets_cover_shop_details_and_schedule(self):
+        today=timezone.localdate()
+        self.client.force_login(self.admin)
+        payload={'title':'Shop relay','description':'Play at our local shop','shop_name':'Sample Bakery','owner_name':'Sample Owner','shop_details':'Main Road, open 9 to 6','start_date':str(today),'end_date':str(today+timedelta(days=7)),'answer_points':10,'share_points':5,'cover_image':self.image_upload()}
+        response=self.client.post(self.url('manage'),payload)
+        self.assertEqual(response.status_code,302)
+        item=Challenge.objects.get(title='Shop relay')
+        self.assertTrue(item.cover_image.name.startswith('relay_covers/'))
+        self.assertEqual(item.shop_name,'Sample Bakery')
+        item.active=True;item.save()
+        self.client.logout()
+        for path in [self.url('index'),self.url('detail',item.pk)]:
+            response=self.client.get(path)
+            self.assertContains(response,item.cover_image.url)
+            self.assertContains(response,'Sample Bakery')
+            self.assertContains(response,'Sample Owner')
+            self.assertContains(response,'Main Road, open 9 to 6')
+        self.client.force_login(self.admin)
+        payload.pop('cover_image')
+        payload['end_date']=str(today-timedelta(days=1))
+        response=self.client.post(self.url('manage'),payload)
+        self.assertEqual(response.status_code,200)
+        self.assertContains(response,'End date must be on or after the start date.')
+        self.assertEqual(Challenge.objects.filter(title='Shop relay').count(),1)
+
+    def test_cover_upload_validation_and_permissions(self):
+        payload={'title':'Bad cover','answer_points':10,'share_points':5,'cover_image':SimpleUploadedFile('bad.svg',b'<svg></svg>',content_type='image/svg+xml')}
+        self.assertEqual(self.client.post(self.url('manage'),payload).status_code,403)
+        self.client.force_login(self.admin)
+        payload['cover_image']=SimpleUploadedFile('bad.svg',b'<svg></svg>',content_type='image/svg+xml')
+        response=self.client.post(self.url('manage'),payload)
+        self.assertEqual(response.status_code,200)
+        self.assertFalse(Challenge.objects.filter(title='Bad cover').exists())

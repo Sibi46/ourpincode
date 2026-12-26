@@ -54,7 +54,7 @@ def invite(request, token):
 def start(request, pk):
     with transaction.atomic():
         challenge = get_object_or_404(Challenge.objects.select_for_update(), pk=pk)
-        if not challenge.active or not challenge.questions.filter(active=True).exists():
+        if not challenge.is_open or not challenge.questions.filter(active=True).exists():
             messages.info(request, 'This challenge is not open yet. Your points stay saved.')
             return redirect('relay_quiz:index')
         inviter = None
@@ -100,8 +100,8 @@ def next_question(request, pk):
     with transaction.atomic():
         challenge = get_object_or_404(Challenge.objects.select_for_update(), pk=pk)
         entry = get_object_or_404(Run.objects.select_for_update().select_related('current_attempt__question'), challenge=challenge, user=request.user)
-        if not challenge.active:
-            messages.info(request, 'This challenge is paused. Your points stay saved.')
+        if not challenge.is_open:
+            messages.info(request, 'This challenge is not open for play. Your points stay saved.')
         else:
             assign_question(entry)
     return redirect('relay_quiz:progress', pk=pk)
@@ -117,8 +117,8 @@ def answer(request, pk):
         with transaction.atomic():
             challenge = get_object_or_404(Challenge.objects.select_for_update(), pk=pk)
             entry = get_object_or_404(Run.objects.select_for_update().select_related('current_attempt__question', 'inviter__user'), challenge=challenge, user=request.user)
-            if not challenge.active:
-                messages.info(request, 'This challenge is paused. Your points stay saved.')
+            if not challenge.is_open:
+                messages.info(request, 'This challenge is not open for play. Your points stay saved.')
                 return redirect('relay_quiz:progress', pk=pk)
             try:
                 attempt_id = UUID(request.POST.get('attempt', ''))
@@ -140,7 +140,7 @@ def answer(request, pk):
 @manager_only
 @require_http_methods(['GET', 'POST'])
 def manage(request):
-    form = ChallengeForm(request.POST or None)
+    form = ChallengeForm(request.POST or None, request.FILES or None)
     if request.method == 'POST' and form.is_valid():
         challenge = form.save()
         messages.success(request, 'Draft created. Add at least two questions, then publish.')
@@ -152,9 +152,12 @@ def manage(request):
 def manage_challenge(request, pk):
     with transaction.atomic():
         challenge = get_object_or_404(Challenge.objects.select_for_update(), pk=pk)
-        form = ChallengeForm(request.POST or None, instance=challenge)
+        old_name, storage = challenge.cover_image.name, challenge.cover_image.storage
+        form = ChallengeForm(request.POST or None, request.FILES or None, instance=challenge)
         if request.method == 'POST' and form.is_valid():
             form.save()
+            if old_name and old_name != challenge.cover_image.name and old_name.startswith('relay_covers/'):
+                transaction.on_commit(lambda: storage.delete(old_name))
             messages.success(request, 'Challenge settings saved. New scoring rates apply to new participants.')
             return redirect('relay_quiz:manage_challenge', pk=pk)
     return render(request, 'relay_quiz/manage_challenge.html', {'challenge': challenge, 'form': form, 'questions': challenge.questions.all(), 'players': challenge.runs.count(), 'answers': Attempt.objects.filter(run__challenge=challenge, answered_at__isnull=False).count()})

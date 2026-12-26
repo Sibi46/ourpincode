@@ -2,12 +2,20 @@ import uuid
 from django.conf import settings
 from django.core.validators import MinValueValidator, MaxValueValidator
 from django.db import models
+from django.core.exceptions import ValidationError
+from django.utils import timezone
 
 OPTIONS = [(letter, letter) for letter in 'ABCD']
 
 class Challenge(models.Model):
     title = models.CharField(max_length=150)
     description = models.TextField(max_length=1500, blank=True)
+    cover_image = models.ImageField(upload_to='relay_covers/%Y/%m/', blank=True)
+    shop_name = models.CharField(max_length=180, blank=True)
+    owner_name = models.CharField(max_length=150, blank=True)
+    shop_details = models.TextField(max_length=1500, blank=True)
+    start_date = models.DateField(null=True, blank=True)
+    end_date = models.DateField(null=True, blank=True)
     active = models.BooleanField(default=False)
     answer_points = models.PositiveSmallIntegerField(default=10, validators=[MinValueValidator(1), MaxValueValidator(1000)])
     share_points = models.PositiveSmallIntegerField(default=5, validators=[MaxValueValidator(1000)])
@@ -17,6 +25,24 @@ class Challenge(models.Model):
         constraints = [models.CheckConstraint(condition=models.Q(answer_points__gte=1, answer_points__lte=1000, share_points__lte=1000), name='relay_valid_point_rates')]
     def __str__(self):
         return self.title
+    def clean(self):
+        super().clean()
+        if self.start_date and self.end_date and self.end_date < self.start_date:
+            raise ValidationError({'end_date': 'End date must be on or after the start date.'})
+    @property
+    def is_open(self):
+        today = timezone.localdate()
+        return self.active and (not self.start_date or self.start_date <= today) and (not self.end_date or today <= self.end_date)
+    @property
+    def schedule_status(self):
+        if not self.active:
+            return 'Paused'
+        today = timezone.localdate()
+        if self.start_date and today < self.start_date:
+            return 'Upcoming'
+        if self.end_date and today > self.end_date:
+            return 'Ended'
+        return 'Open'
 
 class Question(models.Model):
     challenge = models.ForeignKey(Challenge, on_delete=models.CASCADE, related_name='questions')
