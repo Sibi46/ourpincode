@@ -35,9 +35,9 @@ class QuizPincodeTests(TestCase):
                 response = self.client.post('/quiz/create/', {'title': 'New quiz', 'pincode': pincode})
                 self.assertEqual(response.status_code, 400)
                 self.assertEqual(Quiz.objects.count(), 1)
-        response = self.client.post('/quiz/create/', {'title': 'New quiz', 'pincode': '600002'})
+        response = self.client.post('/quiz/create/', {'title': 'New quiz', 'pincode': '600073'})
         self.assertEqual(response.status_code, 302)
-        self.assertEqual(Quiz.objects.get(title='New quiz').pincode, '600002')
+        self.assertEqual(Quiz.objects.get(title='New quiz').pincode, '600073')
 
     def test_nonbusiness_cannot_create_quiz(self):
         self.login(self.customer)
@@ -94,14 +94,18 @@ class QuizPincodeTests(TestCase):
 
     def test_logged_in_homepage_contains_quiz_popup(self):
         self.login(self.customer)
-        response = self.client.get('/')
+        response = self.client.get('/treasure-hunt/')
         self.assertContains(response, 'id="opc-quiz-overlay"', count=1)
-        self.assertContains(response, 'setTimeout(loadQuestion, 3000)')
+        self.assertContains(response, 'data-open="quiz"')
+        self.assertContains(response, 'aria-controls="opc-quiz-overlay"')
+        self.assertContains(response, 'if(false&&!wasShown())')
+        self.assertContains(response, 'window.opcQuizOpen')
         self.assertIn('csrftoken', response.cookies)
 
     def test_anonymous_homepage_has_no_quiz_popup(self):
-        response = self.client.get('/')
+        response = self.client.get('/treasure-hunt/')
         self.assertNotContains(response, 'id="opc-quiz-overlay"')
+        self.assertContains(response, 'data-quiz-login-url=')
 
     def test_main_layouts_include_the_shared_popup_once(self):
         for name in ('base.html', 'index.html', 'jobseeker_dashboard.html',

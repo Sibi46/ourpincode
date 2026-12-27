@@ -7,11 +7,16 @@
   let opener;
 
   function open(type, trigger) {
+    if(type === 'quiz') {
+      if(typeof window.opcQuizOpen === 'function') window.opcQuizOpen(trigger);
+      else if(trigger.dataset.quizLoginUrl) location.assign(trigger.dataset.quizLoginUrl);
+      return;
+    }
     opener = trigger;
     pin.hidden = type !== 'pin';
     comingSoon.hidden = type === 'pin';
     title.textContent = type === 'pin' ? 'Choose your neighbourhood' : 'Coming soon';
-    if (type !== 'pin') comingSoon.querySelector('[data-coming-soon-copy]').textContent = type === 'quiz' ? 'Quiz Challenge is coming soon. Stay tuned!' : 'Puzzles are coming soon. Stay tuned!';
+    if (type !== 'pin') comingSoon.querySelector('[data-coming-soon-copy]').textContent = 'Puzzles are coming soon. Stay tuned!';
     dialog.showModal();
   }
   document.querySelectorAll('[data-open]').forEach(button => button.addEventListener('click', () => open(button.dataset.open, button)));
@@ -20,6 +25,7 @@
   dialog.addEventListener('close', () => {if(opener)opener.focus();});
   document.querySelector('[data-close-dialog]').addEventListener('click', () => dialog.close());
   if(new URLSearchParams(location.search).get('pincode')==='600073')document.querySelector('#pinLabel').textContent='600073';
+  if(new URLSearchParams(location.search).get('quiz')==='1' && typeof window.opcQuizOpen === 'function')open('quiz',document.querySelector('[data-open="quiz"]'));
   const links = [...document.querySelectorAll('[data-nav]')];
   let scheduled = false;
   function activeNav() {
