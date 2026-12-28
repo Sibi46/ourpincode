@@ -5,41 +5,41 @@
   nav.navbar{display:none!important}
   body{background:#faf5ff}
   #mpTopBar{position:sticky;top:0;z-index:200;background:#fff;border-bottom:1px solid #e9d5ff;padding:10px 16px;display:flex;align-items:center;gap:10px}
-  #mpTopBar a.back{color:#374151;text-decoration:none;font-size:20px}
+  #mpTopBar a.back{color:#192338;text-decoration:none;font-size:20px}
   #mpTopBar h2{font-size:16px;font-weight:900;color:#111;margin:0;flex:1}
 
-  .mp-hero{background:linear-gradient(135deg,#7c3aed,#9333ea);padding:16px;text-align:center;color:#fff}
+  .mp-hero{background:linear-gradient(135deg,#192338,#192338);padding:16px;text-align:center;color:#fff}
   .mp-hero h1{font-size:18px;font-weight:900;margin:0 0 3px}
   .mp-hero p{font-size:12px;opacity:.85;margin:0}
 
-  .mp-filters{background:#fff;border-bottom:1px solid #f3e8ff;padding:8px 16px;display:flex;flex-direction:column;gap:8px}
+  .mp-filters{background:#fff;border-bottom:1px solid #fff1e5;padding:8px 16px;display:flex;flex-direction:column;gap:8px}
   .mp-filter-row{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
   .mp-filter-row::-webkit-scrollbar{display:none}
-  .mp-chip{flex-shrink:0;padding:5px 12px;border-radius:20px;font-size:12px;font-weight:700;text-decoration:none;background:#f3e8ff;color:#6b21a8;border:1.5px solid transparent;white-space:nowrap}
-  .mp-chip.active{background:#e9d5ff;color:#581c87;border-color:#a855f7}
+  .mp-chip{flex-shrink:0;padding:5px 12px;border-radius:20px;font-size:12px;font-weight:700;text-decoration:none;background:#fff1e5;color:#192338;border:1.5px solid transparent;white-space:nowrap}
+  .mp-chip.active{background:#e9d5ff;color:#192338;border-color:#192338}
 
-  .mp-fab{position:fixed;bottom:80px;right:16px;z-index:100;background:linear-gradient(135deg,#7c3aed,#9333ea);color:#fff;border:none;width:52px;height:52px;border-radius:50%;font-size:22px;cursor:pointer;box-shadow:0 4px 14px rgba(124,58,237,.4);display:flex;align-items:center;justify-content:center;text-decoration:none}
+  .mp-fab{position:fixed;bottom:80px;right:16px;z-index:100;background:linear-gradient(135deg,#192338,#192338);color:#fff;border:none;width:52px;height:52px;border-radius:50%;font-size:22px;cursor:pointer;box-shadow:0 4px 14px rgba(124,58,237,.4);display:flex;align-items:center;justify-content:center;text-decoration:none}
 
   .mp-feed{padding:14px 16px 100px;max-width:600px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:12px}
   .mp-card{background:#fff;border-radius:14px;border:1.5px solid #e9d5ff;overflow:hidden;box-shadow:0 1px 4px rgba(124,58,237,.08);display:flex;flex-direction:column}
   .mp-card-img-wrap{position:relative}
-  .mp-card-img{width:100%;height:120px;object-fit:cover;display:block;background:#f3e8ff}
-  .mp-card-img-placeholder{width:100%;height:120px;display:flex;align-items:center;justify-content:center;font-size:2.5rem;background:#f3e8ff}
+  .mp-card-img{width:100%;height:120px;object-fit:cover;display:block;background:#fff1e5}
+  .mp-card-img-placeholder{width:100%;height:120px;display:flex;align-items:center;justify-content:center;font-size:2.5rem;background:#fff1e5}
   .mp-type-badge{position:absolute;top:6px;left:6px;font-size:10px;font-weight:800;padding:2px 8px;border-radius:6px;color:#fff}
-  .mp-type-sell{background:#7c3aed}
+  .mp-type-sell{background:#192338}
   .mp-type-rent{background:#0891b2}
   .mp-type-free{background:#16a34a}
-  .mp-type-wanted{background:#ea580c}
-  .mp-sold-badge{position:absolute;top:6px;right:6px;font-size:10px;font-weight:800;padding:2px 8px;border-radius:6px;background:#374151;color:#fff}
+  .mp-type-wanted{background:#f2541b}
+  .mp-sold-badge{position:absolute;top:6px;right:6px;font-size:10px;font-weight:800;padding:2px 8px;border-radius:6px;background:#192338;color:#fff}
   .mp-card-body{padding:10px;flex:1;display:flex;flex-direction:column}
   .mp-card-title{font-size:13px;font-weight:800;color:#111;margin-bottom:3px;line-height:1.3}
-  .mp-card-price{font-size:14px;font-weight:900;color:#7c3aed;margin-bottom:4px}
+  .mp-card-price{font-size:14px;font-weight:900;color:#192338;margin-bottom:4px}
   .mp-card-price.free{color:#16a34a}
   .mp-card-meta{font-size:10px;color:#9ca3af;margin-top:auto}
-  .mp-card-actions{display:flex;border-top:1px solid #f3e8ff;margin-top:8px}
+  .mp-card-actions{display:flex;border-top:1px solid #fff1e5;margin-top:8px}
   .mp-card-action{flex:1;display:flex;align-items:center;justify-content:center;gap:4px;padding:8px 0;background:none;border:none;cursor:pointer;font-size:11px;font-weight:700;color:#6b7280;font-family:inherit;text-decoration:none}
-  .mp-card-action.interested{color:#7c3aed}
-  .mp-card-divider{width:1px;background:#f3e8ff;align-self:stretch}
+  .mp-card-action.interested{color:#192338}
+  .mp-card-divider{width:1px;background:#fff1e5;align-self:stretch}
 
   .mp-empty{text-align:center;padding:3rem 1rem;color:#9ca3af;grid-column:1/-1}
 </style>
@@ -91,7 +91,7 @@
       {% if listing.listing_type == 'free' %}
       <div class="mp-card-price free">🎁 Free</div>
       {% elif listing.listing_type == 'wanted' %}
-      <div class="mp-card-price" style="color:#ea580c">🔍 Wanted</div>
+      <div class="mp-card-price" style="color:#f2541b">🔍 Wanted</div>
       {% elif listing.price %}
       <div class="mp-card-price">₹{{ listing.price|floatformat:0 }}</div>
       {% else %}
@@ -111,10 +111,10 @@
   {% else %}
   <div class="mp-empty">
     <div style="font-size:3rem;margin-bottom:8px">🛒</div>
-    <p style="font-weight:700;color:#374151;margin-bottom:4px">No listings yet</p>
+    <p style="font-weight:700;color:#192338;margin-bottom:4px">No listings yet</p>
     <p style="font-size:13px">Be the first to list something!</p>
     {% if request.user.is_authenticated %}
-    <a href="/community/marketplace/post/" style="display:inline-block;margin-top:12px;background:#7c3aed;color:#fff;padding:10px 24px;border-radius:24px;font-weight:800;font-size:13px;text-decoration:none">Post a Listing</a>
+    <a href="/community/marketplace/post/" style="display:inline-block;margin-top:12px;background:#192338;color:#fff;padding:10px 24px;border-radius:24px;font-weight:800;font-size:13px;text-decoration:none">Post a Listing</a>
     {% endif %}
   </div>
   {% endif %}

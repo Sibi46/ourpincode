@@ -17,8 +17,14 @@
   --ap-text:#192338!important; --ap-muted:#5e6879!important;
   --ap-border:#dce1e9!important; --ap-blue:#192338!important;
   --ap-purple:#192338!important; --ap-teal:#192338!important; --ap-orange:#f2541b!important;
+  --hp-purple:#192338!important; --hp-ink:#192338!important;
+  --hp-muted:#5e6879!important; --hp-border:#dce1e9!important;
+  --ad-blue:#192338!important; --ad-purple:#192338!important;
+  --ad-green:#192338!important; --ad-orange:#f2541b!important;
+  --blue-collar:#f2541b!important; --white-collar:#192338!important;
 }
 html[data-theme="dark"] {
+  --hp-ink:#f7f8fb!important; --hp-muted:#c5cede!important; --hp-border:#435068!important;
   --brand-bg:#141d2f; --brand-surface:#243148; --brand-text:#f7f8fb;
   --brand-muted:#c5cede; --brand-border:#435068; --brand-soft:#334159;
   --opc-bg:#141d2f!important; --opc-surface:#243148!important; --opc-text:#f7f8fb!important;
@@ -118,7 +124,8 @@ body:not(.play-local-landing) .pnav-links a:is(.active,:hover) {color:var(--bran
 .site-brand-wordmark .brand-our,.site-brand-wordmark .brand-code{color:#f2541b!important}
 .site-brand-wordmark .brand-pin,.site-brand-wordmark .brand-domain{color:#192338!important}
 .site-brand-wordmark .brand-domain{display:inline!important;font-size:12px!important;letter-spacing:-.3px!important}
-html[data-theme="dark"] .site-brand-wordmark .brand-pin,html[data-theme="dark"] .site-brand-wordmark .brand-domain{color:#f7f8fb!important}
+html[data-theme="dark"] .site-brand-wordmark{background:#fff;padding:5px 8px;border-radius:8px}
+html[data-theme="dark"] .site-brand-wordmark .brand-pin,html[data-theme="dark"] .site-brand-wordmark .brand-domain{color:#192338!important}
 body:not(.play-local-landing) .account-header{display:flex!important;flex-wrap:wrap;gap:10px;padding-block:10px}
 body:not(.play-local-landing) .account-header .account-logo{gap:8px;min-width:0}
 body:not(.play-local-landing) .account-header .account-logo img{width:44px;height:44px;max-width:none;object-fit:contain;border-radius:8px}
@@ -147,3 +154,45 @@ body:not(.play-local-landing) :is(.sp-avatar,.cand-card-avatar){background:#1923
 body:not(.play-local-landing) input::placeholder,body:not(.play-local-landing) textarea::placeholder{color:var(--brand-muted);opacity:.85}
 
 body:not(.play-local-landing) .ap-topnav-logout{background:#192338!important;color:#fff!important;border-color:#192338!important}
+
+/* Public discovery, advertising, community, health and learning accents. */
+body:not(.play-local-landing) :is(.hp-tile,.hp-explore-grid>a,.hp-local-tag,.hp-explore-trigger,.ar-format-icon,.adtype-badge){background:var(--brand-soft)!important;color:var(--brand-text)!important;border-color:var(--brand-border)!important}
+body:not(.play-local-landing) :is(.hp-advertise,.ar-hero,.ar-cta,.gi-hero,.hc-hero,.health-hero,.sm-sidebar,.sm-logo){background:#192338!important;background-image:none!important;color:#fff!important}
+body:not(.play-local-landing) :is(.hp-advertise,.ar-hero,.ar-cta,.gi-hero,.hc-hero,.health-hero) :is(h1,h2,h3,p){color:#fff!important}
+body:not(.play-local-landing) :is(.hp-explore-icon,.ar-step-num,.ig-logo-init,.p-logo-sm-wrap){background:#192338!important;background-image:none!important;color:#fff!important}
+body:not(.play-local-landing) :is(.ar-step-icon,.hp-card-avatar,.p-logo-wrap){color:#f2541b!important;background:var(--brand-soft)!important;border-color:var(--brand-border)!important}
+body:not(.play-local-landing) :is(.ig-tab,.p-tab,.gtab-btn,.hc-nav a):is(.active,[aria-current],:hover){color:#192338!important;background:var(--brand-soft)!important;border-color:#f2541b!important}
+body:not(.play-local-landing) .offers-page .offer-filters a[aria-current]{background:#192338!important;color:#fff!important}
+body:not(.play-local-landing) .offer-card :is(.offer-actions a,.offer-actions button){background:var(--brand-soft)!important;color:var(--brand-text)!important}
+body:not(.play-local-landing) .offer-discount{background:#f2541b!important;color:#192338!important}
+body:not(.play-local-landing) .hp-advertise>a{background:#f2541b!important;color:#192338!important}
+body:not(.play-local-landing) :is(.site-footer,.admin-modal-header){background:#192338!important;background-image:none!important;color:#fff!important}
+body:not(.play-local-landing) .site-footer :is(h2,h3,h4){color:#fff!important}
+.brand-wordmark .wordmark-our,.brand-wordmark .wordmark-code{color:#f2541b!important}
+.brand-wordmark .wordmark-pin,.brand-wordmark .wordmark-domain{color:#192338!important}
+.nav-logo:has(.site-brand-wordmark){display:flex;align-items:center;gap:8px}
+.sm-logo .site-brand-wordmark{background:#fff;padding:5px 8px;border-radius:8px}
+
+/* First-visit welcome cards use the same platform identity. */
+.welcome-intro,.welcome-intro::backdrop{background:#fffaf5!important;color:#192338!important}
+.welcome-intro :is(.local-intro h1,.local-intro-copy,.local-eyebrow,.welcome-footer p,.welcome-skip){color:#192338!important}
+.local-eyebrow>span{background:#f2541b!important;box-shadow:0 0 0 4px #f2541b22!important}
+.local-card-nearby{background:#f2541b!important;--local-ink:#192338;--local-button:#192338}
+.local-card-business{background:#192338!important;--local-ink:#fff;--local-button:#f2541b}
+.local-card-community{background:#fff1e5!important;--local-ink:#192338;--local-button:#192338}
+.local-card-business :is(h2,p,.local-card-label,.local-card-number,.local-shop-sign){color:#fff!important}
+:is(.local-card-nearby,.local-card-community) :is(h2,p,.local-card-label,.local-card-number){color:#192338!important}
+.local-card .local-card-cta{background:#192338!important;color:#fff!important}
+.local-card-business .local-card-cta{background:#f2541b!important;color:#192338!important}
+:is(.local-map-pin,.local-map-shop,.local-map-heart,.local-art-caption){color:#192338!important}
+.local-map::before,.local-map::after{background:#fff1e5!important}
+.local-shop-front,.local-shop-bubble i,.local-art-spark{color:#f2541b!important}
+.local-shop-glow{background:#ffffff15!important}
+.local-shop-bubble,.local-people-chat{background:#fff1e5!important;color:#192338!important}
+.local-person{background:#192338!important;color:#fff1e5!important}
+.local-person-two{background:#f2541b!important;color:#192338!important}
+.local-people-line{background:#19233833!important}
+.local-card-controls>button{color:#192338!important;background:#fff!important;border-color:#dce1e9!important}
+.local-card-dots button{background:#19233833!important}
+.local-card-dots button[aria-current=true]{background:#f2541b!important}
+.welcome-intro :focus-visible{outline-color:#f2541b!important}

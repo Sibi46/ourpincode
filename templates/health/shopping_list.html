@@ -6,7 +6,7 @@
   .sl-header h1{margin:0;font-size:1.6rem}
   .sl-wrap{max-width:700px;margin:0 auto;padding:1.5rem 1rem}
   .plan-select-form{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:1.25rem;margin-bottom:1.75rem;display:flex;gap:.75rem;align-items:center;flex-wrap:wrap}
-  .plan-select-form label{font-weight:600;color:#374151;white-space:nowrap}
+  .plan-select-form label{font-weight:600;color:#192338;white-space:nowrap}
   .plan-select-form select{flex:1;border:1px solid #e2e8f0;border-radius:8px;padding:.5rem .75rem;font-size:.9rem;outline:none;min-width:200px}
   .plan-select-form select:focus{border-color:#16a34a}
   .plan-select-form button{background:#16a34a;color:#fff;border:0;border-radius:8px;padding:.5rem 1.2rem;cursor:pointer;font-weight:600}
@@ -22,7 +22,7 @@
   .shop-item input[type=checkbox]{width:18px;height:18px;accent-color:#16a34a;flex-shrink:0;cursor:pointer}
   .shop-item label{flex:1;cursor:pointer;font-size:.92rem;color:#1e293b}
   .shop-item.checked label{text-decoration:line-through;color:#94a3b8}
-  .empty-state{text-align:center;padding:3rem;color:#64748b}
+  .empty-state{text-align:center;padding:3rem;color:#192338}
   @media print{
     .sl-header,.plan-select-form,.sl-actions,.print-btn,.check-all-btn,.navbar{display:none!important}
     .shop-list{border:none}
@@ -68,7 +68,7 @@
     </li>
     {% endfor %}
   </ul>
-  <p style="color:#64748b;font-size:.82rem;margin-top:1rem;text-align:center">{{ items|length }} ingredient{{ items|length|pluralize }}</p>
+  <p style="color:#192338;font-size:.82rem;margin-top:1rem;text-align:center">{{ items|length }} ingredient{{ items|length|pluralize }}</p>
   {% else %}
   <div class="empty-state">
     <div style="font-size:3rem">🛒</div>

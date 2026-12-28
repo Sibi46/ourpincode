@@ -12,9 +12,9 @@
 
   {% if event.rsvp_questions %}
   <div style="background:#f0f4ff;border:1.5px solid #c7d2fe;border-radius:12px;padding:12px 16px;margin-bottom:16px">
-    <div style="font-size:12px;font-weight:800;color:#3730a3;margin-bottom:6px">❓ RSVP Questions</div>
+    <div style="font-size:12px;font-weight:800;color:#192338;margin-bottom:6px">❓ RSVP Questions</div>
     {% for q in event.rsvp_questions %}
-    <div style="font-size:12px;color:#4338ca;margin-bottom:2px">Q{{ forloop.counter }}: {{ q }}</div>
+    <div style="font-size:12px;color:#192338;margin-bottom:2px">Q{{ forloop.counter }}: {{ q }}</div>
     {% endfor %}
   </div>
   {% endif %}
@@ -54,22 +54,22 @@
           <tr>
             <td>
               <div style="font-size:13px;font-weight:700;color:#0f172a">{{ p.user.get_full_name }}</div>
-              <div style="font-size:11px;color:#64748b">{{ p.user.email }}</div>
+              <div style="font-size:11px;color:#192338">{{ p.user.email }}</div>
             </td>
             <td><span class="pbadge pbadge-blue">{{ p.get_role_display }}</span></td>
             {% if event.collect_contact %}
-            <td style="font-size:12px;color:#374151">{{ p.rsvp_email|default:"—" }}</td>
-            <td style="font-size:12px;color:#374151">{{ p.rsvp_phone|default:"—" }}</td>
+            <td style="font-size:12px;color:#192338">{{ p.rsvp_email|default:"—" }}</td>
+            <td style="font-size:12px;color:#192338">{{ p.rsvp_phone|default:"—" }}</td>
             {% endif %}
-            <td style="font-size:12px;color:#64748b">{{ p.registered_at|date:"d M Y" }}</td>
+            <td style="font-size:12px;color:#192338">{{ p.registered_at|date:"d M Y" }}</td>
             <td><span class="pbadge {% if p.status == 'approved' %}pbadge-green{% elif p.status == 'pending' %}pbadge-orange{% else %}pbadge-red{% endif %}">{{ p.get_status_display }}</span></td>
-            {% for ans in p.answers_list %}<td style="font-size:12px;color:#374151;max-width:140px">
+            {% for ans in p.answers_list %}<td style="font-size:12px;color:#192338;max-width:140px">
               {% if ans %}{{ ans }}{% else %}<span style="color:#94a3b8">—</span>{% endif %}
             </td>{% endfor %}
             {% if event.is_paid %}
             <td>
               {% if p.payment_screenshot %}
-              <a href="{{ p.payment_screenshot.url }}" target="_blank" style="font-size:11px;color:#4f46e5;text-decoration:none">📷 View</a>
+              <a href="{{ p.payment_screenshot.url }}" target="_blank" style="font-size:11px;color:#192338;text-decoration:none">📷 View</a>
               {% if p.payment_status == 'pending' %}
               <span class="pbadge pbadge-orange" style="display:block;margin-top:4px">Pending</span>
               {% elif p.payment_status == 'approved' %}

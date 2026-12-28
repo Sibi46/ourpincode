@@ -3,7 +3,7 @@
 {% block sm_content %}
 <div style="margin-bottom:20px">
   <div style="font-size:18px;font-weight:900;color:#0f172a">Welcome, {{ salesman }} 👋</div>
-  <div style="font-size:13px;color:#64748b;margin-top:2px">OURPINCODE Salesman Dashboard</div>
+  <div style="font-size:13px;color:#192338;margin-top:2px">OURPINCODE Salesman Dashboard</div>
 </div>
 
 <div class="sm-stat-grid">
@@ -36,10 +36,10 @@
   {% endif %}
 
   {% if biz_result %}
-  <div style="margin-top:12px;background:linear-gradient(135deg,#f0fdf4,#eff6ff);border:1.5px solid #bbf7d0;border-radius:12px;padding:14px">
+  <div style="margin-top:12px;background:linear-gradient(135deg,#f0fdf4,#fff1e5);border:1.5px solid #bbf7d0;border-radius:12px;padding:14px">
     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
       <div style="font-size:15px;font-weight:900;color:#0f172a">{{ biz_result.name }}</div>
-      <span style="background:#4f46e5;color:#fff;border-radius:20px;padding:3px 10px;font-size:10px;font-weight:800;letter-spacing:.05em">{{ biz_result.biz_id }}</span>
+      <span style="background:#192338;color:#fff;border-radius:20px;padding:3px 10px;font-size:10px;font-weight:800;letter-spacing:.05em">{{ biz_result.biz_id }}</span>
     </div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12px;margin-bottom:14px">
       <div><span style="color:#94a3b8;font-weight:600">Owner</span><br><span style="font-weight:700;color:#0f172a">{{ biz_result.owner }}</span></div>
@@ -79,7 +79,7 @@
       <td><span class="sm-badge-gold">{{ shop.coupon_count|default:0 }} coupons</span></td>
       <td>
         {% for b in shop.batches.all|slice:":2" %}
-        <div style="font-size:11px;font-family:monospace;color:#4f46e5">{{ b.start_code }} → {{ b.end_code }} / {{ b.get_category_display|default:"Standard" }}</div>
+        <div style="font-size:11px;font-family:monospace;color:#192338">{{ b.start_code }} → {{ b.end_code }} / {{ b.get_category_display|default:"Standard" }}</div>
         {% endfor %}
       </td>
       <td>
@@ -90,7 +90,7 @@
     </tbody>
   </table>
   {% else %}
-  <div style="text-align:center;padding:30px 20px;color:#94a3b8;font-size:14px">No shops yet. <a href="/coupons/salesman/shops/new/" style="color:#4f46e5;font-weight:700">Add your first shop →</a></div>
+  <div style="text-align:center;padding:30px 20px;color:#94a3b8;font-size:14px">No shops yet. <a href="/coupons/salesman/shops/new/" style="color:#192338;font-weight:700">Add your first shop →</a></div>
   {% endif %}
 </div>
 
@@ -104,8 +104,8 @@
       <div style="font-size:11px;color:#94a3b8">{{ b.created_at|date:"d M Y" }}</div>
     </div>
     <div style="text-align:right">
-      <div style="font-size:13px;font-weight:700;color:#4f46e5">{{ b.quantity }} coupons</div>
-      <div style="font-size:11px;font-family:monospace;color:#64748b">{{ b.start_code }} → {{ b.end_code }} / {{ b.get_category_display|default:"Standard" }}</div>
+      <div style="font-size:13px;font-weight:700;color:#192338">{{ b.quantity }} coupons</div>
+      <div style="font-size:11px;font-family:monospace;color:#192338">{{ b.start_code }} → {{ b.end_code }} / {{ b.get_category_display|default:"Standard" }}</div>
     </div>
   </div>
   {% endfor %}

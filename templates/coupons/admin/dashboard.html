@@ -5,7 +5,7 @@
   <a class="opc-btn opc-btn-primary" href="{% url 'opc_admin_lucky_draws' %}">Monthly Lucky Draws</a>
   <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;gap:10px">
     <div>
-      <div style="font-size:11px;font-weight:700;color:#4f46e5;text-transform:uppercase;letter-spacing:.08em;margin-bottom:2px">OURPINCODE</div>
+      <div style="font-size:11px;font-weight:700;color:#192338;text-transform:uppercase;letter-spacing:.08em;margin-bottom:2px">OURPINCODE</div>
       <h1 class="opc-page-title" style="margin:0">Coupon System Admin</h1>
     </div>
     <a href="/coupons/admin/salesmen/create/" class="opc-btn opc-btn-primary">+ New Salesman</a>
@@ -33,7 +33,7 @@
       <div class="opc-stat-label">Points Issued</div>
     </div>
     <div class="opc-stat">
-      <div class="opc-stat-num" style="color:#7c3aed">{{ total_redemptions }}</div>
+      <div class="opc-stat-num" style="color:#192338">{{ total_redemptions }}</div>
       <div class="opc-stat-label">Redemptions</div>
     </div>
   </div>
@@ -58,12 +58,12 @@
       <tbody>
       {% for c in recent_activations %}
       <tr>
-        <td><span style="font-family:monospace;font-weight:700;color:#4f46e5">{{ c.code }}</span></td>
+        <td><span style="font-family:monospace;font-weight:700;color:#192338">{{ c.code }}</span></td>
         <td>{% if c.activated_by %}{{ c.activated_by.get_full_name|default:c.activated_by.username }}{% else %}Account unavailable{% endif %}</td>
         <td>{{ c.batch.shop.name }}</td>
         <td>{{ c.batch.salesman }}</td>
         <td><span class="opc-badge opc-badge-gold">⭐ {{ c.points_awarded }}</span></td>
-        <td style="color:#64748b;font-size:12px">{{ c.activated_at|date:"d M H:i" }}</td>
+        <td style="color:#192338;font-size:12px">{{ c.activated_at|date:"d M H:i" }}</td>
       </tr>
       {% endfor %}
       </tbody>

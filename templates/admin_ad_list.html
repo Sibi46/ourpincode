@@ -1,14 +1,14 @@
 ﻿{% extends 'base.html' %}
 {% load static %}
 {% block title %}Admin — Ad Approvals{% endblock %}
-{% block extra_css %}<link rel="stylesheet" href="{% static 'css/advertiser.css' %}?v=2">{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/advertiser.css' %}?v=brand-2">{% endblock %}
 
 {% block content %}
 <div class="adm-page">
 
   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;flex-wrap:wrap;gap:12px">
     <div>
-      <h1 style="font-size:22px;font-weight:800;color:#191919"><i class="fas fa-ad" style="color:#0a66c2"></i> Advertisement Approvals</h1>
+      <h1 style="font-size:22px;font-weight:800;color:#191919"><i class="fas fa-ad" style="color:#192338"></i> Advertisement Approvals</h1>
       <p style="font-size:13px;color:#888;margin-top:3px">Review creatives and activate ads</p>
     </div>
     <a href="/admin-panel/advertisers/" style="padding:10px 20px;background:#f0f0f0;color:#444;border-radius:20px;font-size:13px;font-weight:700;text-decoration:none">
@@ -54,14 +54,14 @@
               {% if ad.image %}
               <img src="{{ ad.image.url }}" alt="" style="width:80px;height:54px;object-fit:cover;border-radius:6px;margin-bottom:4px;display:block">
               {% else %}
-              <div style="width:80px;height:54px;background:#fff3e0;border-radius:6px;display:flex;align-items:center;justify-content:center;color:#e65100;font-size:12px;margin-bottom:4px;flex-direction:column;gap:2px;border:1.5px dashed #ffb74d">
+              <div style="width:80px;height:54px;background:#fff3e0;border-radius:6px;display:flex;align-items:center;justify-content:center;color:#f2541b;font-size:12px;margin-bottom:4px;flex-direction:column;gap:2px;border:1.5px dashed #ffb74d">
                 <i class="fas fa-exclamation-triangle"></i>
                 <span style="font-size:10px">No image</span>
               </div>
               {% endif %}
               <div class="adm-biz-name">{{ ad.title }}</div>
               {% if ad.link_url %}
-              <a href="{{ ad.link_url }}" target="_blank" style="font-size:11px;color:#0a66c2">{{ ad.link_url|truncatechars:30 }}</a>
+              <a href="{{ ad.link_url }}" target="_blank" style="font-size:11px;color:#192338">{{ ad.link_url|truncatechars:30 }}</a>
               {% endif %}
             </td>
             <td>
@@ -76,7 +76,7 @@
             </td>
             <td>
               {% if ad.payment %}
-              <div style="font-size:13px;font-weight:700;color:#0a66c2">₹{{ ad.payment.total_amount }}</div>
+              <div style="font-size:13px;font-weight:700;color:#192338">₹{{ ad.payment.total_amount }}</div>
               <span class="ad-status-pill pill-{% if ad.payment.status == 'paid' %}active{% else %}pending_payment{% endif %}"
                 style="font-size:10px">{{ ad.payment.status }}</span>
               {% else %}—{% endif %}

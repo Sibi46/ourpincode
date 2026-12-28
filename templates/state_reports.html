@@ -6,7 +6,7 @@
 
 {% block content %}
 <div class="ap-breadcrumb"><i class="fas fa-chart-bar"></i> State Admin / Reports</div>
-<div class="ap-page-title"><i class="fas fa-chart-bar" style="color:#e65100"></i> {{ state.name|default:"State" }} Reports</div>
+<div class="ap-page-title"><i class="fas fa-chart-bar" style="color:#f2541b"></i> {{ state.name|default:"State" }} Reports</div>
 <div class="ap-page-subtitle">Performance and activity overview for your state</div>
 
 <!-- KPI Stats -->
@@ -37,7 +37,7 @@
 
   <!-- Jobs by Collar -->
   <div class="ap-card">
-    <div class="ap-card-header"><h3><i class="fas fa-briefcase" style="color:#0a66c2"></i> Jobs by Type</h3></div>
+    <div class="ap-card-header"><h3><i class="fas fa-briefcase" style="color:#192338"></i> Jobs by Type</h3></div>
     <canvas id="collarChart" height="220"></canvas>
   </div>
 
@@ -51,7 +51,7 @@
 
 <!-- District Breakdown -->
 <div class="ap-card">
-  <div class="ap-card-header"><h3><i class="fas fa-map-marker-alt" style="color:#6a1b9a"></i> Districts Breakdown</h3></div>
+  <div class="ap-card-header"><h3><i class="fas fa-map-marker-alt" style="color:#192338"></i> Districts Breakdown</h3></div>
   {% if district_stats %}
   <div class="ap-table-wrap">
     <table class="ap-table">
@@ -64,7 +64,7 @@
           <td><strong>{{ d.name }}</strong></td>
           <td>
             <div style="display:flex;align-items:center;gap:8px">
-              <div style="background:#e8f0fe;border-radius:4px;height:6px;width:{{ d.job_count }}0px;max-width:80px"></div>
+              <div style="background:#fff1e5;border-radius:4px;height:6px;width:{{ d.job_count }}0px;max-width:80px"></div>
               <strong>{{ d.job_count }}</strong>
             </div>
           </td>
@@ -91,7 +91,7 @@
 
 <!-- Recent Employers -->
 <div class="ap-card">
-  <div class="ap-card-header"><h3><i class="fas fa-building" style="color:#e65100"></i> Recent Employers in State</h3></div>
+  <div class="ap-card-header"><h3><i class="fas fa-building" style="color:#f2541b"></i> Recent Employers in State</h3></div>
   {% if recent_employers %}
   <div class="ap-table-wrap">
     <table class="ap-table">
@@ -103,7 +103,7 @@
             <strong>{{ emp.get_full_name|default:emp.username }}</strong>
             <div style="font-size:11px;color:#888">{{ emp.email }}</div>
           </td>
-          <td><span style="font-size:11px;font-weight:600;color:#0a66c2">{{ emp.get_user_type_display }}</span></td>
+          <td><span style="font-size:11px;font-weight:600;color:#192338">{{ emp.get_user_type_display }}</span></td>
           <td style="font-size:12px">{{ emp.city }} {{ emp.pincode }}</td>
           <td style="font-size:12px;color:#888">{{ emp.date_joined|date:"d M Y" }}</td>
           <td><span class="status-pill {% if emp.is_active %}pill-active{% else %}pill-suspended{% endif %}">
@@ -126,7 +126,7 @@ new Chart(document.getElementById('collarChart'), {
     labels: ['White Collar', 'Blue Collar'],
     datasets: [{
       data: [{{ white_jobs }}, {{ blue_jobs }}],
-      backgroundColor: ['#0a66c2', '#e65100'],
+      backgroundColor: ['#192338', '#f2541b'],
       borderWidth: 0,
     }]
   },
@@ -143,7 +143,7 @@ new Chart(document.getElementById('appChart'), {
         {{ apps_applied }}, {{ apps_shortlisted }},
         {{ apps_interviewed }}, {{ apps_offered }}, {{ apps_rejected }}
       ],
-      backgroundColor: ['#0a66c2','#2e7d32','#f57f17','#6a1b9a','#c62828'],
+      backgroundColor: ['#192338','#2e7d32','#f57f17','#192338','#c62828'],
       borderRadius: 6,
     }]
   },

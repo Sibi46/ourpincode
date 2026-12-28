@@ -1,7 +1,7 @@
 ﻿{% extends 'base.html' %}
 {% load static %}
 {% block title %}Payment - {{ ad.title }}{% endblock %}
-{% block extra_css %}<link rel="stylesheet" href="{% static 'css/advertiser.css' %}?v=2">{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/advertiser.css' %}?v=brand-2">{% endblock %}
 
 {% block content %}
 <div class="payment-page">
@@ -41,7 +41,7 @@
       </div>
       <div class="order-row total">
         <span>Total</span>
-        <span style="color:#0a66c2">₹{{ payment.total_amount }}</span>
+        <span style="color:#192338">₹{{ payment.total_amount }}</span>
       </div>
     </div>
 

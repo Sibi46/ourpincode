@@ -12,9 +12,9 @@
       <div style="padding:16px">
         <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px">
           <div style="flex:1">
-            <div style="font-size:10px;font-weight:700;color:#6366F1;text-transform:uppercase;margin-bottom:3px">{{ app.opportunity.get_opp_type_display }}</div>
+            <div style="font-size:10px;font-weight:700;color:#192338;text-transform:uppercase;margin-bottom:3px">{{ app.opportunity.get_opp_type_display }}</div>
             <div style="font-size:14px;font-weight:800;color:#0F172A;margin-bottom:2px">{{ app.opportunity.title }}</div>
-            <div style="font-size:12px;color:#64748B;margin-bottom:8px">{{ app.opportunity.company.company_name }}</div>
+            <div style="font-size:12px;color:#192338;margin-bottom:8px">{{ app.opportunity.company.company_name }}</div>
             <div style="font-size:11px;color:#94A3B8">Applied {{ app.applied_at|date:"d M Y" }}</div>
           </div>
           <span class="cp-badge {% if app.status == 'selected' %}cp-badge-selected{% elif app.status == 'rejected' %}cp-badge-rejected{% elif app.status == 'shortlisted' %}cp-badge-shortlisted{% elif app.status == 'interview' %}cp-badge-interview{% else %}cp-badge-applied{% endif %}">{{ app.get_status_display }}</span>

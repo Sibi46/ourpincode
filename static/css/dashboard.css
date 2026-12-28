@@ -18,7 +18,7 @@
 .dash-topbar p  { color: #666; font-size: 14px; margin-top: 4px; }
 
 .dash-post-btn {
-    background: #0a66c2;
+    background: #192338;
     color: white;
     padding: 12px 22px;
     border-radius: 25px;
@@ -32,7 +32,7 @@
     border: none;
     cursor: pointer;
 }
-.dash-post-btn:hover { background: #004182; }
+.dash-post-btn:hover { background: #192338; }
 
 /* ===== STATS ===== */
 .dash-stats {
@@ -53,10 +53,10 @@
     border-left: 4px solid transparent;
 }
 
-.blue-stat   { border-left-color: #0a66c2; }
+.blue-stat   { border-left-color: #192338; }
 .green-stat  { border-left-color: #2e7d32; }
-.orange-stat { border-left-color: #e65100; }
-.purple-stat { border-left-color: #6a1b9a; }
+.orange-stat { border-left-color: #f2541b; }
+.purple-stat { border-left-color: #192338; }
 
 .stat-icon {
     width: 52px;
@@ -68,10 +68,10 @@
     font-size: 22px;
 }
 
-.blue-stat   .stat-icon { background: #e8f0fe; color: #0a66c2; }
+.blue-stat   .stat-icon { background: #fff1e5; color: #192338; }
 .green-stat  .stat-icon { background: #e6f4ea; color: #2e7d32; }
-.orange-stat .stat-icon { background: #fff3e0; color: #e65100; }
-.purple-stat .stat-icon { background: #f3e5f5; color: #6a1b9a; }
+.orange-stat .stat-icon { background: #fff3e0; color: #f2541b; }
+.purple-stat .stat-icon { background: #f3e5f5; color: #192338; }
 
 .stat-info h3 { font-size: 28px; font-weight: 800; color: #191919; }
 .stat-info p  { font-size: 13px; color: #888; margin-top: 2px; }
@@ -112,7 +112,7 @@
 
 .dash-add-btn {
     font-size: 13px;
-    color: #0a66c2;
+    color: #192338;
     text-decoration: none;
     font-weight: 600;
 }
@@ -148,7 +148,7 @@
 .dash-table tr:hover td { background: #fafafa; }
 
 .table-job-link {
-    color: #0a66c2;
+    color: #192338;
     text-decoration: none;
     font-weight: 600;
 }
@@ -156,8 +156,8 @@
 .table-job-link:hover { text-decoration: underline; }
 
 .app-count {
-    background: #e8f0fe;
-    color: #0a66c2;
+    background: #fff1e5;
+    color: #192338;
     padding: 3px 10px;
     border-radius: 12px;
     font-size: 13px;
@@ -174,8 +174,8 @@
 .status-active      { background: #e6f4ea; color: #2e7d32; }
 .status-closed      { background: #fce4ec; color: #c62828; }
 .status-draft       { background: #f3f2ee; color: #888; }
-.status-pending     { background: #fff3e0; color: #e65100; }
-.status-shortlisted { background: #e8f0fe; color: #0a66c2; }
+.status-pending     { background: #fff3e0; color: #f2541b; }
+.status-shortlisted { background: #fff1e5; color: #192338; }
 .status-rejected    { background: #fce4ec; color: #c62828; }
 .status-hired       { background: #e6f4ea; color: #2e7d32; }
 
@@ -187,10 +187,10 @@
     margin-right: 4px;
 }
 
-.view-btn { background: #e8f0fe; color: #0a66c2; }
+.view-btn { background: #fff1e5; color: #192338; }
 
-.text-blue   { color: #0a66c2; font-size: 12px; }
-.text-orange { color: #e65100; font-size: 12px; }
+.text-blue   { color: #192338; font-size: 12px; }
+.text-orange { color: #f2541b; font-size: 12px; }
 
 /* ===== EMPTY STATE ===== */
 .empty-state {
@@ -208,7 +208,7 @@
 .profile-avatar {
     width: 72px;
     height: 72px;
-    background: linear-gradient(135deg, #0a66c2, #004182);
+    background: linear-gradient(135deg, #192338, #192338);
     color: white;
     font-size: 30px;
     font-weight: 800;
@@ -232,8 +232,8 @@
     margin-bottom: 16px;
 }
 
-.white-collar-tag { background: #e8f0fe; color: #0a66c2; }
-.blue-collar-tag  { background: #fff3e0; color: #e65100; }
+.white-collar-tag { background: #fff1e5; color: #192338; }
+.blue-collar-tag  { background: #fff3e0; color: #f2541b; }
 
 .profile-info { text-align: left; margin-top: 12px; }
 .profile-info p {
@@ -246,7 +246,7 @@
     gap: 8px;
 }
 
-.profile-info p i { color: #0a66c2; width: 16px; }
+.profile-info p i { color: #192338; width: 16px; }
 
 /* ===== RECOMMENDED JOBS ===== */
 .rec-jobs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
@@ -262,14 +262,14 @@
     transition: all 0.2s;
 }
 
-.rec-job-card:hover { border-color: #0a66c2; background: #f8f9ff; }
+.rec-job-card:hover { border-color: #192338; background: #f8f9ff; }
 
 .rec-logo {
     width: 44px;
     height: 44px;
     border-radius: 10px;
-    background: #e8f0fe;
-    color: #0a66c2;
+    background: #fff1e5;
+    color: #192338;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -277,7 +277,7 @@
     flex-shrink: 0;
 }
 
-.rec-logo.blue-logo { background: #fff3e0; color: #e65100; }
+.rec-logo.blue-logo { background: #fff3e0; color: #f2541b; }
 
 .rec-info { flex: 1; }
 .rec-info h4 { font-size: 14px; font-weight: 700; color: #191919; margin-bottom: 4px; }

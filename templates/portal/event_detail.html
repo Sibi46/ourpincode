@@ -2,22 +2,22 @@
 {% block title %}{{ event.name }}{% endblock %}
 {% block content %}
 <style>
-.ev-hero{position:relative;height:280px;background:linear-gradient(135deg,#1e1b4b,#4f46e5);overflow:hidden;border-radius:0 0 24px 24px;margin:-20px -20px 0}
+.ev-hero{position:relative;height:280px;background:linear-gradient(135deg,#1e1b4b,#192338);overflow:hidden;border-radius:0 0 24px 24px;margin:-20px -20px 0}
 .ev-hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.6}
 .ev-hero-overlay{position:absolute;inset:0;background:linear-gradient(0deg,rgba(15,23,42,.8) 0%,transparent 60%)}
 .ev-hero-content{position:absolute;bottom:0;left:0;right:0;padding:24px 20px}
 .ev-status-pill{display:inline-flex;align-items:center;gap:5px;padding:3px 12px;border-radius:20px;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;margin-bottom:10px}
 .ev-status-pill.upcoming{background:#dcfce7;color:#166534}
 .ev-status-pill.ongoing{background:#fef3c7;color:#92400e}
-.ev-status-pill.completed{background:#e0e7ff;color:#3730a3}
+.ev-status-pill.completed{background:#e0e7ff;color:#192338}
 .ev-status-pill.cancelled{background:#fee2e2;color:#991b1b}
 .ev-title{font-size:22px;font-weight:900;color:#fff;line-height:1.2;letter-spacing:-.02em}
 .ev-community{font-size:12px;color:rgba(255,255,255,.7);margin-top:6px}
 
 .ev-body{padding:20px 0 80px;max-width:720px;margin:0 auto}
 .ev-meta-row{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0}
-.ev-meta-chip{display:flex;align-items:center;gap:6px;background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:8px 14px;font-size:13px;color:#374151;font-weight:600}
-.ev-meta-chip i{color:#4f46e5;width:16px;text-align:center}
+.ev-meta-chip{display:flex;align-items:center;gap:6px;background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:8px 14px;font-size:13px;color:#192338;font-weight:600}
+.ev-meta-chip i{color:#192338;width:16px;text-align:center}
 
 .ev-sect{background:#fff;border-radius:20px;border:1px solid #e2e8f0;overflow:hidden;margin-bottom:16px}
 .ev-sect-head{padding:14px 18px;border-bottom:1px solid #f1f5f9;display:flex;align-items:center;justify-content:space-between}
@@ -25,12 +25,12 @@
 .ev-sect-body{padding:16px 18px}
 
 /* RSVP bar */
-.ev-rsvp-bar{background:linear-gradient(135deg,#4f46e5,#7c3aed);border-radius:20px;padding:20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+.ev-rsvp-bar{background:linear-gradient(135deg,#192338,#192338);border-radius:20px;padding:20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:16px}
 .ev-rsvp-count{font-size:28px;font-weight:900;color:#fff;line-height:1}
 .ev-rsvp-lbl{font-size:12px;color:rgba(255,255,255,.75);margin-top:2px}
 .ev-rsvp-actions{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
-.ev-btn-going{background:#fff;color:#4f46e5;border:none;padding:10px 22px;border-radius:12px;font-size:13px;font-weight:800;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px;transition:all .2s}
-.ev-btn-going:hover{background:#ede9fe}
+.ev-btn-going{background:#fff;color:#192338;border:none;padding:10px 22px;border-radius:12px;font-size:13px;font-weight:800;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px;transition:all .2s}
+.ev-btn-going:hover{background:#fff1e5}
 .ev-btn-cancel{background:rgba(255,255,255,.15);color:#fff;border:1.5px solid rgba(255,255,255,.3);padding:10px 20px;border-radius:12px;font-size:13px;font-weight:700;cursor:pointer;text-decoration:none;transition:all .2s}
 .ev-btn-cancel:hover{background:rgba(255,255,255,.25)}
 .ev-waitlist-badge{background:#fef3c7;color:#92400e;padding:8px 14px;border-radius:12px;font-size:12px;font-weight:700}
@@ -38,20 +38,20 @@
 /* Attendees */
 .ev-attendees{display:flex;flex-wrap:wrap;gap:8px}
 .ev-att{display:flex;flex-direction:column;align-items:center;gap:4px;width:56px}
-.ev-att-avatar{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#4f46e5,#7c3aed);display:flex;align-items:center;justify-content:center;font-size:.85rem;font-weight:800;color:#fff;overflow:hidden}
+.ev-att-avatar{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#192338,#192338);display:flex;align-items:center;justify-content:center;font-size:.85rem;font-weight:800;color:#fff;overflow:hidden}
 .ev-att-avatar img{width:100%;height:100%;object-fit:cover}
-.ev-att-name{font-size:9px;font-weight:600;color:#64748b;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:56px}
+.ev-att-name{font-size:9px;font-weight:600;color:#192338;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:56px}
 
 /* Comments */
 .ev-comment{display:flex;gap:10px;margin-bottom:14px}
-.ev-comm-avatar{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#4f46e5,#6366f1);display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:800;color:#fff;flex-shrink:0}
+.ev-comm-avatar{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#192338,#192338);display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:800;color:#fff;flex-shrink:0}
 .ev-comm-bubble{flex:1;background:#f8faff;border-radius:14px;padding:10px 14px;border:1px solid #e8eaff}
 .ev-comm-meta{font-size:11px;color:#94a3b8;margin-bottom:4px}
 .ev-comm-text{font-size:13px;color:#1e293b;line-height:1.5}
 .ev-comm-form{display:flex;gap:8px;margin-top:12px}
 .ev-comm-input{flex:1;border:1.5px solid #e0e7ff;border-radius:14px;padding:10px 14px;font-size:13px;font-family:inherit;outline:none;background:#fff}
-.ev-comm-input:focus{border-color:#4f46e5}
-.ev-comm-btn{background:#4f46e5;color:#fff;border:none;border-radius:14px;padding:10px 18px;font-size:13px;font-weight:700;cursor:pointer}
+.ev-comm-input:focus{border-color:#192338}
+.ev-comm-btn{background:#192338;color:#fff;border:none;border-radius:14px;padding:10px 18px;font-size:13px;font-weight:700;cursor:pointer}
 
 /* Announcement */
 .ev-ann{background:linear-gradient(135deg,#fffbeb,#fef3c7);border:1px solid #fcd34d;border-radius:14px;padding:14px;margin-bottom:10px}
@@ -66,12 +66,12 @@
 /* Ratings */
 .ev-stars{color:#f59e0b;font-size:18px;letter-spacing:2px}
 .ev-rating-row{display:flex;align-items:flex-start;gap:10px;margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid #f1f5f9}
-.ev-rat-avatar{width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,#4f46e5,#6366f1);display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:800;color:#fff;flex-shrink:0}
+.ev-rat-avatar{width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,#192338,#192338);display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:800;color:#fff;flex-shrink:0}
 
 /* Status badge inline */
 .pbadge-upcoming{background:#dcfce7;color:#166534}
 .pbadge-ongoing{background:#fef3c7;color:#92400e}
-.pbadge-completed{background:#e0e7ff;color:#3730a3}
+.pbadge-completed{background:#e0e7ff;color:#192338}
 .pbadge-cancelled{background:#fee2e2;color:#991b1b}
 </style>
 
@@ -106,7 +106,7 @@
 <div style="background:#fef3c7;border:1.5px solid #f59e0b;border-radius:14px;padding:14px 18px;margin-bottom:16px;font-size:14px;color:#92400e;font-weight:600">
   <i class="fas fa-exclamation-circle"></i>
   Please join
-  <a href="/portal/c/{{ join_required.page_id }}/" style="color:#4f46e5;font-weight:800;text-decoration:underline">{{ join_required.name }}</a>
+  <a href="/portal/c/{{ join_required.page_id }}/" style="color:#192338;font-weight:800;text-decoration:underline">{{ join_required.name }}</a>
   community first to register for this event.
 </div>
 {% endif %}
@@ -203,36 +203,36 @@
 <div class="ev-sect">
   <div class="ev-sect-head"><div class="ev-sect-title">📋 About this event</div></div>
   <div class="ev-sect-body">
-    <p style="font-size:14px;color:#374151;line-height:1.7;white-space:pre-line">{{ event.description }}</p>
+    <p style="font-size:14px;color:#192338;line-height:1.7;white-space:pre-line">{{ event.description }}</p>
     {% if event.tags %}
     <div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:6px">
       {% for tag in event.tags.split %}
-      <span style="background:#ede9fe;color:#5b21b6;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700"># {{ tag }}</span>
+      <span style="background:#fff1e5;color:#192338;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700"># {{ tag }}</span>
       {% endfor %}
     </div>
     {% endif %}
     {% if event.is_online and event.online_link and registration.status == 'approved' %}
-    <div style="margin-top:14px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:12px;padding:14px 16px">
-      <div style="font-size:12px;font-weight:700;color:#1d4ed8;margin-bottom:8px">🔗 Online Meeting Details</div>
+    <div style="margin-top:14px;background:#fff1e5;border:1px solid #bfdbfe;border-radius:12px;padding:14px 16px">
+      <div style="font-size:12px;font-weight:700;color:#192338;margin-bottom:8px">🔗 Online Meeting Details</div>
       <div style="margin-bottom:6px">
-        <span style="font-size:11px;color:#3b82f6;font-weight:600">Meeting Link</span><br>
-        <a href="{{ event.online_link }}" target="_blank" style="font-size:13px;color:#2563eb;word-break:break-all">{{ event.online_link }}</a>
+        <span style="font-size:11px;color:#192338;font-weight:600">Meeting Link</span><br>
+        <a href="{{ event.online_link }}" target="_blank" style="font-size:13px;color:#192338;word-break:break-all">{{ event.online_link }}</a>
       </div>
       {% if event.meeting_password %}
       <div style="margin-top:8px;background:#dbeafe;border-radius:8px;padding:8px 12px;display:inline-block">
-        <span style="font-size:11px;color:#1d4ed8;font-weight:600">Password: </span>
-        <span style="font-size:14px;font-weight:800;color:#1e40af;letter-spacing:.06em">{{ event.meeting_password }}</span>
+        <span style="font-size:11px;color:#192338;font-weight:600">Password: </span>
+        <span style="font-size:14px;font-weight:800;color:#192338;letter-spacing:.06em">{{ event.meeting_password }}</span>
       </div>
       {% endif %}
     </div>
     {% endif %}
     {% if event.map_link and not event.is_online %}
-    <a href="{{ event.map_link }}" target="_blank" style="display:inline-flex;align-items:center;gap:6px;margin-top:12px;font-size:13px;color:#4f46e5;font-weight:700;text-decoration:none;background:#ede9fe;padding:7px 14px;border-radius:20px">
+    <a href="{{ event.map_link }}" target="_blank" style="display:inline-flex;align-items:center;gap:6px;margin-top:12px;font-size:13px;color:#192338;font-weight:700;text-decoration:none;background:#fff1e5;padding:7px 14px;border-radius:20px">
       <i class="fas fa-map-marker-alt"></i> View on Map
     </a>
     {% endif %}
     {% if event.contact_person %}
-    <div style="margin-top:12px;font-size:12px;color:#64748b">
+    <div style="margin-top:12px;font-size:12px;color:#192338">
       📞 Contact: <strong>{{ event.contact_person }}</strong>{% if event.contact_phone %} · {{ event.contact_phone }}{% endif %}
     </div>
     {% endif %}
@@ -248,13 +248,13 @@
       {% if event.community.logo %}
       <img src="{{ event.community.logo.url }}" class="p-avatar p-avatar-md" style="border:2px solid #e0e7ff">
       {% else %}
-      <div class="p-avatar-wrap p-avatar-md" style="background:linear-gradient(135deg,#4f46e5,#7c3aed);font-size:20px;color:#fff">🏘️</div>
+      <div class="p-avatar-wrap p-avatar-md" style="background:linear-gradient(135deg,#192338,#192338);font-size:20px;color:#fff">🏘️</div>
       {% endif %}
       <div>
         <div style="font-size:14px;font-weight:800;color:#0f172a">{{ event.community.name }}</div>
-        <div style="font-size:12px;color:#64748b;margin-top:2px">📍 Pincode: {{ event.community.pincode }}</div>
+        <div style="font-size:12px;color:#192338;margin-top:2px">📍 Pincode: {{ event.community.pincode }}</div>
         {% if community_president %}
-        <div style="font-size:12px;color:#64748b;margin-top:2px">👑 President: <strong>{{ community_president.get_full_name|default:community_president.username }}</strong></div>
+        <div style="font-size:12px;color:#192338;margin-top:2px">👑 President: <strong>{{ community_president.get_full_name|default:community_president.username }}</strong></div>
         {% endif %}
       </div>
       <a href="/portal/c/{{ event.community.page_id }}/" class="pbtn pbtn-outline pbtn-sm" style="margin-left:auto">View Community</a>
@@ -280,14 +280,14 @@
       <a href="/portal/member/{{ p.user.pk }}/" style="text-decoration:none;color:inherit" title="View profile">
       {% endif %}
       <div class="ev-att">
-        <div class="ev-att-avatar" style="{% if is_admin %}border:2px solid #4f46e5{% endif %}">{{ p.user.get_full_name|default:p.user.username|slice:":2"|upper }}</div>
+        <div class="ev-att-avatar" style="{% if is_admin %}border:2px solid #192338{% endif %}">{{ p.user.get_full_name|default:p.user.username|slice:":2"|upper }}</div>
         <div class="ev-att-name">{{ p.user.first_name|default:p.user.username }}</div>
       </div>
       {% if is_admin %}</a>{% endif %}
       {% endfor %}
       {% if going_count > 20 %}
       <div class="ev-att">
-        <div class="ev-att-avatar" style="background:#e2e8f0;color:#64748b">+{{ going_count|add:"-20" }}</div>
+        <div class="ev-att-avatar" style="background:#e2e8f0;color:#192338">+{{ going_count|add:"-20" }}</div>
         <div class="ev-att-name">more</div>
       </div>
       {% endif %}
@@ -309,7 +309,7 @@
       {% for p in attendees %}
       {% if p.user != request.user %}
       <div style="display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #f1f5f9">
-        <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0">
+        <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#192338,#192338);color:#fff;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0">
           {% if p.user.seeker.photo %}<img src="{{ p.user.seeker.photo.url }}" style="width:36px;height:36px;border-radius:50%;object-fit:cover">{% else %}{{ p.user.get_full_name|default:p.user.username|slice:":2"|upper }}{% endif %}
         </div>
         <div style="flex:1;font-size:13px;font-weight:700;color:#0f172a">{{ p.user.get_full_name|default:p.user.username }}</div>
@@ -322,7 +322,7 @@
       </div>
       {% endif %}
       {% endfor %}
-      <button type="submit" style="margin-top:12px;width:100%;background:#4f46e5;color:#fff;border:none;padding:11px;border-radius:12px;font-size:13px;font-weight:800;cursor:pointer">Submit Ratings</button>
+      <button type="submit" style="margin-top:12px;width:100%;background:#192338;color:#fff;border:none;padding:11px;border-radius:12px;font-size:13px;font-weight:800;cursor:pointer">Submit Ratings</button>
     </form>
     <script>
     function setAttRating(uid, val){
@@ -344,8 +344,8 @@
     <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px">
       {% for p in attendees %}
       <div style="display:flex;align-items:center;gap:6px;background:#f8fafc;border-radius:10px;padding:6px 10px">
-        <div style="width:28px;height:28px;border-radius:50%;background:#e0e7ff;color:#4f46e5;font-size:10px;font-weight:800;display:flex;align-items:center;justify-content:center">{{ p.user.get_full_name|default:p.user.username|slice:":2"|upper }}</div>
-        <span style="font-size:12px;font-weight:600;color:#374151">{{ p.user.first_name|default:p.user.username }}</span>
+        <div style="width:28px;height:28px;border-radius:50%;background:#e0e7ff;color:#192338;font-size:10px;font-weight:800;display:flex;align-items:center;justify-content:center">{{ p.user.get_full_name|default:p.user.username|slice:":2"|upper }}</div>
+        <span style="font-size:12px;font-weight:600;color:#192338">{{ p.user.first_name|default:p.user.username }}</span>
       </div>
       {% endfor %}
     </div>
@@ -386,7 +386,7 @@
   <div class="ev-sect-head">
     <div class="ev-sect-title">📸 Photos</div>
     {% if registration.status == 'approved' or is_admin %}
-    <label style="background:#4f46e5;color:#fff;padding:4px 12px;border-radius:20px;font-size:11px;font-weight:700;cursor:pointer">
+    <label style="background:#192338;color:#fff;padding:4px 12px;border-radius:20px;font-size:11px;font-weight:700;cursor:pointer">
       + Upload
       <input type="file" accept="image/*" style="display:none" onchange="uploadPhoto(this)">
     </label>
@@ -421,7 +421,7 @@
         <div style="flex:1">
           <div style="font-size:12px;font-weight:700;color:#0f172a">{{ r.user.get_full_name|default:r.user.username }}</div>
           <div class="ev-stars">{% for i in "12345"|make_list %}{% if forloop.counter <= r.rating %}★{% else %}☆{% endif %}{% endfor %}</div>
-          {% if r.review %}<div style="font-size:12px;color:#374151;margin-top:4px">{{ r.review }}</div>{% endif %}
+          {% if r.review %}<div style="font-size:12px;color:#192338;margin-top:4px">{{ r.review }}</div>{% endif %}
         </div>
       </div>
       {% endfor %}
@@ -438,7 +438,7 @@
         {% endfor %}
       </div>
       <textarea name="review" placeholder="Share your experience (optional)" style="width:100%;border:1.5px solid #e0e7ff;border-radius:10px;padding:10px;font-size:13px;font-family:inherit;outline:none;resize:none;height:70px"></textarea>
-      <button type="submit" style="margin-top:8px;background:#4f46e5;color:#fff;border:none;padding:10px 22px;border-radius:12px;font-size:13px;font-weight:700;cursor:pointer;width:100%">Submit Review</button>
+      <button type="submit" style="margin-top:8px;background:#192338;color:#fff;border:none;padding:10px 22px;border-radius:12px;font-size:13px;font-weight:700;cursor:pointer;width:100%">Submit Review</button>
     </form>
     {% endif %}
   </div>
@@ -447,10 +447,10 @@
 
 <!-- Organiser tools -->
 {% if is_admin %}
-<div class="ev-sect" style="border-color:#4f46e5">
-  <div class="ev-sect-head" style="background:#ede9fe"><div class="ev-sect-title" style="color:#4f46e5">🛠 Organiser Tools</div></div>
+<div class="ev-sect" style="border-color:#192338">
+  <div class="ev-sect-head" style="background:#fff1e5"><div class="ev-sect-title" style="color:#192338">🛠 Organiser Tools</div></div>
   <div class="ev-sect-body" style="display:flex;flex-wrap:wrap;gap:10px">
-    <a href="/portal/event/{{ event.pk }}/edit/" class="pbtn pbtn-outline" style="border-color:#4f46e5;color:#4f46e5">✏️ Edit Event</a>
+    <a href="/portal/event/{{ event.pk }}/edit/" class="pbtn pbtn-outline" style="border-color:#192338;color:#192338">✏️ Edit Event</a>
     <a href="/portal/event/{{ event.pk }}/manage/" class="pbtn pbtn-primary">Manage Attendees</a>
 
     <!-- Announcement -->
@@ -484,7 +484,7 @@
   <div class="ev-sect-head">
     <div class="ev-sect-title">⭐ Points & Participation</div>
     {% if is_admin %}
-    <a href="{% url 'event_participation_admin' slug=event.community.slug event_id=event.pk %}" style="font-size:12px;color:#4f46e5;font-weight:700;text-decoration:none">Manage All →</a>
+    <a href="{% url 'event_participation_admin' slug=event.community.slug event_id=event.pk %}" style="font-size:12px;color:#192338;font-weight:700;text-decoration:none">Manage All →</a>
     {% endif %}
   </div>
   <div class="ev-sect-body">
@@ -496,7 +496,7 @@
           <div style="font-size:20px">{% if p.status == 'confirmed' %}✅{% elif p.status == 'rejected' %}❌{% else %}⏳{% endif %}</div>
           <div style="flex:1">
             <div style="font-size:13px;font-weight:700;color:#0f172a">Your participation: {{ p.get_role_display }}</div>
-            <div style="font-size:12px;color:#64748b">{{ p.get_status_display }}{% if p.points_awarded %} · {{ p.points_awarded }} pts awarded{% endif %}</div>
+            <div style="font-size:12px;color:#192338">{{ p.get_status_display }}{% if p.points_awarded %} · {{ p.points_awarded }} pts awarded{% endif %}</div>
           </div>
         </div>
         {% endif %}
@@ -508,15 +508,15 @@
     <div style="background:#f8fafc;border-radius:12px;padding:12px 14px">
       <div style="font-size:13px;font-weight:700;color:#0f172a;margin-bottom:8px">Admin Actions</div>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
-        <a href="{% url 'event_participation_admin' slug=event.community.slug event_id=event.pk %}" style="background:#4f46e5;color:#fff;padding:8px 14px;border-radius:10px;font-size:12px;font-weight:700;text-decoration:none">👥 View Participants</a>
+        <a href="{% url 'event_participation_admin' slug=event.community.slug event_id=event.pk %}" style="background:#192338;color:#fff;padding:8px 14px;border-radius:10px;font-size:12px;font-weight:700;text-decoration:none">👥 View Participants</a>
         <a href="{% url 'record_participation' slug=event.community.slug %}" style="background:#059669;color:#fff;padding:8px 14px;border-radius:10px;font-size:12px;font-weight:700;text-decoration:none">➕ Record Participation</a>
         <a href="{% url 'community_leaderboard' slug=event.community.slug %}" style="background:#f59e0b;color:#fff;padding:8px 14px;border-radius:10px;font-size:12px;font-weight:700;text-decoration:none">🏆 Leaderboard</a>
       </div>
     </div>
     {% elif user.is_authenticated %}
-    <div style="font-size:12px;color:#64748b">
+    <div style="font-size:12px;color:#192338">
       Attend this event and get confirmed by the admin to earn points towards your community ranking.
-      <a href="{% url 'my_contribution_profile' slug=event.community.slug %}" style="color:#4f46e5;font-weight:700;text-decoration:none">View my points →</a>
+      <a href="{% url 'my_contribution_profile' slug=event.community.slug %}" style="color:#192338;font-weight:700;text-decoration:none">View my points →</a>
     </div>
     {% endif %}
   </div>
@@ -530,15 +530,15 @@
   <div style="display:flex;flex-direction:column;gap:10px">
     {% for e in similar %}
     <a href="/portal/event/{{ e.pk }}/" style="background:#fff;border-radius:16px;border:1px solid #e2e8f0;padding:12px 14px;text-decoration:none;display:flex;gap:12px;align-items:center">
-      <div style="width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,#4f46e5,#7c3aed);display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0;color:#fff">
+      <div style="width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,#192338,#192338);display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0;color:#fff">
         <div style="font-size:16px;font-weight:900;line-height:1">{{ e.date|date:"d" }}</div>
         <div style="font-size:9px;font-weight:700;text-transform:uppercase">{{ e.date|date:"M" }}</div>
       </div>
       <div style="flex:1;min-width:0">
         <div style="font-size:13px;font-weight:700;color:#0f172a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ e.name }}</div>
-        <div style="font-size:11px;color:#64748b">{{ e.location|truncatechars:40 }}</div>
+        <div style="font-size:11px;color:#192338">{{ e.location|truncatechars:40 }}</div>
       </div>
-      <span style="font-size:11px;font-weight:700;color:{% if e.is_paid %}#059669{% else %}#4f46e5{% endif %}">{% if e.is_paid %}₹{{ e.ticket_price|default:"Paid" }}{% else %}Free{% endif %}</span>
+      <span style="font-size:11px;font-weight:700;color:{% if e.is_paid %}#059669{% else %}#192338{% endif %}">{% if e.is_paid %}₹{{ e.ticket_price|default:"Paid" }}{% else %}Free{% endif %}</span>
     </a>
     {% endfor %}
   </div>

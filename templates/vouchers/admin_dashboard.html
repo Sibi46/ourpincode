@@ -11,21 +11,21 @@
 
 .stat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:.75rem;margin-bottom:1.2rem}
 .stat-card{background:#fff;border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,.07);padding:1rem .9rem;text-align:center;border-top:3px solid transparent}
-.stat-card.indigo{border-top-color:#4f46e5}
+.stat-card.indigo{border-top-color:#192338}
 .stat-card.green{border-top-color:#059669}
-.stat-card.blue{border-top-color:#2563eb}
+.stat-card.blue{border-top-color:#192338}
 .stat-card.amber{border-top-color:#d97706}
 .stat-card.rose{border-top-color:#e11d48}
 .stat-num{font-size:1.65rem;font-weight:900;line-height:1}
-.stat-num.indigo{color:#4f46e5}
+.stat-num.indigo{color:#192338}
 .stat-num.green{color:#059669}
-.stat-num.blue{color:#2563eb}
+.stat-num.blue{color:#192338}
 .stat-num.amber{color:#d97706}
 .stat-num.rose{color:#e11d48}
 .stat-label{font-size:.7rem;color:#6b7280;margin-top:.3rem;font-weight:600;text-transform:uppercase;letter-spacing:.03em}
 
 .mini-stats{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.2rem}
-.mini-stat{background:#fff;border-radius:10px;box-shadow:0 1px 6px rgba(0,0,0,.07);padding:.55rem .9rem;font-size:.78rem;display:flex;align-items:center;gap:.4rem;color:#374151;font-weight:700}
+.mini-stat{background:#fff;border-radius:10px;box-shadow:0 1px 6px rgba(0,0,0,.07);padding:.55rem .9rem;font-size:.78rem;display:flex;align-items:center;gap:.4rem;color:#192338;font-weight:700}
 .mini-stat .dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
 
 .adm-section{background:#fff;border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,.07);margin-bottom:1rem;overflow:hidden}
@@ -39,7 +39,7 @@
 
 table.adm-table{width:100%;border-collapse:collapse;font-size:.81rem}
 .adm-table th{padding:.45rem .9rem;text-align:left;color:#6b7280;font-weight:700;border-bottom:1px solid #f3f4f6;font-size:.72rem;text-transform:uppercase}
-.adm-table td{padding:.6rem .9rem;border-bottom:1px solid #f9fafb;color:#374151;vertical-align:top}
+.adm-table td{padding:.6rem .9rem;border-bottom:1px solid #f9fafb;color:#192338;vertical-align:top}
 .adm-table tr:last-child td{border-bottom:none}
 
 .badge{padding:.2rem .55rem;border-radius:8px;font-size:.7rem;font-weight:700;white-space:nowrap}
@@ -60,7 +60,7 @@ table.adm-table{width:100%;border-collapse:collapse;font-size:.81rem}
 
 .empty-row td{text-align:center;color:#9ca3af;font-size:.8rem;padding:1.8rem}
 .sub-text{font-size:.72rem;color:#6b7280;margin-top:.1rem}
-.mono{font-family:monospace;font-size:.78rem;color:#4f46e5}
+.mono{font-family:monospace;font-size:.78rem;color:#192338}
 </style>
 {% endblock %}
 
@@ -109,7 +109,7 @@ table.adm-table{width:100%;border-collapse:collapse;font-size:.81rem}
 
   <!-- Business breakdown -->
   <div class="mini-stats">
-    <div class="mini-stat"><span class="dot" style="background:#4f46e5"></span>{{ biz_stats.total }} Businesses</div>
+    <div class="mini-stat"><span class="dot" style="background:#192338"></span>{{ biz_stats.total }} Businesses</div>
     <div class="mini-stat"><span class="dot" style="background:#d97706"></span>{{ biz_stats.pending }} Pending</div>
     <div class="mini-stat"><span class="dot" style="background:#059669"></span>{{ biz_stats.approved }} Approved</div>
     <div class="mini-stat"><span class="dot" style="background:#dc2626"></span>{{ biz_stats.suspended }} Suspended</div>
@@ -221,7 +221,7 @@ table.adm-table{width:100%;border-collapse:collapse;font-size:.81rem}
   </div>
 
   <div style="text-align:center;margin-top:1.5rem">
-    <a href="/admin/" style="color:#4f46e5;font-size:.82rem;font-weight:700;text-decoration:none">
+    <a href="/admin/" style="color:#192338;font-size:.82rem;font-weight:700;text-decoration:none">
       <i class="fas fa-cog"></i> Full Django Admin →
     </a>
   </div>

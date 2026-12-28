@@ -4,7 +4,7 @@
 <div id="opc-quiz-overlay" role="dialog" aria-modal="true" aria-labelledby="opc-quiz-title" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:99990;align-items:center;justify-content:center;padding:16px">
   <div id="opc-quiz-card" style="background:#fff;border-radius:20px;max-width:420px;width:100%;max-height:85dvh;overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.25);position:relative">
     <!-- Header -->
-    <div style="background:linear-gradient(135deg,#4f46e5,#7c3aed);padding:16px 20px;display:flex;align-items:center;justify-content:space-between">
+    <div style="background:linear-gradient(135deg,#192338,#192338);padding:16px 20px;display:flex;align-items:center;justify-content:space-between">
       <div style="display:flex;align-items:center;gap:10px">
         <span style="font-size:22px">🧠</span>
         <div>
@@ -28,9 +28,9 @@
       <div id="opc-result" style="display:none;margin-top:14px;padding:12px 16px;border-radius:10px;font-size:14px;font-weight:700;text-align:center"></div>
       <!-- Buttons -->
       <div style="display:flex;gap:10px;margin-top:16px">
-        <button id="opc-quiz-submit" onclick="opcQuizSubmit()" style="flex:1;background:#4f46e5;color:#fff;border:none;padding:12px;border-radius:10px;font-size:14px;font-weight:800;cursor:pointer">Submit</button>
+        <button id="opc-quiz-submit" onclick="opcQuizSubmit()" style="flex:1;background:#192338;color:#fff;border:none;padding:12px;border-radius:10px;font-size:14px;font-weight:800;cursor:pointer">Submit</button>
         <button id="opc-quiz-next" onclick="opcQuizNext()" style="display:none;flex:1;background:#059669;color:#fff;border:none;padding:12px;border-radius:10px;font-size:14px;font-weight:800;cursor:pointer">Next →</button>
-        <button id="opc-quiz-skip" onclick="opcQuizSkip()" style="background:#f1f5f9;color:#64748b;border:none;padding:12px 16px;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer">Skip</button>
+        <button id="opc-quiz-skip" onclick="opcQuizSkip()" style="background:#f1f5f9;color:#192338;border:none;padding:12px 16px;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer">Skip</button>
         <button id="opc-quiz-retry" onclick="opcQuizNext()" style="display:none;background:#192338;color:#fff;border:none;padding:12px 16px;border-radius:10px;cursor:pointer">Try again</button>
       </div>
     </div>
@@ -112,11 +112,11 @@
             if(answered)return;
             optsEl.querySelectorAll('button').forEach(function(b){
               b.style.borderColor='#e2e8f0';b.style.background='#f8fafc';
-              b.querySelector('span').style.background='#e2e8f0';b.querySelector('span').style.color='#374151';
+              b.querySelector('span').style.background='#e2e8f0';b.querySelector('span').style.color='#192338';
             });
             selectedOpt=k;
-            btn.style.borderColor='#4f46e5';btn.style.background='#eef2ff';
-            btn.querySelector('span').style.background='#4f46e5';btn.querySelector('span').style.color='#fff';
+            btn.style.borderColor='#192338';btn.style.background='#fff1e5';
+            btn.querySelector('span').style.background='#192338';btn.querySelector('span').style.color='#fff';
           });
           optsEl.appendChild(btn);
         });
@@ -145,10 +145,10 @@
       var resultEl=document.getElementById('opc-result');
       resultEl.style.display='block';
       if(res.already_answered){
-        resultEl.style.background='#f1f5f9';resultEl.style.color='#374151';
+        resultEl.style.background='#f1f5f9';resultEl.style.color='#192338';
         resultEl.textContent='This question was already answered. Choose Next to continue.';
       } else if(answer===''){
-        resultEl.style.background='#f1f5f9';resultEl.style.color='#374151';
+        resultEl.style.background='#f1f5f9';resultEl.style.color='#192338';
         resultEl.innerHTML='⏭ Question skipped';
       } else if(res.correct){
         resultEl.style.background='#dcfce7';resultEl.style.color='#166534';

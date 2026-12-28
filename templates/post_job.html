@@ -6,9 +6,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Post a Job — OUR PINCODE</title>
-  <link rel="stylesheet" href="{% static 'css/style.css' %}?v=3">
-  <link rel="stylesheet" href="{% static 'css/post_job.css' %}?v=7">
-  <link rel="stylesheet" href="{% static 'css/bottom_nav.css' %}?v=3">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}?v=brand-2">
+  <link rel="stylesheet" href="{% static 'css/post_job.css' %}?v=brand-2">
+  <link rel="stylesheet" href="{% static 'css/bottom_nav.css' %}?v=brand-2">
   <link rel="stylesheet" href="/static/fontawesome/css/all.min.css">
 {% include "includes/site_ui.html" %}
 {% include 'includes/brand_theme.html' %}
@@ -19,7 +19,7 @@
 {% include 'includes/account_header.html' %}
 
 <div class="pj-wrapper">
-  {% if company %}<header class="pj-company" style="padding:16px 0;overflow-wrap:anywhere"><strong>Posting for {{ company.company_name }}</strong>{% if company.description %}<p style="font-size:13px;line-height:1.7;color:#64748b;margin-top:8px">{{ company.description|truncatechars:240 }}</p>{% endif %}</header>{% endif %}
+  {% if company %}<header class="pj-company" style="padding:16px 0;overflow-wrap:anywhere"><strong>Posting for {{ company.company_name }}</strong>{% if company.description %}<p style="font-size:13px;line-height:1.7;color:#192338;margin-top:8px">{{ company.description|truncatechars:240 }}</p>{% endif %}</header>{% endif %}
 
   {% if job_errors %}<div id="job-errors" role="alert" style="padding:18px;background:#fff1f1;border:1px solid #e8b4b4;border-radius:12px;margin:16px 0"><strong>Please correct these fields:</strong>{{ job_errors }}</div>{% endif %}
   {% if posted_data %}{{ posted_data|json_script:'job-posted-data' }}{% endif %}
@@ -161,7 +161,7 @@
             <p class="ind-maxwarn" id="indMaxWarn" style="display:none">
               <i class="fas fa-exclamation-circle"></i> Maximum 3 industries allowed. Deselect one to choose another.
             </p>
-            <p style="font-size:12px;color:#64748b;margin-top:8px">Select up to three industries from the options above.</p>
+            <p style="font-size:12px;color:#192338;margin-top:8px">Select up to three industries from the options above.</p>
           </div>
 
           <!-- Hidden inputs — always submitted, written by both modes -->
@@ -248,8 +248,8 @@
             </div>
             <div id="bcOtherRow" style="display:none;margin-top:10px;display:none">
               <div style="display:flex;gap:8px;align-items:center">
-                <input type="text" id="bcOtherInput" placeholder="Type job role e.g. Tailor, Gardner…" maxlength="50" style="flex:1;padding:9px 14px;border:1.5px solid #0a66c2;border-radius:22px;font-size:13px;outline:none;font-family:inherit" oninput="bcOtherUpdate()" data-ac="job" autocomplete="off">
-                <button type="button" onclick="bcOtherConfirm()" style="padding:9px 18px;background:#0a66c2;color:#fff;border:none;border-radius:22px;font-size:13px;font-weight:700;cursor:pointer">OK</button>
+                <input type="text" id="bcOtherInput" placeholder="Type job role e.g. Tailor, Gardner…" maxlength="50" style="flex:1;padding:9px 14px;border:1.5px solid #192338;border-radius:22px;font-size:13px;outline:none;font-family:inherit" oninput="bcOtherUpdate()" data-ac="job" autocomplete="off">
+                <button type="button" onclick="bcOtherConfirm()" style="padding:9px 18px;background:#192338;color:#fff;border:none;border-radius:22px;font-size:13px;font-weight:700;cursor:pointer">OK</button>
               </div>
             </div>
           </div>
@@ -400,9 +400,9 @@
             <input type="hidden" name="interview_type" id="f-interview-type" value="walkin">
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px">
               <div class="interview-opt selected" id="itype-walkin" onclick="selectInterviewType('walkin')"
-                   style="border:2px solid #0a66c2;border-radius:12px;padding:16px;cursor:pointer;text-align:center;background:#e8f0fe;transition:.2s">
+                   style="border:2px solid #192338;border-radius:12px;padding:16px;cursor:pointer;text-align:center;background:#fff1e5;transition:.2s">
                 <div style="font-size:28px;margin-bottom:6px">🚶</div>
-                <div style="font-size:14px;font-weight:800;color:#0a66c2">Walk-in Drive</div>
+                <div style="font-size:14px;font-weight:800;color:#192338">Walk-in Drive</div>
                 <div style="font-size:11px;color:#555;margin-top:3px">Candidates visit in person</div>
               </div>
               <div class="interview-opt" id="itype-online" onclick="selectInterviewType('online')"
@@ -949,7 +949,7 @@ document.addEventListener('DOMContentLoaded', function() {
       if (words.length > 150) descEl.value = words.slice(0, 150).join(' ');
       var len = Math.min(words.length, 150);
       countEl.textContent = len;
-      countEl.parentElement.style.color = len >= 150 ? '#16a34a' : len > 120 ? '#f59e0b' : '#64748b';
+      countEl.parentElement.style.color = len >= 150 ? '#16a34a' : len > 120 ? '#f59e0b' : '#192338';
     }
     descEl.addEventListener('input', updateDescCount);
     updateDescCount();
@@ -987,13 +987,13 @@ function selectInterviewType(type) {
   var walkin = document.getElementById('itype-walkin');
   var online = document.getElementById('itype-online');
   if (type === 'walkin') {
-    walkin.style.border = '2px solid #0a66c2'; walkin.style.background = '#e8f0fe';
-    walkin.querySelector('div:nth-child(2)').style.color = '#0a66c2';
+    walkin.style.border = '2px solid #192338'; walkin.style.background = '#fff1e5';
+    walkin.querySelector('div:nth-child(2)').style.color = '#192338';
     online.style.border = '2px solid #e5e7eb'; online.style.background = '#fff';
     online.querySelector('div:nth-child(2)').style.color = '#444';
   } else {
-    online.style.border = '2px solid #0a66c2'; online.style.background = '#e8f0fe';
-    online.querySelector('div:nth-child(2)').style.color = '#0a66c2';
+    online.style.border = '2px solid #192338'; online.style.background = '#fff1e5';
+    online.querySelector('div:nth-child(2)').style.color = '#192338';
     walkin.style.border = '2px solid #e5e7eb'; walkin.style.background = '#fff';
     walkin.querySelector('div:nth-child(2)').style.color = '#444';
   }
@@ -1036,7 +1036,7 @@ function onPincodeInput(val) {
 }
 function applyPinResult(pin, res, preview) {
   if (!res) {
-    preview.innerHTML = '<i class="fas fa-exclamation-triangle" style="color:#e65100"></i> PIN code not found';
+    preview.innerHTML = '<i class="fas fa-exclamation-triangle" style="color:#f2541b"></i> PIN code not found';
     return;
   }
   var label = res.area !== res.district ? res.area + ', ' + res.district : res.district;
@@ -1207,8 +1207,8 @@ function submitForm(action) {
 </script>
 
 <!-- Leaflet (served locally — no tracking issues) -->
-<link rel="stylesheet" href="/static/css/leaflet.css">
-<script src="/static/js/leaflet.js"></script>
+<link rel="stylesheet" href="/static/css/leaflet.css?v=brand-2">
+<script src="/static/js/leaflet.js?v=brand-2"></script>
 
 
 <!-- BOTTOM NAV -->
@@ -1227,7 +1227,7 @@ document.addEventListener('DOMContentLoaded',function(){
   });
 });
 </script>
-<script src="/static/js/ac_roles.js?v=1"></script>
+<script src="/static/js/ac_roles.js?v=brand-2"></script>
 <script src="/static/js/post-job-controls.js?v=4" defer></script>
 </body>
 </html>

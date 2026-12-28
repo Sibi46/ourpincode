@@ -6,8 +6,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Join OUR PINCODE - Register</title>
-    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=4">
-    <link rel="stylesheet" href="{% static 'css/register.css' %}?v=5">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=brand-2">
+    <link rel="stylesheet" href="{% static 'css/register.css' %}?v=brand-2">
     <link rel="stylesheet" href="/static/fontawesome/css/all.min.css">
     <style>
     /* ── Register-type pill selector ── */
@@ -16,22 +16,22 @@
     .ets-pill.active .ep-tick{display:flex !important}
     .ep-tick{display:none;position:absolute;top:-8px;right:-8px;width:20px;height:20px;background:#16a34a;border-radius:50%;align-items:center;justify-content:center;font-size:10px;color:#fff;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.25)}
     .ep-emoji{font-size:22px;line-height:1}
-    .ets-pill[data-badge="blue"].active  {background:#0a66c2 !important;border-color:#0a47a1;color:#fff;box-shadow:0 4px 14px rgba(10,102,194,.4)}
-    .ets-pill[data-badge="purple"].active{background:#6a1b9a !important;border-color:#4a0e6e;color:#fff;box-shadow:0 4px 14px rgba(106,27,154,.4)}
+    .ets-pill[data-badge="blue"].active  {background:#192338 !important;border-color:#192338;color:#fff;box-shadow:0 4px 14px rgba(10,102,194,.4)}
+    .ets-pill[data-badge="purple"].active{background:#192338 !important;border-color:#192338;color:#fff;box-shadow:0 4px 14px rgba(106,27,154,.4)}
     .ets-pill[data-badge="teal"].active  {background:#00838f !important;border-color:#006064;color:#fff;box-shadow:0 4px 14px rgba(0,131,143,.4)}
-    .ets-pill[data-badge="orange"].active{background:#e65100 !important;border-color:#bf360c;color:#fff;box-shadow:0 4px 14px rgba(230,81,0,.4)}
+    .ets-pill[data-badge="orange"].active{background:#f2541b !important;border-color:#bf360c;color:#fff;box-shadow:0 4px 14px rgba(230,81,0,.4)}
     .ets-pill[data-badge="red"].active   {background:#c62828 !important;border-color:#b71c1c;color:#fff;box-shadow:0 4px 14px rgba(198,40,40,.4)}
     .ets-pill[data-badge="green"].active {background:#2e7d32 !important;border-color:#1b5e20;color:#fff;box-shadow:0 4px 14px rgba(46,125,50,.4)}
-    .ets-pill[data-badge="gold"].active  {background:#f9a825 !important;border-color:#e65100;color:#fff;box-shadow:0 4px 14px rgba(249,168,37,.4)}
+    .ets-pill[data-badge="gold"].active  {background:#f9a825 !important;border-color:#f2541b;color:#fff;box-shadow:0 4px 14px rgba(249,168,37,.4)}
     /* ── Industry multi-select pills ── */
     .industry-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
     .ind-pill{padding:7px 14px;border:2px solid #dde1ea;border-radius:20px;background:#f3f4f6;cursor:pointer;font-size:13px;font-weight:600;color:#555;transition:.15s;user-select:none}
-    .ind-pill:hover{border-color:#0a66c2;color:#0a66c2;background:#e8f0fe}
-    .ind-pill.selected{background:#0a66c2;border-color:#0a66c2;color:#fff}
+    .ind-pill:hover{border-color:#192338;color:#192338;background:#fff1e5}
+    .ind-pill.selected{background:#192338;border-color:#192338;color:#fff}
     .ind-pill.disabled{opacity:.45;cursor:not-allowed}
     </style>
 {% include "includes/site_ui.html" %}
-<link rel="stylesheet" href="{% static 'css/password-eyes.css' %}?v=1">
+<link rel="stylesheet" href="{% static 'css/password-eyes.css' %}?v=brand-2">
 <script src="{% static 'js/campus-signup.js' %}?v=2" data-password-fields="input[data-password-eye]" defer></script>
 {% include 'includes/brand_theme.html' %}
 </head>
@@ -39,7 +39,7 @@
 
     <nav class="navbar">
         <div class="nav-container">
-            <a href="/" class="nav-logo"><img src="/static/images/ourpincod.jpeg" alt="OUR PINCODE" style="height:48px;width:auto;max-width:160px;object-fit:contain;display:block"></a>
+            <a href="/" class="nav-logo"><img src="/static/images/ourpincod.jpeg" alt="OUR PINCODE" style="height:48px;width:auto;max-width:160px;object-fit:contain;display:block">{% include 'includes/brand_wordmark.html' %}</a>
             <div class="nav-links">
                 {% if request.user.is_authenticated %}<a href="/profile/" class="btn-signin">My Account</a>{% else %}<a href="/login/?next=/advertise/register/" class="btn-signin">Sign In</a>{% endif %}
             </div>
@@ -85,7 +85,7 @@
             </div>
 
             <p style="text-align:center;margin-top:8px;font-size:13px;color:#888">
-              Already have an account? <a href="/login/" style="color:#0a66c2;font-weight:600">Sign in</a>
+              Already have an account? <a href="/login/" style="color:#192338;font-weight:600">Sign in</a>
             </p>
           </div>
 
@@ -94,7 +94,7 @@
           <div style="max-width:700px;margin:24px auto 0;padding:0 16px 32px">
             <div style="background:#fff;border-radius:16px;border:1.5px solid #e5e7eb;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.06)">
               <div style="padding:16px 18px 12px;border-bottom:1px solid #f0f0f0;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px">
-                <div style="font-size:15px;font-weight:800;color:#111"><i class="fas fa-building" style="color:#0a66c2;margin-right:7px"></i>Registered Businesses</div>
+                <div style="font-size:15px;font-weight:800;color:#111"><i class="fas fa-building" style="color:#192338;margin-right:7px"></i>Registered Businesses</div>
                 <div style="position:relative;flex:1;min-width:160px;max-width:260px">
                   <i class="fas fa-search" style="position:absolute;left:10px;top:50%;transform:translateY(-50%);color:#9ca3af;font-size:12px"></i>
                   <input type="text" id="bizSearchInput" placeholder="Search company..." oninput="filterBiz(this.value)"
@@ -106,7 +106,7 @@
                 <a href="/business/{{ biz.company_id }}/" class="biz-card-item" data-name="{{ biz.company_name|lower }}"
                    style="display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 10px;text-decoration:none;color:inherit;border-right:1px solid #f3f4f6;border-bottom:1px solid #f3f4f6;transition:.15s"
                    onmouseover="this.style.background='#f0f7ff'" onmouseout="this.style.background=''">
-                  <div style="width:52px;height:52px;border-radius:14px;overflow:hidden;background:linear-gradient(135deg,#0a66c2,#1d4ed8);display:flex;align-items:center;justify-content:center;flex-shrink:0;border:2px solid #e5e7eb">
+                  <div style="width:52px;height:52px;border-radius:14px;overflow:hidden;background:linear-gradient(135deg,#192338,#192338);display:flex;align-items:center;justify-content:center;flex-shrink:0;border:2px solid #e5e7eb">
                     {% if biz.logo %}
                       {% with ln=biz.logo.name|lower %}
                       {% if '.jpg' in ln or '.jpeg' in ln or '.png' in ln or '.gif' in ln or '.webp' in ln or '.svg' in ln %}
@@ -146,21 +146,21 @@
 
         <style>
         .role-card{background:#fff;border:2px solid #e5e7eb;border-radius:16px;overflow:hidden;cursor:pointer;transition:.2s;box-shadow:0 2px 12px rgba(0,0,0,.06)}
-        .role-card:hover{border-color:#0a66c2;box-shadow:0 4px 20px rgba(10,102,194,.12)}
-        .role-card.open{border-color:#0a66c2}
+        .role-card:hover{border-color:#192338;box-shadow:0 4px 20px rgba(10,102,194,.12)}
+        .role-card.open{border-color:#192338}
         .role-card-header{display:flex;align-items:center;gap:16px;padding:20px 22px}
         .role-icon-wrap{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
         .role-card-text{flex:1}
         .role-card-text h3{font-size:17px;font-weight:800;color:#111;margin-bottom:3px}
         .role-card-text p{font-size:13px;color:#666;margin:0}
         .role-chevron{color:#bbb;font-size:15px;transition:transform .25s;flex-shrink:0}
-        .role-card.open .role-chevron{transform:rotate(180deg);color:#0a66c2}
+        .role-card.open .role-chevron{transform:rotate(180deg);color:#192338}
         .role-subtypes{display:none;padding:0 18px 18px}
         .role-card.open .role-subtypes{display:block}
         .subtype-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
-        .stype-btn{display:flex;flex-direction:column;align-items:center;gap:7px;padding:14px 8px;background:#f0f7ff;border:1.5px solid #c8ddf8;border-radius:12px;cursor:pointer;transition:.2s;font-size:12px;font-weight:700;color:#0a47a1}
-        .stype-btn i{font-size:20px;color:#0a66c2}
-        .stype-btn:hover{background:#0a66c2;color:#fff;border-color:#0a66c2}
+        .stype-btn{display:flex;flex-direction:column;align-items:center;gap:7px;padding:14px 8px;background:#f0f7ff;border:1.5px solid #c8ddf8;border-radius:12px;cursor:pointer;transition:.2s;font-size:12px;font-weight:700;color:#192338}
+        .stype-btn i{font-size:20px;color:#192338}
+        .stype-btn:hover{background:#192338;color:#fff;border-color:#192338}
         .stype-btn:hover i{color:#fff}
         .stype-green{background:#f0faf1;border-color:#a5d6a7;color:#1b5e20}
         .stype-green i{color:#2e7d32}
@@ -193,7 +193,7 @@
           <div style="max-width:700px;margin:0 auto 18px;padding:0 16px">
             <div style="background:#fff;border-radius:16px;border:1.5px solid #e5e7eb;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.06)">
               <div style="padding:14px 18px 10px;border-bottom:1px solid #f0f0f0;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px">
-                <div style="font-size:14px;font-weight:800;color:#111"><i class="fas fa-building" style="color:#0a66c2;margin-right:7px"></i>Already Registered Businesses</div>
+                <div style="font-size:14px;font-weight:800;color:#111"><i class="fas fa-building" style="color:#192338;margin-right:7px"></i>Already Registered Businesses</div>
                 <div style="position:relative;flex:1;min-width:140px;max-width:240px">
                   <i class="fas fa-search" style="position:absolute;left:9px;top:50%;transform:translateY(-50%);color:#9ca3af;font-size:12px"></i>
                   <input type="text" placeholder="Search..." oninput="filterBiz(this.value)"
@@ -205,7 +205,7 @@
                 <a href="/business/{{ biz.company_id }}/" class="biz-card-item" data-name="{{ biz.company_name|lower }}"
                    style="display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 10px;text-decoration:none;color:inherit;border-right:1px solid #f3f4f6;border-bottom:1px solid #f3f4f6;transition:.15s;min-width:100px;flex:0 0 100px"
                    onmouseover="this.style.background='#f0f7ff'" onmouseout="this.style.background=''">
-                  <div style="width:46px;height:46px;border-radius:12px;overflow:hidden;background:linear-gradient(135deg,#0a66c2,#1d4ed8);display:flex;align-items:center;justify-content:center;flex-shrink:0;border:2px solid #e5e7eb">
+                  <div style="width:46px;height:46px;border-radius:12px;overflow:hidden;background:linear-gradient(135deg,#192338,#192338);display:flex;align-items:center;justify-content:center;flex-shrink:0;border:2px solid #e5e7eb">
                     {% if biz.logo %}
                       {% with ln=biz.logo.name|lower %}
                       {% if '.jpg' in ln or '.jpeg' in ln or '.png' in ln or '.gif' in ln or '.webp' in ln or '.svg' in ln %}
@@ -244,7 +244,7 @@
           <!-- Register Your Business button -->
           <div id="regBizBtnWrap" style="max-width:700px;margin:0 auto 18px;padding:0 16px">
             <button type="button" onclick="openBusinessRegistration()"
-              style="width:100%;background:linear-gradient(135deg,#0a66c2,#1d4ed8);color:#fff;border:none;border-radius:14px;padding:16px;font-size:16px;font-weight:900;cursor:pointer;box-shadow:0 4px 16px rgba(10,102,194,.3)">
+              style="width:100%;background:linear-gradient(135deg,#192338,#192338);color:#fff;border:none;border-radius:14px;padding:16px;font-size:16px;font-weight:900;cursor:pointer;box-shadow:0 4px 16px rgba(10,102,194,.3)">
               {% if existing_business %}Manage your businesses{% else %}📣 Register Your Business{% endif %}
             </button>
           </div>
@@ -351,8 +351,8 @@
                             <!-- Already registered — inline sign-in -->
                             <div id="empPhoneError" style="display:none;flex-direction:column;gap:10px;margin-top:12px;padding:16px;background:#f0f7ff;border:1.5px solid #bfdbfe;border-radius:12px">
                                 <div style="display:flex;align-items:center;gap:8px">
-                                    <i class="fas fa-info-circle" style="color:#0a66c2;font-size:15px"></i>
-                                    <span style="font-size:13px;font-weight:700;color:#0a47a1">This number is already registered. Enter your password to sign in.</span>
+                                    <i class="fas fa-info-circle" style="color:#192338;font-size:15px"></i>
+                                    <span style="font-size:13px;font-weight:700;color:#192338">This number is already registered. Enter your password to sign in.</span>
                                 </div>
                                 <div style="position:relative">
                                     <input type="password" id="empInlinePassword" placeholder="Enter your password"
@@ -364,7 +364,7 @@
                                     <i class="fas fa-exclamation-circle"></i> <span id="empInlineLoginErrorMsg"></span>
                                 </div>
                                 <button type="button" id="empInlineLoginBtn" onclick="doInlineLogin()"
-                                    style="width:100%;padding:12px;background:linear-gradient(135deg,#0a66c2,#004182);color:#fff;border:none;border-radius:10px;font-size:14px;font-weight:800;cursor:pointer">
+                                    style="width:100%;padding:12px;background:linear-gradient(135deg,#192338,#192338);color:#fff;border:none;border-radius:10px;font-size:14px;font-weight:800;cursor:pointer">
                                     <i class="fas fa-sign-in-alt"></i> Sign In
                                 </button>
                             </div>
@@ -407,7 +407,7 @@
                         <div class="form-group full">
                             <label><i class="fas fa-map-marker-alt"></i> Pincode *</label>
                             <input type="text" id="emp-pincode-input" name="emp_pincode" value="{{ active_area }}" aria-describedby="business-pincode-help" placeholder="Enter 6-digit area pincode" maxlength="6" inputmode="numeric" pattern="\d{6}" required>
-                            <small id="business-pincode-help" style="display:block;margin-top:6px;color:#64748b;font-size:12px">Enter any 6-digit pincode. No prior registration or location assignment is required.</small>
+                            <small id="business-pincode-help" style="display:block;margin-top:6px;color:#192338;font-size:12px">Enter any 6-digit pincode. No prior registration or location assignment is required.</small>
                         </div>
                         <div class="form-group full">
                             <label for="emp-category">Business category</label>
@@ -415,7 +415,7 @@
                                 <option value="">Select a business category</option>
                                 {% for category in business_categories %}<option value="{{ category }}" {% if hunt_shop_registration and form.category.value == category %}selected{% endif %}>{{ category }}</option>{% endfor %}
                             </select>
-                            <small id="emp-category-help" style="display:block;margin-top:6px;color:#64748b">Choose what your business does. Select Other if it is not listed.</small>
+                            <small id="emp-category-help" style="display:block;margin-top:6px;color:#192338">Choose what your business does. Select Other if it is not listed.</small>
                         </div>
                         <div class="form-group full">
                             <label for="emp-logo-upload">Business logo</label>
@@ -439,8 +439,8 @@
                             <i class="fas fa-exclamation-circle"></i> Passwords do not match.
                         </div>
                         <div style="display:flex;align-items:flex-start;gap:8px;margin-bottom:14px;padding:10px 12px;background:#f8faff;border:1px solid #dbe8ff;border-radius:8px">
-                            <input type="checkbox" name="agree_terms" required style="margin-top:2px;width:16px;height:16px;accent-color:#0a66c2;flex-shrink:0;cursor:pointer">
-                            <span style="font-size:12px;color:#555;line-height:1.5">I agree to the <a href="/terms/" target="_blank" style="color:#0a66c2;font-weight:600">Terms &amp; Conditions</a> and <a href="/privacy/" target="_blank" style="color:#0a66c2;font-weight:600">Privacy Policy</a>.</span>
+                            <input type="checkbox" name="agree_terms" required style="margin-top:2px;width:16px;height:16px;accent-color:#192338;flex-shrink:0;cursor:pointer">
+                            <span style="font-size:12px;color:#555;line-height:1.5">I agree to the <a href="/terms/" target="_blank" style="color:#192338;font-weight:600">Terms &amp; Conditions</a> and <a href="/privacy/" target="_blank" style="color:#192338;font-weight:600">Privacy Policy</a>.</span>
                         </div>
                         {% if hunt_shop_registration %}<div class="form-group full">{{ form.address.label_tag }}{{ form.address }}</div><div class="form-group full">{{ form.area.label_tag }}{{ form.area }}</div>{% endif %}
                         <button type="submit" class="submit-btn" id="emp-submit-btn"
@@ -535,8 +535,8 @@
                             <i class="fas fa-exclamation-circle"></i> Passwords do not match.
                         </div>
                         <div style="display:flex;align-items:flex-start;gap:8px;margin-bottom:14px;padding:10px 12px;background:#f8faff;border:1px solid #dbe8ff;border-radius:8px">
-                            <input type="checkbox" name="agree_terms" required style="margin-top:2px;width:16px;height:16px;accent-color:#0a66c2;flex-shrink:0;cursor:pointer">
-                            <span style="font-size:12px;color:#555;line-height:1.5">I agree to the <a href="/terms/" target="_blank" style="color:#0a66c2;font-weight:600">Terms &amp; Conditions</a> and <a href="/privacy/" target="_blank" style="color:#0a66c2;font-weight:600">Privacy Policy</a>.</span>
+                            <input type="checkbox" name="agree_terms" required style="margin-top:2px;width:16px;height:16px;accent-color:#192338;flex-shrink:0;cursor:pointer">
+                            <span style="font-size:12px;color:#555;line-height:1.5">I agree to the <a href="/terms/" target="_blank" style="color:#192338;font-weight:600">Terms &amp; Conditions</a> and <a href="/privacy/" target="_blank" style="color:#192338;font-weight:600">Privacy Policy</a>.</span>
                         </div>
                         <button type="submit" class="submit-btn" id="indEmp-submit-btn"
                                 onclick="if(document.getElementById('indEmp-pwd').value !== document.getElementById('indEmp-pwd2').value){document.getElementById('indEmp-pwd-error').style.display='block';event.preventDefault();}else{document.getElementById('indEmp-pwd-error').style.display='none';}">
@@ -632,7 +632,7 @@
                             </label>
                             <div>
                                 <input type="file" id="emp-photo-input" name="photo" accept="image/*" style="display:none" onchange="previewImg(this,'emp-photo-preview','emp-photo-icon')">
-                                <button type="button" onclick="document.getElementById('emp-photo-input').click()" style="padding:7px 14px;border:1.5px solid #0a66c2;border-radius:8px;background:#fff;color:#0a66c2;font-size:13px;cursor:pointer;font-weight:600"><i class="fas fa-upload"></i> Upload Photo</button>
+                                <button type="button" onclick="document.getElementById('emp-photo-input').click()" style="padding:7px 14px;border:1.5px solid #192338;border-radius:8px;background:#fff;color:#192338;font-size:13px;cursor:pointer;font-weight:600"><i class="fas fa-upload"></i> Upload Photo</button>
                             </div>
                         </div>
                     </div>
@@ -657,8 +657,8 @@
                         </div>
                     </div>
                     <div style="display:flex;align-items:flex-start;gap:8px;margin-bottom:14px;padding:10px 12px;background:#f8faff;border:1px solid #dbe8ff;border-radius:8px">
-                        <input type="checkbox" name="agree_terms" required style="margin-top:2px;width:16px;height:16px;accent-color:#0a66c2;flex-shrink:0;cursor:pointer">
-                        <span style="font-size:12px;color:#555;line-height:1.5">I agree to the <a href="/terms/" target="_blank" style="color:#0a66c2;font-weight:600">Terms &amp; Conditions</a> and <a href="/privacy/" target="_blank" style="color:#0a66c2;font-weight:600">Privacy Policy</a>.</span>
+                        <input type="checkbox" name="agree_terms" required style="margin-top:2px;width:16px;height:16px;accent-color:#192338;flex-shrink:0;cursor:pointer">
+                        <span style="font-size:12px;color:#555;line-height:1.5">I agree to the <a href="/terms/" target="_blank" style="color:#192338;font-weight:600">Terms &amp; Conditions</a> and <a href="/privacy/" target="_blank" style="color:#192338;font-weight:600">Privacy Policy</a>.</span>
                     </div>
                     <button type="submit" class="submit-btn">
                         <i class="fas fa-check-circle"></i> Create Profile & Find Jobs
@@ -726,8 +726,8 @@
                         </div>
                     </div>
                     <div style="display:flex;align-items:flex-start;gap:8px;margin-bottom:14px;padding:10px 12px;background:#f8faff;border:1px solid #dbe8ff;border-radius:8px">
-                        <input type="checkbox" name="agree_terms" required style="margin-top:2px;width:16px;height:16px;accent-color:#0a66c2;flex-shrink:0;cursor:pointer">
-                        <span style="font-size:12px;color:#555;line-height:1.5">I agree to the <a href="/terms/" target="_blank" style="color:#0a66c2;font-weight:600">Terms &amp; Conditions</a> and <a href="/privacy/" target="_blank" style="color:#0a66c2;font-weight:600">Privacy Policy</a>.</span>
+                        <input type="checkbox" name="agree_terms" required style="margin-top:2px;width:16px;height:16px;accent-color:#192338;flex-shrink:0;cursor:pointer">
+                        <span style="font-size:12px;color:#555;line-height:1.5">I agree to the <a href="/terms/" target="_blank" style="color:#192338;font-weight:600">Terms &amp; Conditions</a> and <a href="/privacy/" target="_blank" style="color:#192338;font-weight:600">Privacy Policy</a>.</span>
                     </div>
                     <button type="submit" class="submit-btn">
                         <i class="fas fa-check-circle"></i> Create Account
@@ -795,8 +795,8 @@
                         </div>
                     </div>
                     <div style="display:flex;align-items:flex-start;gap:8px;margin-bottom:14px;padding:10px 12px;background:#f8faff;border:1px solid #dbe8ff;border-radius:8px">
-                        <input type="checkbox" name="agree_terms" required style="margin-top:2px;width:16px;height:16px;accent-color:#0a66c2;flex-shrink:0;cursor:pointer">
-                        <span style="font-size:12px;color:#555;line-height:1.5">I agree to the <a href="/terms/" target="_blank" style="color:#0a66c2;font-weight:600">Terms &amp; Conditions</a> and <a href="/privacy/" target="_blank" style="color:#0a66c2;font-weight:600">Privacy Policy</a>.</span>
+                        <input type="checkbox" name="agree_terms" required style="margin-top:2px;width:16px;height:16px;accent-color:#192338;flex-shrink:0;cursor:pointer">
+                        <span style="font-size:12px;color:#555;line-height:1.5">I agree to the <a href="/terms/" target="_blank" style="color:#192338;font-weight:600">Terms &amp; Conditions</a> and <a href="/privacy/" target="_blank" style="color:#192338;font-weight:600">Privacy Policy</a>.</span>
                     </div>
                     <button type="submit" class="submit-btn">
                         <i class="fas fa-check-circle"></i> Create Freelancer Profile
@@ -815,30 +815,30 @@
     .bottom-nav-inner{display:flex;align-items:flex-end;justify-content:space-around;max-width:520px;margin:0 auto}
     .bn-item{display:flex;flex-direction:column;align-items:center;gap:3px;color:#888;text-decoration:none;font-size:10px;font-weight:600;flex:1;padding:6px 4px;position:relative}
     .bn-item i{font-size:19px}
-    .bn-item.active{color:#0a66c2}
-    .bn-item.active::after{content:'';position:absolute;top:-6px;width:18px;height:3px;background:#0a66c2;border-radius:0 0 3px 3px}
+    .bn-item.active{color:#192338}
+    .bn-item.active::after{content:'';position:absolute;top:-6px;width:18px;height:3px;background:#192338;border-radius:0 0 3px 3px}
     .bn-fab{margin-top:-22px}
-    .bn-fab-icon{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,#0a66c2,#004182);color:#fff;display:flex;align-items:center;justify-content:center;font-size:19px;box-shadow:0 4px 14px rgba(10,102,194,.4);margin-bottom:3px}
-    .bn-fab span{color:#0a66c2;font-weight:700}
+    .bn-fab-icon{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,#192338,#192338);color:#fff;display:flex;align-items:center;justify-content:center;font-size:19px;box-shadow:0 4px 14px rgba(10,102,194,.4);margin-bottom:3px}
+    .bn-fab span{color:#192338;font-weight:700}
     .bn-offer-burst{display:inline-flex;align-items:center;justify-content:center;background:#ff4500;color:#fff;font-size:9px;font-weight:900;padding:3px 6px;border-radius:10px;letter-spacing:.04em;line-height:1;min-width:36px;height:22px}
-    .bn-plus-btn{position:fixed;right:12px;top:12px;width:44px;height:44px;background:linear-gradient(135deg,#0a66c2,#004182);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:20px;text-decoration:none;box-shadow:0 4px 16px rgba(10,102,194,.45);z-index:1100}
+    .bn-plus-btn{position:fixed;right:12px;top:12px;width:44px;height:44px;background:linear-gradient(135deg,#192338,#192338);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:20px;text-decoration:none;box-shadow:0 4px 16px rgba(10,102,194,.45);z-index:1100}
     body{padding-bottom:62px}
     </style>
 
-    <script src="{% static 'js/register.js' %}?v=15"></script>
+    <script src="{% static 'js/register.js' %}?v=brand-2"></script>
 <script>
 function selectCollar(type) {
     document.getElementById('empCollarHidden').value = type;
     var badge = document.getElementById('emp-collar-badge');
     if (type === 'blue') {
-        document.getElementById('collar-blue').style.borderColor = '#e65100';
+        document.getElementById('collar-blue').style.borderColor = '#f2541b';
         document.getElementById('collar-blue').style.background = '#fff8f0';
         document.getElementById('collar-white').style.borderColor = '#e5e7eb';
         document.getElementById('collar-white').style.background = '';
         if (badge) badge.innerHTML = '<i class="fas fa-wrench"></i> Blue Collar';
     } else {
-        document.getElementById('collar-white').style.borderColor = '#1d4ed8';
-        document.getElementById('collar-white').style.background = '#eff6ff';
+        document.getElementById('collar-white').style.borderColor = '#192338';
+        document.getElementById('collar-white').style.background = '#fff1e5';
         document.getElementById('collar-blue').style.borderColor = '#e5e7eb';
         document.getElementById('collar-blue').style.background = '';
         if (badge) badge.innerHTML = '<i class="fas fa-user-tie"></i> White Collar';
@@ -926,7 +926,7 @@ document.addEventListener('DOMContentLoaded', function() {
     if (pwdInp) pwdInp.addEventListener('keydown', function(e) { if (e.key === 'Enter') doInlineLogin(); });
 });
 </script>
-    <script src="{% static 'js/ac_roles.js' %}?v=1"></script>
+    <script src="{% static 'js/ac_roles.js' %}?v=brand-2"></script>
 
 <script>
 document.addEventListener('DOMContentLoaded',function(){

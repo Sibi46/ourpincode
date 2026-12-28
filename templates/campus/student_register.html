@@ -4,7 +4,7 @@
 {% include 'includes/account_header.html' %}
 <div class="cp-body">
   <div class="cp-sec">Student Registration</div>
-  <p style="font-size:12px;color:#64748B;margin-bottom:16px">If your college has already registered you, use the credentials given by your Placement Officer to login. Otherwise register here.</p>
+  <p style="font-size:12px;color:#192338;margin-bottom:16px">If your college has already registered you, use the credentials given by your Placement Officer to login. Otherwise register here.</p>
   {% if messages %}{% for m in messages %}<div class="cp-error">{{ m }}</div>{% endfor %}{% endif %}
   <form method="post" enctype="multipart/form-data">
     {% csrf_token %}
@@ -42,7 +42,7 @@
       </div>
     </div>
     <button type="submit" class="cp-btn cp-btn-primary cp-btn-full">Register as Student</button>
-    <div style="text-align:center;margin-top:12px;font-size:12px;color:#94A3B8">Already registered? <a href="/campus/student/login/" style="color:#4F46E5;font-weight:600">Student Login</a></div>
+    <div style="text-align:center;margin-top:12px;font-size:12px;color:#94A3B8">Already registered? <a href="/campus/student/login/" style="color:#192338;font-weight:600">Student Login</a></div>
   </form>
 </div>
 <script>

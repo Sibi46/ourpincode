@@ -30,7 +30,7 @@
 .dash-logo {
   font-size: 17px;
   font-weight: 800;
-  color: #0a66c2;
+  color: #192338;
   text-decoration: none;
   display: flex;
   align-items: center;
@@ -46,7 +46,7 @@
 }
 
 .dash-post-btn {
-  background: #0a66c2;
+  background: #192338;
   color: #fff;
   font-size: 13px;
   font-weight: 700;
@@ -59,7 +59,7 @@
   transition: background .2s;
 }
 
-.dash-post-btn:hover { background: #004182; }
+.dash-post-btn:hover { background: #192338; }
 
 .dash-icon-btn {
   width: 36px;
@@ -76,7 +76,7 @@
   transition: background .2s;
 }
 
-.dash-icon-btn:hover { background: #e0e8f0; color: #0a66c2; }
+.dash-icon-btn:hover { background: #e0e8f0; color: #192338; }
 
 .dash-badge {
   position: absolute;
@@ -102,7 +102,7 @@
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  background: #0a66c2;
+  background: #192338;
   color: #fff;
   font-size: 15px;
   font-weight: 800;
@@ -172,7 +172,7 @@
   width: 40px;
   height: 40px;
   border-radius: 10px;
-  background: linear-gradient(135deg, #0a66c2, #004182);
+  background: linear-gradient(135deg, #192338, #192338);
   color: #fff;
   font-size: 16px;
   font-weight: 800;
@@ -218,19 +218,19 @@
 
 .snav-item:hover {
   background: #f0f4f8;
-  color: #0a66c2;
+  color: #192338;
 }
 
-.snav-item:hover i { color: #0a66c2; }
+.snav-item:hover i { color: #192338; }
 
 .snav-item.active {
-  background: #e8f0fe;
-  color: #0a66c2;
-  border-left-color: #0a66c2;
+  background: #fff1e5;
+  color: #192338;
+  border-left-color: #192338;
   font-weight: 700;
 }
 
-.snav-item.active i { color: #0a66c2; }
+.snav-item.active i { color: #192338; }
 
 .snav-count {
   margin-left: auto;
@@ -263,7 +263,7 @@
   transition: color .15s;
 }
 
-.sidebar-footer a:hover { color: #0a66c2; }
+.sidebar-footer a:hover { color: #192338; }
 
 /* ── MAIN ───────────────────────────────────────── */
 .dash-main {
@@ -300,12 +300,12 @@
 .stat-chip span { font-size: 22px; font-weight: 800; line-height: 1; color: #191919; }
 .stat-chip label { font-size: 11px; color: #888; font-weight: 500; cursor: pointer; }
 
-.stat-chip.blue   i { color: #0a66c2; }
+.stat-chip.blue   i { color: #192338; }
 .stat-chip.yellow i { color: #f3a000; }
 .stat-chip.grey   i { color: #888; }
 .stat-chip.green  i { color: #2e7d32; }
-.stat-chip.orange i { color: #e65100; }
-.stat-chip.purple i { color: #6a1b9a; }
+.stat-chip.orange i { color: #f2541b; }
+.stat-chip.purple i { color: #192338; }
 .stat-chip.teal   i { color: #00838f; }
 .stat-chip.red    i { color: #c62828; }
 
@@ -331,11 +331,11 @@
   margin-bottom: 3px;
 }
 
-.dsec-header h2 i { color: #0a66c2; }
+.dsec-header h2 i { color: #192338; }
 .dsec-header p  { font-size: 14px; color: #888; }
 
 .dsec-btn {
-  background: #0a66c2;
+  background: #192338;
   color: #fff;
   font-size: 13px;
   font-weight: 700;
@@ -351,23 +351,23 @@
   cursor: pointer;
 }
 
-.dsec-btn:hover { background: #004182; }
+.dsec-btn:hover { background: #192338; }
 
 .dsec-btn-ghost {
   font-size: 13px;
   font-weight: 700;
-  color: #0a66c2;
+  color: #192338;
   text-decoration: none;
   display: inline-flex;
   align-items: center;
   gap: 6px;
   padding: 9px 18px;
-  border: 1.5px solid #0a66c2;
+  border: 1.5px solid #192338;
   border-radius: 8px;
   transition: all .2s;
 }
 
-.dsec-btn-ghost:hover { background: #e8f0fe; }
+.dsec-btn-ghost:hover { background: #fff1e5; }
 
 .dsec-filter {
   padding: 8px 12px;
@@ -393,14 +393,14 @@
   transition: all .2s;
 }
 
-.jl-row:hover { border-color: #0a66c2; box-shadow: 0 4px 12px rgba(10,102,194,.08); }
+.jl-row:hover { border-color: #192338; box-shadow: 0 4px 12px rgba(10,102,194,.08); }
 
 .jl-icon {
   width: 40px;
   height: 40px;
   border-radius: 10px;
-  background: #e8f0fe;
-  color: #0a66c2;
+  background: #fff1e5;
+  color: #192338;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -408,7 +408,7 @@
   flex-shrink: 0;
 }
 
-.jl-icon.blue   { background: #fff3e0; color: #e65100; }
+.jl-icon.blue   { background: #fff3e0; color: #f2541b; }
 .jl-icon.yellow { background: #fff8e1; color: #f9a825; }
 .jl-icon.grey   { background: #f5f5f5; color: #888; }
 
@@ -461,7 +461,7 @@
   cursor: pointer;
 }
 
-.jl-btn.view  { background: #e8f0fe; color: #0a66c2; }
+.jl-btn.view  { background: #fff1e5; color: #192338; }
 .jl-btn.edit  { background: #fff8e1; color: #f9a825; }
 .jl-btn.close { background: #fce4ec; color: #c62828; }
 .jl-btn.msg   { background: #e8f5e9; color: #2e7d32; }
@@ -485,9 +485,9 @@
 .status-pill.pending          { background: #fff8e1; color: #f9a825; }
 .status-pill.closed,
 .status-pill.failed           { background: #f5f5f5; color: #888; }
-.status-pill.shortlisted      { background: #e8f0fe; color: #0a66c2; }
+.status-pill.shortlisted      { background: #fff1e5; color: #192338; }
 .status-pill.interview_scheduled,
-.status-pill.interview_accepted { background: #f3e5f5; color: #6a1b9a; }
+.status-pill.interview_accepted { background: #f3e5f5; color: #192338; }
 .status-pill.offer_sent       { background: #e0f7fa; color: #00838f; }
 .status-pill.hired            { background: #e6f4ea; color: #1b5e20; }
 .status-pill.rejected,
@@ -528,7 +528,7 @@
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  background: #0a66c2;
+  background: #192338;
   color: #fff;
   font-size: 13px;
   font-weight: 800;
@@ -556,13 +556,13 @@
   transition: all .2s;
 }
 
-.cand-card:hover { border-color: #0a66c2; box-shadow: 0 6px 18px rgba(10,102,194,.10); }
+.cand-card:hover { border-color: #192338; box-shadow: 0 6px 18px rgba(10,102,194,.10); }
 
 .cand-card-avatar {
   width: 56px;
   height: 56px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #0a66c2, #004182);
+  background: linear-gradient(135deg, #192338, #192338);
   color: #fff;
   font-size: 22px;
   font-weight: 800;
@@ -591,9 +591,9 @@
   transition: all .2s;
 }
 
-.cand-btn.primary { background: #0a66c2; color: #fff; }
-.cand-btn.primary:hover { background: #004182; }
-.cand-btn.ghost   { background: #f0f4f8; color: #0a66c2; }
+.cand-btn.primary { background: #192338; color: #fff; }
+.cand-btn.primary:hover { background: #192338; }
+.cand-btn.ghost   { background: #f0f4f8; color: #192338; }
 .cand-btn.ghost:hover { background: #e0e8f0; }
 
 /* ── MESSAGES ───────────────────────────────────── */
@@ -610,14 +610,14 @@
   transition: all .2s;
 }
 
-.msg-row.unread  { border-color: #0a66c2; background: #f8fbff; }
+.msg-row.unread  { border-color: #192338; background: #f8fbff; }
 .msg-row:hover   { box-shadow: 0 4px 12px rgba(0,0,0,.06); }
 
 .msg-avatar {
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  background: #0a66c2;
+  background: #192338;
   color: #fff;
   font-size: 16px;
   font-weight: 800;
@@ -642,13 +642,13 @@
 .unread-dot {
   width: 8px; height: 8px;
   border-radius: 50%;
-  background: #0a66c2;
+  background: #192338;
   flex-shrink: 0;
 }
 
 .msg-job-tag {
   font-size: 11px;
-  color: #0a66c2;
+  color: #192338;
   font-weight: 600;
   margin-bottom: 3px;
   display: flex;
@@ -671,7 +671,7 @@
   padding: 14px 16px;
 }
 
-.notif-row.unread { border-color: #0a66c2; background: #f8fbff; }
+.notif-row.unread { border-color: #192338; background: #f8fbff; }
 
 .notif-icon {
   width: 36px;
@@ -684,7 +684,7 @@
   flex-shrink: 0;
 }
 
-.notif-icon.info    { background: #e8f0fe; color: #0a66c2; }
+.notif-icon.info    { background: #fff1e5; color: #192338; }
 .notif-icon.success { background: #e6f4ea; color: #2e7d32; }
 .notif-icon.warning { background: #fff8e1; color: #f9a825; }
 .notif-icon.alert   { background: #fce4ec; color: #c62828; }
@@ -696,7 +696,7 @@
 
 /* ── WALLET ─────────────────────────────────────── */
 .wallet-card {
-  background: linear-gradient(135deg, #0a3060, #0a66c2);
+  background: linear-gradient(135deg, #192338, #192338);
   border-radius: 16px;
   padding: 28px 28px;
   color: #fff;
@@ -738,8 +738,8 @@
   transition: all .2s;
 }
 
-.w-btn.add      { background: #fff; color: #0a66c2; }
-.w-btn.add:hover{ background: #e8f0fe; }
+.w-btn.add      { background: #fff; color: #192338; }
+.w-btn.add:hover{ background: #fff1e5; }
 .w-btn.withdraw { background: rgba(255,255,255,.15); color: #fff; border: 1.5px solid rgba(255,255,255,.4); }
 .w-btn.withdraw:hover { background: rgba(255,255,255,.25); }
 
@@ -787,7 +787,7 @@
 /* ── SUBSCRIPTION ───────────────────────────────── */
 .current-plan-card {
   background: #fff;
-  border: 2px solid #0a66c2;
+  border: 2px solid #192338;
   border-radius: 16px;
   padding: 24px 24px;
   margin-bottom: 12px;
@@ -826,13 +826,13 @@
 }
 
 .cp-meta-row span { display: flex; align-items: center; gap: 6px; }
-.cp-meta-row i    { color: #0a66c2; }
+.cp-meta-row i    { color: #192338; }
 
 .cp-features { display: flex; flex-wrap: wrap; gap: 8px; }
 
 .cp-feat {
-  background: #e8f0fe;
-  color: #0a66c2;
+  background: #fff1e5;
+  color: #192338;
   font-size: 12px;
   font-weight: 600;
   padding: 4px 12px;
@@ -872,15 +872,15 @@
   transition: all .2s;
 }
 
-.plan-card:hover { border-color: #0a66c2; box-shadow: 0 6px 20px rgba(10,102,194,.10); }
-.plan-card.featured { border-color: #0a66c2; box-shadow: 0 4px 20px rgba(10,102,194,.15); }
+.plan-card:hover { border-color: #192338; box-shadow: 0 6px 20px rgba(10,102,194,.10); }
+.plan-card.featured { border-color: #192338; box-shadow: 0 4px 20px rgba(10,102,194,.15); }
 
 .plan-badge {
   position: absolute;
   top: -10px;
   left: 50%;
   transform: translateX(-50%);
-  background: #0a66c2;
+  background: #192338;
   color: #fff;
   font-size: 11px;
   font-weight: 700;
@@ -894,7 +894,7 @@
 .plan-price {
   font-size: 28px;
   font-weight: 900;
-  color: #0a66c2;
+  color: #192338;
   margin-bottom: 8px;
 }
 
@@ -930,7 +930,7 @@
   display: block;
   text-align: center;
   background: #f0f4f8;
-  color: #0a66c2;
+  color: #192338;
   font-size: 13px;
   font-weight: 700;
   padding: 10px;
@@ -940,8 +940,8 @@
 }
 
 .plan-btn:hover          { background: #e0e8f0; }
-.plan-btn.featured       { background: #0a66c2; color: #fff; }
-.plan-btn.featured:hover { background: #004182; }
+.plan-btn.featured       { background: #192338; color: #fff; }
+.plan-btn.featured:hover { background: #192338; }
 
 /* ── EMPTY STATE ────────────────────────────────── */
 .empty-state {

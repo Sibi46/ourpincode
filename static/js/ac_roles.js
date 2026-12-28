@@ -50,7 +50,7 @@ window.initJobAC = function(input) {
 
   function hl(text, q) {
     var re = new RegExp('(' + q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi');
-    return text.replace(re, '<mark style="background:none;color:#0a66c2;font-weight:800">$1</mark>');
+    return text.replace(re, '<mark style="background:none;color:#192338;font-weight:800">$1</mark>');
   }
 
   function show() {
@@ -65,7 +65,7 @@ window.initJobAC = function(input) {
     matches.slice(0, 8).forEach(function(r) {
       var item = document.createElement('div');
       item.style.cssText = 'padding:10px 14px;font-size:14px;color:#222;cursor:pointer;display:flex;align-items:center;gap:8px;border-bottom:1px solid #f3f4f6';
-      item.innerHTML = '<i class="fas fa-briefcase" style="color:#0a66c2;font-size:12px;flex-shrink:0"></i>' + hl(r, q);
+      item.innerHTML = '<i class="fas fa-briefcase" style="color:#192338;font-size:12px;flex-shrink:0"></i>' + hl(r, q);
       item.addEventListener('mousedown', function(e) {
         e.preventDefault();
         input.value = r;
@@ -90,11 +90,11 @@ window.initJobAC = function(input) {
     if (e.key === 'ArrowDown') {
       e.preventDefault();
       acIdx = Math.min(acIdx + 1, items.length - 1);
-      items.forEach(function(it, j) { it.style.background = j === acIdx ? '#e8f0fe' : ''; });
+      items.forEach(function(it, j) { it.style.background = j === acIdx ? '#fff1e5' : ''; });
     } else if (e.key === 'ArrowUp') {
       e.preventDefault();
       acIdx = Math.max(acIdx - 1, 0);
-      items.forEach(function(it, j) { it.style.background = j === acIdx ? '#e8f0fe' : ''; });
+      items.forEach(function(it, j) { it.style.background = j === acIdx ? '#fff1e5' : ''; });
     } else if (e.key === 'Enter' && acIdx >= 0) {
       e.preventDefault();
       input.value = items[acIdx].textContent.trim();

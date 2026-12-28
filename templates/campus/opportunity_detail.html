@@ -7,14 +7,14 @@
   <!-- Header -->
   <div class="cp-card" style="margin-bottom:14px">
     <div style="padding:20px">
-      <div style="font-size:10px;font-weight:700;color:#6366F1;text-transform:uppercase;margin-bottom:6px">{{ opportunity.get_opp_type_display }}</div>
+      <div style="font-size:10px;font-weight:700;color:#192338;text-transform:uppercase;margin-bottom:6px">{{ opportunity.get_opp_type_display }}</div>
       <div style="font-size:20px;font-weight:800;color:#0F172A;margin-bottom:4px">{{ opportunity.title }}</div>
-      <div style="font-size:14px;color:#64748B;margin-bottom:14px">{{ opportunity.company.company_name }}</div>
+      <div style="font-size:14px;color:#192338;margin-bottom:14px">{{ opportunity.company.company_name }}</div>
       <div style="display:flex;flex-wrap:wrap;gap:8px">
-        {% if opportunity.location %}<span style="font-size:11px;font-weight:600;color:#0F172A;background:#EEF2FF;padding:5px 10px;border-radius:8px">📍 {{ opportunity.location }}</span>{% endif %}
-        {% if opportunity.salary %}<span style="font-size:11px;font-weight:600;color:#0F172A;background:#EEF2FF;padding:5px 10px;border-radius:8px">💰 {{ opportunity.salary }}</span>{% endif %}
-        <span style="font-size:11px;font-weight:600;color:#0F172A;background:#EEF2FF;padding:5px 10px;border-radius:8px">🏢 {{ opportunity.openings }} openings</span>
-        <span style="font-size:11px;font-weight:600;color:#0F172A;background:#EEF2FF;padding:5px 10px;border-radius:8px">{{ opportunity.get_work_mode_display }}</span>
+        {% if opportunity.location %}<span style="font-size:11px;font-weight:600;color:#0F172A;background:#fff1e5;padding:5px 10px;border-radius:8px">📍 {{ opportunity.location }}</span>{% endif %}
+        {% if opportunity.salary %}<span style="font-size:11px;font-weight:600;color:#0F172A;background:#fff1e5;padding:5px 10px;border-radius:8px">💰 {{ opportunity.salary }}</span>{% endif %}
+        <span style="font-size:11px;font-weight:600;color:#0F172A;background:#fff1e5;padding:5px 10px;border-radius:8px">🏢 {{ opportunity.openings }} openings</span>
+        <span style="font-size:11px;font-weight:600;color:#0F172A;background:#fff1e5;padding:5px 10px;border-radius:8px">{{ opportunity.get_work_mode_display }}</span>
       </div>
     </div>
   </div>
@@ -23,7 +23,7 @@
   {% if opportunity.description %}
   <div class="cp-card" style="margin-bottom:14px">
     <div class="cp-card-head"><div class="cp-card-title">About the Role</div></div>
-    <div style="padding:16px;font-size:13px;color:#475569;line-height:1.7">{{ opportunity.description|linebreaks }}</div>
+    <div style="padding:16px;font-size:13px;color:#192338;line-height:1.7">{{ opportunity.description|linebreaks }}</div>
   </div>
   {% endif %}
 
@@ -54,7 +54,7 @@
     {% if already_applied %}
     <div style="background:#D1FAE5;border-radius:14px;padding:16px;text-align:center;margin-bottom:16px">
       <div style="font-size:14px;font-weight:700;color:#065F46">✅ You have applied for this opportunity</div>
-      <a href="/campus/student/applications/" style="font-size:12px;color:#4F46E5;font-weight:600;display:block;margin-top:6px">View My Applications</a>
+      <a href="/campus/student/applications/" style="font-size:12px;color:#192338;font-weight:600;display:block;margin-top:6px">View My Applications</a>
     </div>
     {% else %}
     <a href="/campus/student/apply/{{ opportunity.pk }}/" class="cp-btn cp-btn-primary cp-btn-full">Apply Now &rarr;</a>

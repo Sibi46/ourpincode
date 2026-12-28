@@ -4,7 +4,7 @@
 {% include 'includes/account_header.html' %}
 <div class="cp-body">
   <div style="font-size:18px;font-weight:800;color:#0F172A;margin-bottom:4px">{{ opportunity.title }}</div>
-  <div style="font-size:13px;color:#64748B;margin-bottom:16px">{{ applications|length }} application(s)</div>
+  <div style="font-size:13px;color:#192338;margin-bottom:16px">{{ applications|length }} application(s)</div>
 
   <!-- Status filter -->
   <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px">
@@ -21,15 +21,15 @@
       <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap">
         <div style="flex:1;min-width:180px">
           <div style="font-size:15px;font-weight:800;color:#0F172A;margin-bottom:2px">{{ app.student.user.get_full_name }}</div>
-          <div style="font-size:12px;color:#64748B">{{ app.student.department.name }} · {{ app.student.institution.name }}</div>
+          <div style="font-size:12px;color:#192338">{{ app.student.department.name }} · {{ app.student.institution.name }}</div>
           <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px">
-            {% if app.student.cgpa %}<span class="cp-badge" style="background:#EFF6FF;color:#1D4ED8">CGPA {{ app.student.cgpa }}</span>{% endif %}
+            {% if app.student.cgpa %}<span class="cp-badge" style="background:#fff1e5;color:#192338">CGPA {{ app.student.cgpa }}</span>{% endif %}
             {% if app.student.active_arrears is not None %}<span class="cp-badge" style="{% if app.student.active_arrears == 0 %}background:#D1FAE5;color:#065F46{% else %}background:#FEE2E2;color:#991B1B{% endif %}">Arrears: {{ app.student.active_arrears }}</span>{% endif %}
             {% if app.student.tenth_percent %}<span class="cp-badge">10th: {{ app.student.tenth_percent }}%</span>{% endif %}
             {% if app.student.twelfth_percent %}<span class="cp-badge">12th: {{ app.student.twelfth_percent }}%</span>{% endif %}
           </div>
           <div style="font-size:11px;color:#94A3B8;margin-top:6px">Applied: {{ app.applied_at|date:"d M Y" }}</div>
-          {% if app.company_note %}<div style="font-size:12px;color:#475569;margin-top:4px;font-style:italic">Note: {{ app.company_note }}</div>{% endif %}
+          {% if app.company_note %}<div style="font-size:12px;color:#192338;margin-top:4px;font-style:italic">Note: {{ app.company_note }}</div>{% endif %}
         </div>
         <span class="cp-badge {% if app.status == 'selected' %}cp-badge-selected{% elif app.status == 'rejected' %}cp-badge-rejected{% elif app.status == 'shortlisted' %}cp-badge-shortlisted{% elif app.status == 'interview' %}cp-badge-interview{% else %}cp-badge-applied{% endif %}">{{ app.get_status_display }}</span>
       </div>
@@ -40,7 +40,7 @@
         <div style="font-size:11px;font-weight:700;color:#94A3B8;text-transform:uppercase;margin-bottom:6px">Documents Submitted</div>
         <div style="display:flex;flex-wrap:wrap;gap:6px">
           {% for doc in app.documents.all %}
-          <a href="{{ doc.file.url }}" target="_blank" style="font-size:12px;color:#4F46E5;background:#EEF2FF;padding:4px 10px;border-radius:8px;text-decoration:none">📎 {{ doc.document_name }}</a>
+          <a href="{{ doc.file.url }}" target="_blank" style="font-size:12px;color:#192338;background:#fff1e5;padding:4px 10px;border-radius:8px;text-decoration:none">📎 {{ doc.document_name }}</a>
           {% endfor %}
         </div>
       </div>
@@ -51,7 +51,7 @@
       <div style="margin-top:10px;padding-top:10px;border-top:1px solid #F1F5F9">
         <div style="font-size:11px;font-weight:700;color:#94A3B8;text-transform:uppercase;margin-bottom:6px">Answers</div>
         {% for ans in app.answers.all %}
-        <div style="font-size:12px;margin-bottom:4px"><span style="font-weight:600;color:#0F172A">{{ ans.question.question }}</span><span style="color:#64748B"> → {{ ans.answer }}</span></div>
+        <div style="font-size:12px;margin-bottom:4px"><span style="font-weight:600;color:#0F172A">{{ ans.question.question }}</span><span style="color:#192338"> → {{ ans.answer }}</span></div>
         {% endfor %}
       </div>
       {% endif %}
@@ -66,7 +66,7 @@
         {% if app.status == 'selected' and not app.offer_letter %}
         <button onclick="openOfferLetter({{ app.pk }})" class="cp-btn" style="font-size:12px;padding:8px 14px;background:#10B981;color:#fff;border:none;border-radius:10px;cursor:pointer;font-weight:700">📜 Issue Offer Letter</button>
         {% elif app.offer_letter %}
-        <a href="/campus/application/{{ app.pk }}/offer-letter/view/" class="cp-btn" style="font-size:12px;padding:8px 14px;background:#6366F1;color:#fff;border:none;border-radius:10px;text-decoration:none;font-weight:700">📜 View Offer Letter</a>
+        <a href="/campus/application/{{ app.pk }}/offer-letter/view/" class="cp-btn" style="font-size:12px;padding:8px 14px;background:#192338;color:#fff;border:none;border-radius:10px;text-decoration:none;font-weight:700">📜 View Offer Letter</a>
         {% endif %}
       </div>
     </div>

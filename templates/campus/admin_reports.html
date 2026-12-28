@@ -21,7 +21,7 @@
     <div style="padding:20px;text-align:center">
       <div style="font-size:11px;font-weight:600;color:#94A3B8;text-transform:uppercase;margin-bottom:8px">Overall Placement Rate</div>
       <div style="font-size:48px;font-weight:800;color:#22C55E;line-height:1">{{ placement_rate }}%</div>
-      <div style="font-size:12px;color:#64748B;margin-top:4px">{{ stats.total_selected }} placed out of {{ stats.total_applications }} who applied</div>
+      <div style="font-size:12px;color:#192338;margin-top:4px">{{ stats.total_selected }} placed out of {{ stats.total_applications }} who applied</div>
     </div>
   </div>
   {% endif %}
@@ -36,7 +36,7 @@
         <div class="cp-list-title">{{ inst.name }}</div>
         <div class="cp-list-sub">{{ inst.city }}</div>
       </div>
-      <div style="font-size:16px;font-weight:800;color:#4F46E5">{{ inst.placements }}</div>
+      <div style="font-size:16px;font-weight:800;color:#192338">{{ inst.placements }}</div>
     </div>
     {% endfor %}
   </div>
@@ -47,7 +47,7 @@
   <div class="cp-card">
     {% for co in top_companies %}
     <div class="cp-list-row">
-      <div class="cp-list-icon" style="background:#EEF2FF;font-size:1rem;font-weight:800;color:#4F46E5">{{ forloop.counter }}</div>
+      <div class="cp-list-icon" style="background:#fff1e5;font-size:1rem;font-weight:800;color:#192338">{{ forloop.counter }}</div>
       <div class="cp-list-info">
         <div class="cp-list-title">{{ co.company_name }}</div>
         <div class="cp-list-sub">{{ co.industry }}</div>

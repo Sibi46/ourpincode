@@ -13,7 +13,7 @@
   <div class="opc-card">
     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
       <div style="font-size:14px;font-weight:800">Current Probability Slots</div>
-      <div style="font-size:13px;font-weight:700;color:#64748b">
+      <div style="font-size:13px;font-weight:700;color:#192338">
         Probabilities are relative weights within each category.
       </div>
     </div>
@@ -30,7 +30,7 @@
           </div>
         </td>
         <td>{% if slot.points %}<span class="opc-badge opc-badge-gold">⭐ {{ slot.points }}</span>{% else %}—{% endif %}</td>
-        <td><span style="font-size:15px;font-weight:900;color:#4f46e5">{{ slot.probability }}%</span></td>
+        <td><span style="font-size:15px;font-weight:900;color:#192338">{{ slot.probability }}%</span></td>
         <td>{% if slot.is_surprise %}<span class="opc-badge opc-badge-purple">Surprise Gift</span>{% else %}<span class="opc-badge opc-badge-green">Points</span>{% endif %}</td>
         <td>
           <form method="post" onsubmit="return confirm('Remove this slot?')">
@@ -68,7 +68,7 @@
         </div>
         <div>
           <label class="opc-label">Color</label>
-          <input class="opc-input" type="color" name="color" value="#6366f1">
+          <input class="opc-input" type="color" name="color" value="#192338">
         </div>
       </div>
       <div style="display:flex;align-items:center;gap:16px;margin-bottom:10px">

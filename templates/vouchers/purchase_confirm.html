@@ -11,14 +11,14 @@
 
 .code-box{background:#f8f7ff;border:2px dashed #c4b5fd;border-radius:12px;padding:1.1rem;margin-bottom:1.2rem;cursor:pointer;position:relative}
 .code-label{font-size:.72rem;font-weight:700;color:#6b7280;text-transform:uppercase;letter-spacing:.05em;margin-bottom:.3rem}
-.code-val{font-size:1.5rem;font-weight:900;color:#7c3aed;letter-spacing:.1em;font-family:monospace}
+.code-val{font-size:1.5rem;font-weight:900;color:#192338;letter-spacing:.1em;font-family:monospace}
 .copy-hint{font-size:.68rem;color:#9ca3af;margin-top:.3rem}
 
 .qr-wrap{margin-bottom:1.2rem}
-.qr-wrap img{width:150px;height:150px;border-radius:10px;border:3px solid #ede9fe}
+.qr-wrap img{width:150px;height:150px;border-radius:10px;border:3px solid #fff1e5}
 
 .info-table{width:100%;border-collapse:collapse;text-align:left;font-size:.82rem;margin-bottom:1.2rem}
-.info-table td{padding:.4rem .5rem;border-bottom:1px solid #f3f4f6;color:#374151}
+.info-table td{padding:.4rem .5rem;border-bottom:1px solid #f3f4f6;color:#192338}
 .info-table td:first-child{font-weight:700;color:#6b7280;width:40%}
 .info-table tr:last-child td{border-bottom:none}
 
@@ -28,17 +28,17 @@
 .share-btns{display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap}
 .btn-wa{display:inline-flex;align-items:center;gap:.4rem;background:#25d366;color:#fff;padding:.55rem 1.1rem;border-radius:20px;font-weight:700;text-decoration:none;font-size:.82rem;border:none;cursor:pointer}
 .btn-wa:hover{background:#1fba58}
-.btn-copy{display:inline-flex;align-items:center;gap:.4rem;background:#7c3aed;color:#fff;padding:.55rem 1.1rem;border-radius:20px;font-weight:700;font-size:.82rem;border:none;cursor:pointer}
-.btn-copy:hover{background:#6d28d9}
+.btn-copy{display:inline-flex;align-items:center;gap:.4rem;background:#192338;color:#fff;padding:.55rem 1.1rem;border-radius:20px;font-weight:700;font-size:.82rem;border:none;cursor:pointer}
+.btn-copy:hover{background:#192338}
 .btn-email{display:inline-flex;align-items:center;gap:.4rem;background:#f59e0b;color:#fff;padding:.55rem 1.1rem;border-radius:20px;font-weight:700;font-size:.82rem;border:none;cursor:pointer;text-decoration:none}
 .btn-email:hover{background:#d97706}
-.btn-view-card{display:inline-flex;align-items:center;gap:.4rem;background:#f3f4f6;color:#374151;padding:.55rem 1.1rem;border-radius:20px;font-weight:700;font-size:.82rem;text-decoration:none;border:none}
+.btn-view-card{display:inline-flex;align-items:center;gap:.4rem;background:#f3f4f6;color:#192338;padding:.55rem 1.1rem;border-radius:20px;font-weight:700;font-size:.82rem;text-decoration:none;border:none}
 .btn-view-card:hover{background:#e5e7eb}
 .copy-toast{display:none;background:#059669;color:#fff;border-radius:8px;padding:.35rem .8rem;font-size:.75rem;margin-top:.5rem}
 
-.btn-home{display:inline-block;background:#7c3aed;color:#fff;padding:.65rem 1.8rem;border-radius:22px;font-weight:700;text-decoration:none;font-size:.9rem}
-.btn-home:hover{background:#6d28d9}
-.btn-market{display:inline-block;background:#f3f4f6;color:#374151;padding:.65rem 1.8rem;border-radius:22px;font-weight:700;text-decoration:none;font-size:.9rem;margin-top:.5rem}
+.btn-home{display:inline-block;background:#192338;color:#fff;padding:.65rem 1.8rem;border-radius:22px;font-weight:700;text-decoration:none;font-size:.9rem}
+.btn-home:hover{background:#192338}
+.btn-market{display:inline-block;background:#f3f4f6;color:#192338;padding:.65rem 1.8rem;border-radius:22px;font-weight:700;text-decoration:none;font-size:.9rem;margin-top:.5rem}
 </style>
 {% endblock %}
 
@@ -68,14 +68,14 @@
     <!-- Details -->
     <table class="info-table">
       <tr><td>Voucher</td><td>{{ purchase.gift_voucher.voucher_name }}</td></tr>
-      <tr><td>Value</td><td><strong style="color:#7c3aed">&#8377;{{ purchase.amount_paid }}</strong></td></tr>
+      <tr><td>Value</td><td><strong style="color:#192338">&#8377;{{ purchase.amount_paid }}</strong></td></tr>
       <tr><td>For</td><td>{{ purchase.receiver_name }}</td></tr>
       <tr><td>Valid Till</td><td>{{ purchase.gift_voucher.expiry_date|date:"d M Y" }}</td></tr>
       <tr><td>Status</td><td><span style="color:#059669;font-weight:700">&#10003; Paid</span></td></tr>
     </table>
 
     {% if purchase.personal_message %}
-    <div style="background:#faf5ff;border-radius:8px;padding:.75rem;font-size:.82rem;color:#6d28d9;margin-bottom:1rem;font-style:italic">
+    <div style="background:#faf5ff;border-radius:8px;padding:.75rem;font-size:.82rem;color:#192338;margin-bottom:1rem;font-style:italic">
       "{{ purchase.personal_message }}"
     </div>
     {% endif %}

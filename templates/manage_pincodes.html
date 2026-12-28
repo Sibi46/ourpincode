@@ -14,7 +14,7 @@
 
   <!-- District Selector -->
   <div class="ap-card">
-    <div class="ap-card-header"><h3><i class="fas fa-map-marker-alt" style="color:#0a66c2"></i> Select District</h3></div>
+    <div class="ap-card-header"><h3><i class="fas fa-map-marker-alt" style="color:#192338"></i> Select District</h3></div>
     <form method="GET" action="/super-admin/pincodes/" class="ap-form" id="distSelector">
       <div class="ap-form-group">
         <label>State</label>
@@ -74,7 +74,7 @@
 <!-- PIN Codes Table -->
 <div class="ap-card">
   <div class="ap-card-header">
-    <h3><i class="fas fa-map-pin" style="color:#0a66c2"></i>
+    <h3><i class="fas fa-map-pin" style="color:#192338"></i>
       {% if selected %}PIN Codes — {{ selected.name }}, {{ selected.state.name }}{% else %}All Districts{% endif %}
       ({{ pincodes|length }})
     </h3>

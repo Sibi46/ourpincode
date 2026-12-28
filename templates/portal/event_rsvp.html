@@ -3,11 +3,11 @@
 {% block content %}
 <div style="max-width:520px;margin:40px auto;padding:0 16px">
   <div style="background:#fff;border-radius:24px;border:1.5px solid #e2e8f0;overflow:hidden;box-shadow:0 4px 24px rgba(0,0,0,.07)">
-    <div style="height:6px;background:linear-gradient(90deg,#4f46e5,#7c3aed)"></div>
+    <div style="height:6px;background:linear-gradient(90deg,#192338,#192338)"></div>
     <div style="padding:28px 24px">
-      <div style="font-size:11px;font-weight:800;color:#7c3aed;text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px">📅 RSVP</div>
+      <div style="font-size:11px;font-weight:800;color:#192338;text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px">📅 RSVP</div>
       <div style="font-size:18px;font-weight:900;color:#0f172a;margin-bottom:4px">{{ event.name }}</div>
-      <div style="font-size:12px;color:#64748b;margin-bottom:24px">{{ event.date|date:"D, d M Y" }} · {{ event.time|time:"g:i A" }}</div>
+      <div style="font-size:12px;color:#192338;margin-bottom:24px">{{ event.date|date:"D, d M Y" }} · {{ event.time|time:"g:i A" }}</div>
 
       {% if has_photo %}
       <div style="background:#dcfce7;border:1.5px solid #86efac;border-radius:12px;padding:12px 16px;margin-bottom:18px;font-size:13px;color:#166534">
@@ -48,14 +48,14 @@
 
         {% if event.is_paid %}
         <div style="background:#f0f4ff;border:1.5px solid #c7d2fe;border-radius:16px;padding:18px;margin-bottom:14px">
-          <div style="font-size:12px;font-weight:800;color:#3730a3;margin-bottom:12px">💰 Payment — ₹{{ event.ticket_price }}</div>
+          <div style="font-size:12px;font-weight:800;color:#192338;margin-bottom:12px">💰 Payment — ₹{{ event.ticket_price }}</div>
           {% if event.payment_qr %}
           <div style="text-align:center;margin-bottom:12px">
             <img src="{{ event.payment_qr.url }}" alt="Payment QR" style="max-width:200px;border-radius:12px;border:1.5px solid #c7d2fe">
           </div>
           {% endif %}
           {% if event.upi_id %}
-          <div style="text-align:center;background:#ede9fe;border-radius:10px;padding:8px 14px;font-size:13px;font-weight:800;color:#4f46e5;margin-bottom:14px;letter-spacing:.04em">
+          <div style="text-align:center;background:#fff1e5;border-radius:10px;padding:8px 14px;font-size:13px;font-weight:800;color:#192338;margin-bottom:14px;letter-spacing:.04em">
             UPI ID: {{ event.upi_id }}
           </div>
           {% endif %}
@@ -68,7 +68,7 @@
 
         {% for q in event.rsvp_questions %}
         <div style="background:#f8faff;border:1.5px solid #e0e7ff;border-radius:16px;padding:18px;margin-bottom:14px">
-          <div style="font-size:11px;font-weight:700;color:#4f46e5;margin-bottom:8px">❓ Question {{ forloop.counter }}</div>
+          <div style="font-size:11px;font-weight:700;color:#192338;margin-bottom:8px">❓ Question {{ forloop.counter }}</div>
           <div style="font-size:14px;font-weight:800;color:#0f172a;margin-bottom:12px;line-height:1.5">{{ q }}</div>
           <input type="text" name="rsvp_answer_{{ forloop.counter0 }}" class="pform-input" placeholder="Type your answer…" required style="font-size:14px;padding:10px 14px;border-radius:12px">
         </div>

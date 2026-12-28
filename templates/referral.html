@@ -1,22 +1,22 @@
 ﻿{% extends 'base.html' %}
 {% load static %}
 {% block title %}Referral & Points – OUR PINCODE{% endblock %}
-{% block extra_css %}<link rel="stylesheet" href="{% static 'css/dashboard.css' %}">{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/dashboard.css' %}?v=brand-2">{% endblock %}
 {% block content %}
 <style>
 .ref-page{max-width:700px;margin:30px auto;padding:0 16px 60px}
-.ref-hero{background:linear-gradient(135deg,#0a66c2,#004182);color:#fff;border-radius:18px;padding:32px 28px;text-align:center;margin-bottom:24px;position:relative;overflow:hidden}
+.ref-hero{background:linear-gradient(135deg,#192338,#192338);color:#fff;border-radius:18px;padding:32px 28px;text-align:center;margin-bottom:24px;position:relative;overflow:hidden}
 .ref-hero h1{font-size:26px;font-weight:900;margin:0 0 6px}
 .ref-hero p{font-size:14px;opacity:.85;margin:0 0 20px}
 .pts-big{font-size:52px;font-weight:900;line-height:1;color:#fff}
 .pts-label{font-size:13px;opacity:.7;margin-top:4px}
 .ref-link-box{background:rgba(255,255,255,.15);border-radius:10px;padding:12px 14px;display:flex;align-items:center;gap:10px;margin-top:18px;text-align:left}
 .ref-link-box input{flex:1;background:none;border:none;color:#fff;font-size:13px;font-weight:600;outline:none;word-break:break-all}
-.copy-btn{background:#fff;color:#0a66c2;border:none;border-radius:8px;padding:8px 14px;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap;flex-shrink:0}
+.copy-btn{background:#fff;color:#192338;border:none;border-radius:8px;padding:8px 14px;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap;flex-shrink:0}
 .how-card{background:#fff;border-radius:14px;box-shadow:0 2px 12px rgba(0,0,0,.07);padding:20px 22px;margin-bottom:20px}
 .how-card h3{font-size:15px;font-weight:800;color:#191919;margin:0 0 16px}
 .step-row{display:flex;align-items:flex-start;gap:14px;margin-bottom:14px}
-.step-num{width:32px;height:32px;border-radius:50%;background:#e8f0fe;color:#0a66c2;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.step-num{width:32px;height:32px;border-radius:50%;background:#fff1e5;color:#192338;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .step-text{font-size:13px;color:#333;line-height:1.5}
 .step-pts{display:inline-block;background:#e6f4ea;color:#2e7d32;font-size:11px;font-weight:700;padding:2px 8px;border-radius:6px;margin-top:3px}
 .ref-table-wrap{background:#fff;border-radius:14px;box-shadow:0 2px 12px rgba(0,0,0,.07);overflow:hidden;margin-bottom:20px}
@@ -29,10 +29,10 @@
 .share-row{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
 .share-btn{display:inline-flex;align-items:center;gap:7px;padding:10px 18px;border-radius:10px;font-size:13px;font-weight:700;text-decoration:none;border:none;cursor:pointer}
 .share-wa{background:#25d366;color:#fff}
-.share-copy{background:#f0f4ff;color:#0a66c2}
+.share-copy{background:#f0f4ff;color:#192338}
 .wallet-strip{display:flex;gap:16px;margin-bottom:20px;flex-wrap:wrap}
 .wallet-chip{flex:1;min-width:140px;background:#fff;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.07);padding:16px 18px;text-align:center}
-.wallet-chip .wc-num{font-size:26px;font-weight:900;color:#0a66c2}
+.wallet-chip .wc-num{font-size:26px;font-weight:900;color:#192338}
 .wallet-chip .wc-label{font-size:11px;color:#888;margin-top:2px}
 .redeem-note{background:#fff3cd;border:1px solid #ffc107;border-radius:10px;padding:12px 16px;font-size:13px;color:#856404;margin-bottom:20px}
 </style>
@@ -81,7 +81,7 @@
 
   <!-- How it works -->
   <div class="how-card">
-    <h3><i class="fas fa-gift" style="color:#0a66c2"></i> How It Works</h3>
+    <h3><i class="fas fa-gift" style="color:#192338"></i> How It Works</h3>
     <div class="step-row">
       <div class="step-num">1</div>
       <div class="step-text">
@@ -114,7 +114,7 @@
 
   <!-- Referrals list -->
   <div class="ref-table-wrap">
-    <h3><i class="fas fa-users" style="color:#0a66c2"></i> People You Referred</h3>
+    <h3><i class="fas fa-users" style="color:#192338"></i> People You Referred</h3>
     {% if referrals %}
     <table class="ref-table">
       <thead>
@@ -154,7 +154,7 @@
 
   <!-- Points history -->
   <div class="ref-table-wrap">
-    <h3><i class="fas fa-history" style="color:#0a66c2"></i> Points History</h3>
+    <h3><i class="fas fa-history" style="color:#192338"></i> Points History</h3>
     {% if transactions %}
     <table class="ref-table">
       <thead>

@@ -1,17 +1,17 @@
 ﻿{% extends 'base.html' %}
 {% load static %}
 {% block title %}Admin — Advertisers{% endblock %}
-{% block extra_css %}<link rel="stylesheet" href="{% static 'css/advertiser.css' %}?v=2">{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/advertiser.css' %}?v=brand-2">{% endblock %}
 
 {% block content %}
 <div class="adm-page">
 
   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;flex-wrap:wrap;gap:12px">
     <div>
-      <h1 style="font-size:22px;font-weight:800;color:#191919"><i class="fas fa-bullhorn" style="color:#0a66c2"></i> Advertiser Management</h1>
+      <h1 style="font-size:22px;font-weight:800;color:#191919"><i class="fas fa-bullhorn" style="color:#192338"></i> Advertiser Management</h1>
       <p style="font-size:13px;color:#888;margin-top:3px">Review and approve advertiser registrations</p>
     </div>
-    <a href="/super-admin/ad-posts/" style="padding:10px 20px;background:#0a66c2;color:white;border-radius:20px;font-size:13px;font-weight:700;text-decoration:none">
+    <a href="/super-admin/ad-posts/" style="padding:10px 20px;background:#192338;color:white;border-radius:20px;font-size:13px;font-weight:700;text-decoration:none">
       <i class="fas fa-ad"></i> Manage Ads
     </a>
   </div>
@@ -61,7 +61,7 @@
               <div class="adm-biz-name">
                 {{ adv.business_name }}
                 {% if adv.status == 'pending' and adv.rejection_note %}
-                <span style="background:#fff3e0;color:#e65100;font-size:10px;font-weight:700;padding:2px 7px;border-radius:20px;margin-left:6px;vertical-align:middle">↩ Re-application</span>
+                <span style="background:#fff3e0;color:#f2541b;font-size:10px;font-weight:700;padding:2px 7px;border-radius:20px;margin-left:6px;vertical-align:middle">↩ Re-application</span>
                 {% endif %}
               </div>
               <div class="adm-biz-contact">{{ adv.address }}</div>
@@ -79,7 +79,7 @@
             <td>{{ adv.gst|default:"—" }}</td>
             <td>
               {% if adv.website %}
-              <a href="{{ adv.website }}" target="_blank" style="color:#0a66c2;font-size:12px">Visit</a>
+              <a href="{{ adv.website }}" target="_blank" style="color:#192338;font-size:12px">Visit</a>
               {% else %}—{% endif %}
             </td>
             <td style="font-size:12px;color:#888;white-space:nowrap">{{ adv.created_at|date:"d M Y" }}</td>
@@ -97,7 +97,7 @@
                 </form>
                 {% elif adv.status == 'approved' %}
                 <span style="color:#2e7d32;font-size:12px;font-weight:700"><i class="fas fa-check-circle"></i> Approved {{ adv.approved_at|date:"d M" }}</span>
-                <button onclick="document.getElementById('bannerForm{{ adv.pk }}').style.display=document.getElementById('bannerForm{{ adv.pk }}').style.display=='none'?'block':'none'" class="adm-btn" style="background:#e8f0fe;color:#0a66c2;font-size:11px">
+                <button onclick="document.getElementById('bannerForm{{ adv.pk }}').style.display=document.getElementById('bannerForm{{ adv.pk }}').style.display=='none'?'block':'none'" class="adm-btn" style="background:#fff1e5;color:#192338;font-size:11px">
                   <i class="fas fa-image"></i> {% if adv.banner_image %}Change Banner{% else %}Upload Banner{% endif %}
                 </button>
                 <form id="bannerForm{{ adv.pk }}" method="POST" action="/admin-panel/advertisers/{{ adv.pk }}/upload-banner/" enctype="multipart/form-data" style="display:none;margin-top:6px;width:100%">

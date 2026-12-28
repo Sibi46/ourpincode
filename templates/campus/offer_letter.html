@@ -9,14 +9,14 @@
     <div id="offerDoc" style="background:#fff;border-radius:18px;box-shadow:0 4px 24px rgba(79,70,229,.12);padding:36px 32px;position:relative;overflow:hidden">
 
       <!-- Header stripe -->
-      <div style="position:absolute;top:0;left:0;right:0;height:6px;background:linear-gradient(90deg,#4F46E5,#7C3AED)"></div>
+      <div style="position:absolute;top:0;left:0;right:0;height:6px;background:linear-gradient(90deg,#192338,#192338)"></div>
 
       <!-- Company + Logo area -->
       <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:28px;margin-top:8px;gap:12px;flex-wrap:wrap">
         <div>
-          <div style="font-size:22px;font-weight:900;color:#4F46E5;letter-spacing:-0.5px">{{ application.opportunity.company.company_name }}</div>
-          <div style="font-size:12px;color:#64748B;margin-top:2px">{{ application.opportunity.company.address }}</div>
-          <div style="font-size:12px;color:#64748B">{{ application.opportunity.company.email }}{% if application.opportunity.company.phone %} · {{ application.opportunity.company.phone }}{% endif %}</div>
+          <div style="font-size:22px;font-weight:900;color:#192338;letter-spacing:-0.5px">{{ application.opportunity.company.company_name }}</div>
+          <div style="font-size:12px;color:#192338;margin-top:2px">{{ application.opportunity.company.address }}</div>
+          <div style="font-size:12px;color:#192338">{{ application.opportunity.company.email }}{% if application.opportunity.company.phone %} · {{ application.opportunity.company.phone }}{% endif %}</div>
         </div>
         <div style="text-align:right">
           <div style="font-size:11px;color:#94A3B8;text-transform:uppercase;font-weight:700">Date Issued</div>
@@ -29,15 +29,15 @@
       <div style="font-size:20px;font-weight:900;color:#0F172A;text-align:center;margin-bottom:6px;letter-spacing:-0.3px">OFFER LETTER</div>
       <div style="font-size:12px;color:#94A3B8;text-align:center;margin-bottom:28px;font-weight:600">Campus Placement Programme</div>
 
-      <p style="font-size:14px;color:#334155;line-height:1.7;margin-bottom:16px">Dear <strong>{{ application.student.user.get_full_name }}</strong>,</p>
+      <p style="font-size:14px;color:#192338;line-height:1.7;margin-bottom:16px">Dear <strong>{{ application.student.user.get_full_name }}</strong>,</p>
 
-      <p style="font-size:14px;color:#334155;line-height:1.7;margin-bottom:16px">
+      <p style="font-size:14px;color:#192338;line-height:1.7;margin-bottom:16px">
         We are pleased to offer you the position of <strong>{{ offer.designation }}</strong> at <strong>{{ application.opportunity.company.company_name }}</strong>.
         {% if offer.salary_offered %}The compensation for this role is <strong>{{ offer.salary_offered }}</strong>.{% endif %}
       </p>
 
       {% if offer.message %}
-      <p style="font-size:14px;color:#334155;line-height:1.7;margin-bottom:16px">{{ offer.message }}</p>
+      <p style="font-size:14px;color:#192338;line-height:1.7;margin-bottom:16px">{{ offer.message }}</p>
       {% endif %}
 
       <!-- Details grid -->
@@ -74,7 +74,7 @@
         </div>
       </div>
 
-      <p style="font-size:13px;color:#64748B;line-height:1.7;margin-bottom:20px">
+      <p style="font-size:13px;color:#192338;line-height:1.7;margin-bottom:20px">
         Please confirm your acceptance of this offer by reporting on or before the joining date. We look forward to welcoming you to our team.
       </p>
 
@@ -82,17 +82,17 @@
       <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:32px;flex-wrap:wrap;gap:20px">
         <div>
           <div style="font-size:13px;font-weight:700;color:#0F172A">{{ application.opportunity.company.company_name }}</div>
-          {% if offer.issued_by %}<div style="font-size:12px;color:#64748B">{{ offer.issued_by.get_full_name }}</div>{% endif %}
+          {% if offer.issued_by %}<div style="font-size:12px;color:#192338">{{ offer.issued_by.get_full_name }}</div>{% endif %}
           <div style="font-size:11px;color:#94A3B8;margin-top:2px">Authorised Signatory</div>
         </div>
         <div style="text-align:right">
-          <div style="font-size:11px;color:#4F46E5;font-weight:700">Powered by OUR PINCODE Campus</div>
+          <div style="font-size:11px;color:#192338;font-weight:700">Powered by OUR PINCODE Campus</div>
           <div style="font-size:10px;color:#94A3B8">ourpincode.in</div>
         </div>
       </div>
 
       <!-- Bottom stripe -->
-      <div style="position:absolute;bottom:0;left:0;right:0;height:4px;background:linear-gradient(90deg,#7C3AED,#4F46E5)"></div>
+      <div style="position:absolute;bottom:0;left:0;right:0;height:4px;background:linear-gradient(90deg,#192338,#192338)"></div>
     </div>
 
     <div style="display:flex;gap:10px;margin-top:16px;justify-content:center;flex-wrap:wrap">

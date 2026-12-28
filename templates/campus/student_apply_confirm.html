@@ -10,7 +10,7 @@
   <div class="cp-card" style="margin-bottom:14px">
     <div style="padding:18px">
       <div style="font-size:18px;font-weight:800;color:#0F172A">{{ opportunity.title }}</div>
-      <div style="font-size:13px;color:#4F46E5;margin:4px 0">{{ opportunity.company.company_name }}</div>
+      <div style="font-size:13px;color:#192338;margin:4px 0">{{ opportunity.company.company_name }}</div>
       <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px">
         <span class="cp-badge">{{ opportunity.get_opp_type_display }}</span>
         {% if opportunity.location %}<span class="cp-badge">📍 {{ opportunity.location }}</span>{% endif %}
@@ -94,7 +94,7 @@
       <div class="cp-card-head"><div class="cp-card-title">Resume</div></div>
       <div style="padding:16px">
         {% if student.resume %}
-        <div style="font-size:13px;color:#64748B;margin-bottom:8px">Current resume: <a href="{{ student.resume.url }}" target="_blank" style="color:#4F46E5">View</a></div>
+        <div style="font-size:13px;color:#192338;margin-bottom:8px">Current resume: <a href="{{ student.resume.url }}" target="_blank" style="color:#192338">View</a></div>
         {% endif %}
         <div class="cp-field">
           <label class="cp-label">Upload / Replace Resume (PDF)</label>
@@ -106,7 +106,7 @@
     <!-- REQUIRED DOCUMENTS — Google-Form style -->
     {% if required_docs %}
     <div class="cp-card" style="margin-bottom:14px">
-      <div style="background:linear-gradient(90deg,#4F46E5,#7C3AED);border-radius:14px 14px 0 0;padding:14px 18px;display:flex;align-items:center;gap:10px">
+      <div style="background:linear-gradient(90deg,#192338,#192338);border-radius:14px 14px 0 0;padding:14px 18px;display:flex;align-items:center;gap:10px">
         <span style="font-size:1.3rem">📄</span>
         <div>
           <div style="font-size:15px;font-weight:800;color:#fff">Required Documents</div>
@@ -193,26 +193,26 @@
 .elig-row{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;font-size:13px;font-weight:500}
 .elig-pass{background:#F0FDF4;color:#166534}
 .elig-fail{background:#FFF1F2;color:#9F1239}
-.elig-info{background:#EFF6FF;color:#1D4ED8}
+.elig-info{background:#fff1e5;color:#192338}
 .elig-icon{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;flex-shrink:0;background:rgba(0,0,0,.08)}
 
 /* Google-Form style document cards */
 .gf-apply-card{background:#fff;border:1.5px solid #E0E7FF;border-radius:14px;padding:16px;transition:border-color .2s,box-shadow .2s}
-.gf-apply-card:hover,.gf-apply-card:focus-within{border-color:#818CF8;box-shadow:0 2px 12px rgba(79,70,229,.1)}
-.gf-apply-required{border-left:4px solid #4F46E5}
+.gf-apply-card:hover,.gf-apply-card:focus-within{border-color:#192338;box-shadow:0 2px 12px rgba(79,70,229,.1)}
+.gf-apply-required{border-left:4px solid #192338}
 .gf-apply-head{display:flex;align-items:center;gap:10px;margin-bottom:8px}
-.gf-apply-num{width:26px;height:26px;border-radius:50%;background:#4F46E5;color:#fff;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.gf-apply-num{width:26px;height:26px;border-radius:50%;background:#192338;color:#fff;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .gf-apply-title-wrap{display:flex;align-items:center;gap:8px;flex-wrap:wrap;flex:1}
 .gf-apply-title{font-size:15px;font-weight:700;color:#0F172A}
 .gf-apply-badge{font-size:10px;font-weight:700;padding:2px 9px;border-radius:20px;letter-spacing:.03em}
-.gf-badge-req{background:#EDE9FE;color:#5B21B6}
-.gf-badge-opt{background:#F1F5F9;color:#64748B}
-.gf-apply-hint{font-size:12px;color:#64748B;margin-bottom:10px;padding-left:36px}
+.gf-badge-req{background:#fff1e5;color:#192338}
+.gf-badge-opt{background:#F1F5F9;color:#192338}
+.gf-apply-hint{font-size:12px;color:#192338;margin-bottom:10px;padding-left:36px}
 .gf-upload-zone{display:flex;flex-direction:column;align-items:center;gap:4px;border:2px dashed #CBD5E1;border-radius:12px;padding:18px 12px;cursor:pointer;background:#FAFBFF;transition:border-color .2s,background .2s;text-align:center;margin-top:4px}
-.gf-upload-zone:hover{border-color:#6366F1;background:#F5F3FF}
+.gf-upload-zone:hover{border-color:#192338;background:#fff1e5}
 .gf-upload-zone input[type=file]{display:none}
 .gf-upload-icon{font-size:1.8rem;line-height:1;color:#94A3B8}
-.gf-upload-label{font-size:13px;font-weight:600;color:#4F46E5}
+.gf-upload-label{font-size:13px;font-weight:600;color:#192338}
 .gf-upload-types{font-size:11px;color:#94A3B8}
 .gf-upload-fname{font-size:12px;font-weight:700;color:#059669;margin-top:4px;min-height:16px}
 </style>

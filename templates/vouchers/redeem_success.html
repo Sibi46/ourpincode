@@ -14,8 +14,8 @@
 .rs-row:last-child{border-bottom:none}
 .rs-label{color:#6b7280;font-weight:700}
 .rs-val{color:#111;font-weight:700}
-.btn-another{display:inline-block;background:#7c3aed;color:#fff;padding:.65rem 1.8rem;border-radius:22px;font-weight:700;text-decoration:none;font-size:.9rem}
-.btn-another:hover{background:#6d28d9}
+.btn-another{display:inline-block;background:#192338;color:#fff;padding:.65rem 1.8rem;border-radius:22px;font-weight:700;text-decoration:none;font-size:.9rem}
+.btn-another:hover{background:#192338}
 </style>
 {% endblock %}
 
@@ -27,7 +27,7 @@
     <p>The gift voucher has been verified and redeemed.</p>
 
     <div class="rs-info">
-      <div class="rs-row"><span class="rs-label">Voucher Code</span><span class="rs-val" style="font-family:monospace;color:#7c3aed">{{ purchase.voucher_code }}</span></div>
+      <div class="rs-row"><span class="rs-label">Voucher Code</span><span class="rs-val" style="font-family:monospace;color:#192338">{{ purchase.voucher_code }}</span></div>
       <div class="rs-row"><span class="rs-label">Voucher</span><span class="rs-val">{{ purchase.gift_voucher.voucher_name }}</span></div>
       <div class="rs-row"><span class="rs-label">Value</span><span class="rs-val">&#8377;{{ purchase.amount_paid }}</span></div>
       <div class="rs-row"><span class="rs-label">Customer</span><span class="rs-val">{{ purchase.receiver_name }}</span></div>

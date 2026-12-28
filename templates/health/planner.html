@@ -12,7 +12,7 @@
   .plan-card:hover{border-color:#16a34a}
   .plan-card.active{border-color:#16a34a;background:#f0fdf4}
   .plan-card .plan-name{font-weight:700;font-size:.95rem}
-  .plan-card .plan-meta{font-size:.78rem;color:#64748b;margin-top:.2rem}
+  .plan-card .plan-meta{font-size:.78rem;color:#192338;margin-top:.2rem}
   .create-form{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:1.25rem;margin-bottom:2rem}
   .create-form h3{margin:0 0 1rem;color:#16a34a;font-size:.95rem}
   .create-form .form-row{display:flex;gap:.5rem;flex-wrap:wrap}
@@ -25,7 +25,7 @@
   .weekly-table th.day-col{background:#15803d}
   .weekly-table td{border:1px solid #e2e8f0;padding:.6rem .75rem;vertical-align:top;min-width:120px}
   .weekly-table tr:hover td{background:#f0fdf4}
-  .cell-content{font-size:.82rem;color:#374151;line-height:1.4;margin-bottom:.3rem}
+  .cell-content{font-size:.82rem;color:#192338;line-height:1.4;margin-bottom:.3rem}
   .edit-cell-btn{font-size:.72rem;color:#16a34a;background:none;border:1px solid #bbf7d0;border-radius:4px;padding:.15rem .4rem;cursor:pointer}
   .edit-cell-btn:hover{background:#16a34a;color:#fff}
   .day-label{font-weight:700;color:#15803d;white-space:nowrap}
@@ -37,7 +37,7 @@
   .modal select:focus,.modal input:focus{border-color:#16a34a}
   .modal-btns{display:flex;gap:.5rem;justify-content:flex-end}
   .modal-btns button{border:0;border-radius:8px;padding:.5rem 1rem;cursor:pointer;font-weight:600}
-  .btn-cancel{background:#e2e8f0;color:#475569}
+  .btn-cancel{background:#e2e8f0;color:#192338}
   .btn-save{background:#16a34a;color:#fff}
 </style>
 
@@ -90,7 +90,7 @@
       <tbody>
         {% for day_info in active.week_days %}
         <tr>
-          <td class="day-label">{{ day_info.label }}<br><span style="font-weight:400;font-size:.75rem;color:#64748b">{{ day_info.date|date:'M j' }}</span></td>
+          <td class="day-label">{{ day_info.label }}<br><span style="font-weight:400;font-size:.75rem;color:#192338">{{ day_info.date|date:'M j' }}</span></td>
           {% for mt in meal_types %}
           {% with key=day_info.date|date:'Y-m-d'|add:'_'|add:mt.0 %}
           <td>
@@ -120,14 +120,14 @@
       <input type="hidden" name="plan_id" id="modalPlanId">
       <input type="hidden" name="date" id="modalDate">
       <input type="hidden" name="meal_type" id="modalMealType">
-      <label style="font-size:.85rem;color:#475569;display:block;margin-bottom:.35rem">Choose Recipe</label>
+      <label style="font-size:.85rem;color:#192338;display:block;margin-bottom:.35rem">Choose Recipe</label>
       <select name="recipe_id" id="modalRecipe">
         <option value="">— Select a recipe —</option>
         {% for r in recipes %}
         <option value="{{ r.pk }}">{{ r.name }}</option>
         {% endfor %}
       </select>
-      <label style="font-size:.85rem;color:#475569;display:block;margin-bottom:.35rem">Or enter custom text</label>
+      <label style="font-size:.85rem;color:#192338;display:block;margin-bottom:.35rem">Or enter custom text</label>
       <input type="text" name="custom_text" id="modalCustom" placeholder="e.g. Dal Rice + Salad">
       <div class="modal-btns">
         <button type="button" class="btn-cancel" onclick="closeModal()">Cancel</button>

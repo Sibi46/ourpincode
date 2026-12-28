@@ -14,9 +14,9 @@
   <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-bottom:24px">
     {% for c in results.communities %}
     <a href="/portal/c/{{ c.page_id }}/" class="pcard"><div class="pcard-body">
-      <div style="font-size:10px;font-family:monospace;color:#1d4ed8;font-weight:700">{{ c.page_id }}</div>
+      <div style="font-size:10px;font-family:monospace;color:#192338;font-weight:700">{{ c.page_id }}</div>
       <div style="font-size:14px;font-weight:800;color:#0f172a;margin-top:2px">{{ c.name }}</div>
-      <div style="font-size:11px;color:#64748b">{{ c.purpose|truncatechars:60 }}</div>
+      <div style="font-size:11px;color:#192338">{{ c.purpose|truncatechars:60 }}</div>
     </div></a>
     {% endfor %}
   </div>
@@ -28,7 +28,7 @@
     {% for c in results.causes %}
     <a href="/portal/cause/{{ c.pk }}/" class="pcard"><div class="pcard-body" style="padding:12px 14px">
       <div style="font-size:13px;font-weight:800;color:#0f172a">{{ c.name }}</div>
-      <div style="font-size:11px;color:#64748b">{{ c.community.name }} · {{ c.support_count }} supporters</div>
+      <div style="font-size:11px;color:#192338">{{ c.community.name }} · {{ c.support_count }} supporters</div>
     </div></a>
     {% endfor %}
   </div>
@@ -40,7 +40,7 @@
     {% for e in results.events %}
     <a href="/portal/event/{{ e.pk }}/" class="pcard"><div class="pcard-body" style="padding:12px 14px">
       <div style="font-size:13px;font-weight:800;color:#0f172a">{{ e.name }}</div>
-      <div style="font-size:11px;color:#64748b">{{ e.community.name }} · {{ e.date|date:"d M Y" }} · {{ e.location }}</div>
+      <div style="font-size:11px;color:#192338">{{ e.community.name }} · {{ e.date|date:"d M Y" }} · {{ e.location }}</div>
     </div></a>
     {% endfor %}
   </div>
@@ -52,7 +52,7 @@
     {% for a in results.activities %}
     <a href="/portal/activity/{{ a.pk }}/" class="pcard"><div class="pcard-body" style="padding:12px 14px">
       <div style="font-size:13px;font-weight:800;color:#0f172a">{{ a.name }}</div>
-      <div style="font-size:11px;color:#64748b">{{ a.community.name }} · {{ a.date|date:"d M Y" }}</div>
+      <div style="font-size:11px;color:#192338">{{ a.community.name }} · {{ a.date|date:"d M Y" }}</div>
     </div></a>
     {% endfor %}
   </div>

@@ -206,7 +206,7 @@ body { overflow: hidden !important; margin: 0 !important; padding: 0 !important;
 .fk-reel-avatar {
   width: 42px; height: 42px;
   border-radius: 50%;
-  background: linear-gradient(135deg,#0a66c2,#7c3aed);
+  background: linear-gradient(135deg,#192338,#192338);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -324,7 +324,7 @@ body { overflow: hidden !important; margin: 0 !important; padding: 0 !important;
 .cmt-row { display: flex; gap: 10px; padding: 10px 16px; }
 .cmt-row-av {
   width: 34px; height: 34px; border-radius: 50%;
-  background: linear-gradient(135deg,#0a66c2,#004182);
+  background: linear-gradient(135deg,#192338,#192338);
   color: #fff; font-size: 13px; font-weight: 800;
   display: flex; align-items: center; justify-content: center; flex-shrink: 0;
 }
@@ -351,9 +351,9 @@ body { overflow: hidden !important; margin: 0 !important; padding: 0 !important;
   background: #f8f9fa;
   font-family: inherit;
 }
-.cmt-sheet-inp input:focus { border-color: #0a66c2; }
+.cmt-sheet-inp input:focus { border-color: #192338; }
 .cmt-send-btn {
-  background: #0a66c2; color: #fff;
+  background: #192338; color: #fff;
   border: none; border-radius: 50%;
   width: 38px; height: 38px; font-size: 15px;
   cursor: pointer; flex-shrink: 0;
@@ -389,13 +389,13 @@ body { overflow: hidden !important; margin: 0 !important; padding: 0 !important;
 </nav>
 
 <!-- Category tabs -->
-<div style="position:sticky;top:52px;z-index:190;background:#111;padding:6px 12px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none">{% if request.user.is_authenticated %}<a href="{% url 'my_flicks' %}" style="flex-shrink:0;padding:5px 14px;border-radius:20px;background:#6d28d9;color:white;text-decoration:none;font-weight:700">My Flicks / Review status</a>{% endif %}
+<div style="position:sticky;top:52px;z-index:190;background:#111;padding:6px 12px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none">{% if request.user.is_authenticated %}<a href="{% url 'my_flicks' %}" style="flex-shrink:0;padding:5px 14px;border-radius:20px;background:#192338;color:white;text-decoration:none;font-weight:700">My Flicks / Review status</a>{% endif %}
   <a href="/flicks/" style="flex-shrink:0;padding:5px 14px;border-radius:20px;font-size:12px;font-weight:700;text-decoration:none;
     {% if not active_cat %}background:#fff;color:#111{% else %}background:rgba(255,255,255,.12);color:#fff{% endif %}">All</a>
   <a href="/flicks/?cat=health" style="flex-shrink:0;padding:5px 14px;border-radius:20px;font-size:12px;font-weight:700;text-decoration:none;
     {% if active_cat == 'health' %}background:#16a34a;color:#fff{% else %}background:rgba(255,255,255,.12);color:#fff{% endif %}">🌿 Health</a>
   <a href="/flicks/?cat=job" style="flex-shrink:0;padding:5px 14px;border-radius:20px;font-size:12px;font-weight:700;text-decoration:none;
-    {% if active_cat == 'job' %}background:#0a66c2;color:#fff{% else %}background:rgba(255,255,255,.12);color:#fff{% endif %}">💼 Job</a>
+    {% if active_cat == 'job' %}background:#192338;color:#fff{% else %}background:rgba(255,255,255,.12);color:#fff{% endif %}">💼 Job</a>
   <a href="/flicks/?cat=business" style="flex-shrink:0;padding:5px 14px;border-radius:20px;font-size:12px;font-weight:700;text-decoration:none;
     {% if active_cat == 'business' %}background:#f3a000;color:#fff{% else %}background:rgba(255,255,255,.12);color:#fff{% endif %}">🏪 Business</a>
 </div>
@@ -428,7 +428,7 @@ body { overflow: hidden !important; margin: 0 !important; padding: 0 !important;
         {% elif flick.image %}
         <img src="{{ flick.image.url }}" alt="">
         {% else %}
-        <div style="width:100%;height:100%;background:linear-gradient(135deg,#0a66c2,#7c3aed);display:flex;align-items:center;justify-content:center;padding:24px">
+        <div style="width:100%;height:100%;background:linear-gradient(135deg,#192338,#192338);display:flex;align-items:center;justify-content:center;padding:24px">
           <div style="font-size:22px;font-weight:800;color:#fff;text-align:center;line-height:1.5">{{ flick.title }}</div>
         </div>
         {% endif %}
@@ -528,7 +528,7 @@ body { overflow: hidden !important; margin: 0 !important; padding: 0 !important;
       <div style="font-size:64px;margin-bottom:20px">⚡</div>
       <div style="font-size:22px;font-weight:800;margin-bottom:12px">No Flicks yet</div>
       <p style="font-size:14px;color:rgba(255,255,255,.7);margin-bottom:28px">Be the first to share a Flick!</p>
-      <a href="/flicks/post/" style="background:#0a66c2;color:#fff;padding:13px 32px;border-radius:12px;text-decoration:none;font-weight:700;font-size:15px">Post a Flick</a>
+      <a href="/flicks/post/" style="background:#192338;color:#fff;padding:13px 32px;border-radius:12px;text-decoration:none;font-weight:700;font-size:15px">Post a Flick</a>
     </div>
     {% endfor %}
 
@@ -908,7 +908,7 @@ document.getElementById('fk-report-overlay').addEventListener('click', function(
 .fk-botnav-inner{display:flex;align-items:flex-end;justify-content:space-around;max-width:640px;margin:0 auto}
 .fk-bn{display:flex;flex-direction:column;align-items:center;gap:3px;color:#888;text-decoration:none;font-size:10px;font-weight:600;flex:1;padding:6px 4px;position:relative}
 .fk-bn i{font-size:19px}
-.fk-bn.active{color:#1d4ed8}
+.fk-bn.active{color:#192338}
 .fk-bn-burst{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;background:#ef4444;color:#fff;font-size:6px;font-weight:900;letter-spacing:.3px;clip-path:polygon(50% 0%,54% 7%,61% 2%,63% 10%,71% 6%,71% 14%,79% 12%,77% 20%,86% 20%,82% 27%,91% 29%,85% 35%,93% 39%,86% 44%,93% 50%,86% 56%,93% 61%,85% 65%,91% 71%,82% 73%,86% 80%,77% 80%,79% 88%,71% 86%,71% 94%,63% 90%,61% 98%,54% 93%,50% 100%,46% 93%,39% 98%,37% 90%,29% 94%,29% 86%,21% 88%,23% 80%,14% 80%,18% 73%,9% 71%,15% 65%,7% 61%,14% 56%,7% 50%,14% 44%,7% 39%,15% 35%,9% 29%,18% 27%,14% 20%,23% 20%,21% 12%,29% 14%,29% 6%,37% 10%,39% 2%,46% 7%);line-height:1;text-align:center}
 .fk-bn-fab{margin-top:-22px}
 @media(max-width:768px){.fk-botnav{display:block}}

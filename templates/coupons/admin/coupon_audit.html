@@ -22,7 +22,7 @@
   {% if coupon %}
 {% if coupon.deleted_at %}<p role="status" style="padding:16px;background:#fff0ee;color:#b42318">Deleted on {{ coupon.deleted_at|date:"d M Y H:i" }}. This record is retained for audit; it cannot be activated.</p>{% endif %}
   <div class="opc-card">
-    <div style="font-size:24px;font-family:monospace;font-weight:900;color:#4f46e5;margin-bottom:16px;letter-spacing:.05em">{{ coupon.code }} - {{ coupon.get_category_display }}</div>
+    <div style="font-size:24px;font-family:monospace;font-weight:900;color:#192338;margin-bottom:16px;letter-spacing:.05em">{{ coupon.code }} - {{ coupon.get_category_display }}</div>
 
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px">
       <div>
@@ -32,7 +32,7 @@
       <div>
         <div class="opc-label">Shop</div>
         <div style="font-weight:700">{{ coupon.shop.name }}</div>
-        <div style="font-size:12px;color:#64748b">Pincode: {{ coupon.shop.pincode }}</div>
+        <div style="font-size:12px;color:#192338">Pincode: {{ coupon.shop.pincode }}</div>
       </div>
       <div>
         <div class="opc-label">Status</div>
@@ -47,8 +47,8 @@
     </div>
 
     {% if coupon.activated_by %}
-    <div style="background:#ede9fe;border-radius:12px;padding:14px;margin-bottom:14px">
-      <div style="font-size:11px;font-weight:700;color:#4f46e5;margin-bottom:8px">CUSTOMER ACTIVATION</div>
+    <div style="background:#fff1e5;border-radius:12px;padding:14px;margin-bottom:14px">
+      <div style="font-size:11px;font-weight:700;color:#192338;margin-bottom:8px">CUSTOMER ACTIVATION</div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
         <div><div class="opc-label">Customer</div><div style="font-weight:700">{{ coupon.activated_by.get_full_name|default:coupon.activated_by.username }}</div></div>
         <div><div class="opc-label">Activated On</div><div>{{ coupon.activated_at|date:"d M Y H:i" }}</div></div>

@@ -9,37 +9,37 @@ body{background:#F8FAFC;font-family:'Inter',sans-serif;color:#0F172A}
 
 /* TOP BAR */
 #fhTop{position:sticky;top:0;z-index:200;background:rgba(255,255,255,.95);backdrop-filter:blur(12px);border-bottom:1px solid #E2E8F0;padding:14px 20px;display:flex;align-items:center;gap:12px}
-#fhTop a.back{width:36px;height:36px;border-radius:10px;background:#F1F5F9;display:flex;align-items:center;justify-content:center;color:#374151;text-decoration:none;font-size:16px;flex-shrink:0}
+#fhTop a.back{width:36px;height:36px;border-radius:10px;background:#F1F5F9;display:flex;align-items:center;justify-content:center;color:#192338;text-decoration:none;font-size:16px;flex-shrink:0}
 #fhTop h2{font-size:16px;font-weight:700;color:#0F172A;margin:0;flex:1}
 
 .fm-wrap{padding:20px 20px 32px;max-width:640px;margin:0 auto}
 
 /* SECTION CARD */
 .fm-card{background:#fff;border-radius:20px;border:1px solid #E2E8F0;box-shadow:0 2px 12px rgba(0,0,0,.04);padding:20px;margin-bottom:16px}
-.fm-card-title{font-size:11px;font-weight:700;color:#4F46E5;text-transform:uppercase;letter-spacing:.08em;margin-bottom:16px;display:flex;align-items:center;gap:6px}
+.fm-card-title{font-size:11px;font-weight:700;color:#192338;text-transform:uppercase;letter-spacing:.08em;margin-bottom:16px;display:flex;align-items:center;gap:6px}
 
 /* TYPE NAV */
 .fm-type-nav{display:flex;gap:8px;overflow-x:auto;padding:0 0 4px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 .fm-type-nav::-webkit-scrollbar{display:none}
-.fm-type-chip{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;padding:9px 15px;border-radius:50px;border:2px solid #E2E8F0;background:#F8FAFC;font-size:13px;font-weight:700;color:#475569;cursor:pointer;transition:all .2s;flex-shrink:0}
+.fm-type-chip{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;padding:9px 15px;border-radius:50px;border:2px solid #E2E8F0;background:#F8FAFC;font-size:13px;font-weight:700;color:#192338;cursor:pointer;transition:all .2s;flex-shrink:0}
 .fm-type-chip input{display:none}
-.fm-type-chip:hover{border-color:#6366F1;background:#EEF2FF;color:#4F46E5}
-.fm-type-chip.selected{border-color:#4F46E5;background:linear-gradient(135deg,#4F46E5,#6366F1);color:#fff;box-shadow:0 3px 10px rgba(79,70,229,.3)}
+.fm-type-chip:hover{border-color:#192338;background:#fff1e5;color:#192338}
+.fm-type-chip.selected{border-color:#192338;background:linear-gradient(135deg,#192338,#192338);color:#fff;box-shadow:0 3px 10px rgba(79,70,229,.3)}
 
 /* FIELDS */
 .fm-field{margin-bottom:16px}
 .fm-field:last-child{margin-bottom:0}
-.fm-label{display:block;font-size:12px;font-weight:600;color:#374151;margin-bottom:6px}
+.fm-label{display:block;font-size:12px;font-weight:600;color:#192338;margin-bottom:6px}
 .fm-input{width:100%;padding:12px 14px;border:1.5px solid #E2E8F0;border-radius:12px;font-size:14px;font-family:'Inter',sans-serif;outline:none;background:#F8FAFC;color:#0F172A;transition:all .2s}
-.fm-input:focus{border-color:#4F46E5;background:#fff;box-shadow:0 0 0 3px rgba(79,70,229,.08)}
+.fm-input:focus{border-color:#192338;background:#fff;box-shadow:0 0 0 3px rgba(79,70,229,.08)}
 textarea.fm-input{min-height:100px;resize:vertical}
 .fm-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 
 /* PHOTO UPLOAD */
 .fm-photo-area{border:2px dashed #C7D2FE;border-radius:16px;padding:28px;text-align:center;cursor:pointer;transition:all .2s;position:relative;background:#FAFBFF}
-.fm-photo-area:hover{border-color:#4F46E5;background:#EEF2FF}
+.fm-photo-area:hover{border-color:#192338;background:#fff1e5}
 .fm-photo-icon{font-size:2rem;display:block;margin-bottom:8px}
-.fm-photo-text{font-size:13px;font-weight:600;color:#6366F1}
+.fm-photo-text{font-size:13px;font-weight:600;color:#192338}
 .fm-photo-hint{font-size:11px;color:#94A3B8;margin-top:4px}
 .fm-photo-area input{position:absolute;inset:0;opacity:0;cursor:pointer}
 
@@ -50,7 +50,7 @@ textarea.fm-input{min-height:100px;resize:vertical}
 .fm-status-opt.living-opt:has(input:checked){border-color:#22C55E;background:#F0FDF4}
 .fm-status-opt.passed-opt:has(input:checked){border-color:#EF4444;background:#FEF2F2}
 .fm-status-icon{font-size:1.4rem;display:block;margin-bottom:4px}
-.fm-status-label{font-size:12px;font-weight:600;color:#374151}
+.fm-status-label{font-size:12px;font-weight:600;color:#192338}
 
 /* DEATH ROW */
 .pet-fields,.person-fields,.death-row{display:none}
@@ -58,7 +58,7 @@ textarea.fm-input{min-height:100px;resize:vertical}
 @keyframes fadeIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
 
 /* STICKY BOTTOM */
-.fm-submit{flex:2;padding:14px;background:linear-gradient(135deg,#4F46E5,#6366F1);color:#fff;border:none;border-radius:14px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;box-shadow:0 4px 14px rgba(79,70,229,.35);transition:all .2s}
+.fm-submit{flex:2;padding:14px;background:linear-gradient(135deg,#192338,#192338);color:#fff;border:none;border-radius:14px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;box-shadow:0 4px 14px rgba(79,70,229,.35);transition:all .2s}
 .fm-submit:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(79,70,229,.45)}
 .fm-submit:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(79,70,229,.45)}
 </style>
@@ -149,14 +149,14 @@ textarea.fm-input{min-height:100px;resize:vertical}
   <div class="fm-field" id="genderField">
     <label class="fm-label">Gender</label>
     <div style="display:flex;gap:10px;flex-wrap:wrap">
-      <label style="display:flex;align-items:center;gap:6px;cursor:pointer;background:#f0f9ff;border:1.5px solid #bae6fd;border-radius:10px;padding:8px 14px;font-size:13px;font-weight:700;color:#0369a1">
+      <label style="display:flex;align-items:center;gap:6px;cursor:pointer;background:#f0f9ff;border:1.5px solid #bae6fd;border-radius:10px;padding:8px 14px;font-size:13px;font-weight:700;color:#192338">
         <input type="radio" name="gender" value="male" {% if editing and member.gender == 'male' %}checked{% endif %} style="accent-color:#0891b2"> 👨 Male
       </label>
-      <label style="display:flex;align-items:center;gap:6px;cursor:pointer;background:#fdf4ff;border:1.5px solid #e9d5ff;border-radius:10px;padding:8px 14px;font-size:13px;font-weight:700;color:#7e22ce">
-        <input type="radio" name="gender" value="female" {% if editing and member.gender == 'female' %}checked{% endif %} style="accent-color:#9333ea"> 👩 Female
+      <label style="display:flex;align-items:center;gap:6px;cursor:pointer;background:#fdf4ff;border:1.5px solid #e9d5ff;border-radius:10px;padding:8px 14px;font-size:13px;font-weight:700;color:#192338">
+        <input type="radio" name="gender" value="female" {% if editing and member.gender == 'female' %}checked{% endif %} style="accent-color:#192338"> 👩 Female
       </label>
-      <label style="display:flex;align-items:center;gap:6px;cursor:pointer;background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:10px;padding:8px 14px;font-size:13px;font-weight:700;color:#475569">
-        <input type="radio" name="gender" value="other" {% if editing and member.gender == 'other' %}checked{% endif %} style="accent-color:#64748b"> 🧑 Other
+      <label style="display:flex;align-items:center;gap:6px;cursor:pointer;background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:10px;padding:8px 14px;font-size:13px;font-weight:700;color:#192338">
+        <input type="radio" name="gender" value="other" {% if editing and member.gender == 'other' %}checked{% endif %} style="accent-color:#192338"> 🧑 Other
       </label>
     </div>
   </div>
@@ -227,7 +227,7 @@ textarea.fm-input{min-height:100px;resize:vertical}
 
 <!-- Save buttons inside form -->
 <div style="display:flex;gap:10px;margin-top:4px;margin-bottom:40px">
-  <a href="/community/family/" class="fm-cancel-btn" style="flex:1;padding:14px;background:#F1F5F9;color:#64748B;border-radius:14px;font-size:14px;font-weight:600;text-decoration:none;text-align:center">Cancel</a>
+  <a href="/community/family/" class="fm-cancel-btn" style="flex:1;padding:14px;background:#F1F5F9;color:#192338;border-radius:14px;font-size:14px;font-weight:600;text-decoration:none;text-align:center">Cancel</a>
   <button type="submit" class="fm-submit" style="flex:2">{% if editing %}✨ Save Changes{% else %}✨ Save Family Member{% endif %}</button>
 </div>
 </form>
@@ -334,12 +334,12 @@ document.addEventListener('DOMContentLoaded', function(){
     <canvas id="crop-canvas" width="280" height="280" style="border-radius:50%;display:block;cursor:grab;touch-action:none;margin:0 auto 14px"></canvas>
     <div style="display:flex;align-items:center;gap:10px;margin-bottom:18px;padding:0 8px">
       <i class="fas fa-search-minus" style="color:#aaa;font-size:13px"></i>
-      <input type="range" id="crop-zoom" min="0.5" max="3" step="0.01" value="1" style="flex:1;accent-color:#4f46e5">
+      <input type="range" id="crop-zoom" min="0.5" max="3" step="0.01" value="1" style="flex:1;accent-color:#192338">
       <i class="fas fa-search-plus" style="color:#aaa;font-size:13px"></i>
     </div>
     <div style="display:flex;gap:10px">
       <button onclick="document.getElementById('crop-modal').style.display='none'" style="flex:1;padding:11px;border-radius:12px;border:1.5px solid #555;background:none;color:#ccc;font-weight:700;cursor:pointer;font-size:13px">Cancel</button>
-      <button onclick="_cropApply()" style="flex:1;padding:11px;border-radius:12px;border:none;background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;font-weight:800;cursor:pointer;font-size:13px">Use Photo</button>
+      <button onclick="_cropApply()" style="flex:1;padding:11px;border-radius:12px;border:none;background:linear-gradient(135deg,#192338,#192338);color:#fff;font-weight:800;cursor:pointer;font-size:13px">Use Photo</button>
     </div>
   </div>
 </div>

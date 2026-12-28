@@ -5,7 +5,7 @@
   <div class="psec-header" style="margin-bottom:16px">
     <div>
       <div class="psec-title">⚙️ Community Dashboard</div>
-      <div class="psec-sub" style="font-family:monospace;color:#1d4ed8">{{ community.name }} · {{ community.page_id }}</div>
+      <div class="psec-sub" style="font-family:monospace;color:#192338">{{ community.name }} · {{ community.page_id }}</div>
     </div>
     <a href="/portal/c/{{ community.page_id }}/" class="pbtn pbtn-outline pbtn-sm">← View Page</a>
   </div>
@@ -17,7 +17,7 @@
       <div class="stat-label">Members</div>
     </div>
     <div class="stat-card">
-      <div class="stat-num" style="color:{% if members_pending > 0 %}#f97316{% else %}#1d4ed8{% endif %}">{{ members_pending }}</div>
+      <div class="stat-num" style="color:{% if members_pending > 0 %}#f2541b{% else %}#192338{% endif %}">{{ members_pending }}</div>
       <div class="stat-label">Pending Joins</div>
     </div>
     <div class="stat-card">
@@ -25,7 +25,7 @@
       <div class="stat-label">Volunteers</div>
     </div>
     <div class="stat-card">
-      <div class="stat-num" style="color:{% if volunteers_pending > 0 %}#f97316{% else %}#1d4ed8{% endif %}">{{ volunteers_pending }}</div>
+      <div class="stat-num" style="color:{% if volunteers_pending > 0 %}#f2541b{% else %}#192338{% endif %}">{{ volunteers_pending }}</div>
       <div class="stat-label">Pending Vol.</div>
     </div>
     <div class="stat-card">
@@ -52,7 +52,7 @@
           <div style="display:flex;align-items:flex-start;gap:10px;padding:12px 16px;border-bottom:1px solid #fef3c7;flex-wrap:wrap">
             <div style="flex:1;min-width:150px">
               <div style="font-size:13px;font-weight:700;color:#0f172a">{{ event.name }}</div>
-              <div style="font-size:11px;color:#64748b">{{ event.date|date:"d M Y" }} · {{ event.time|time:"g:i A" }}</div>
+              <div style="font-size:11px;color:#192338">{{ event.date|date:"d M Y" }} · {{ event.time|time:"g:i A" }}</div>
               <div style="font-size:11px;color:#94a3b8">By {{ event.created_by.get_full_name|default:event.created_by.username }}</div>
             </div>
             <div style="display:flex;gap:6px;flex-shrink:0">
@@ -69,11 +69,11 @@
       {% if pending_flicks %}
       <div class="pcard" style="margin-bottom:14px;border-color:#e9d5ff">
         <div class="pcard-head" style="background:#faf5ff">
-          <div class="pcard-title" style="color:#6b21a8">🎬 Pending Flick Requests ({{ pending_flicks|length }})</div>
+          <div class="pcard-title" style="color:#192338">🎬 Pending Flick Requests ({{ pending_flicks|length }})</div>
         </div>
         <div class="pcard-body" style="padding:0">
           {% for flick in pending_flicks %}
-          <div style="display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid #f3e8ff;flex-wrap:wrap">
+          <div style="display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid #fff1e5;flex-wrap:wrap">
             <div style="width:52px;height:52px;border-radius:8px;overflow:hidden;background:#0f172a;flex-shrink:0">
               {% if flick.media_type == 'video' %}
                 <video src="{{ flick.media.url }}" style="width:100%;height:100%;object-fit:cover" muted preload="none"></video>
@@ -105,7 +105,7 @@
         <div class="pcard-body" style="padding:0">
           {% for m in recent_requests %}
           <div style="display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid #f1f5f9">
-            <div style="width:36px;height:36px;border-radius:50%;background:#eff6ff;display:flex;align-items:center;justify-content:center;font-weight:900;color:#1d4ed8;font-size:14px">{{ m.user.get_full_name|first }}</div>
+            <div style="width:36px;height:36px;border-radius:50%;background:#fff1e5;display:flex;align-items:center;justify-content:center;font-weight:900;color:#192338;font-size:14px">{{ m.user.get_full_name|first }}</div>
             <div style="flex:1">
               <div style="font-size:13px;font-weight:700;color:#0f172a">{{ m.user.get_full_name }}</div>
               <div style="font-size:11px;color:#94a3b8">{{ m.joined_at|date:"d M Y" }}</div>
@@ -134,7 +134,7 @@
           <div style="display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid #f1f5f9">
             <div style="flex:1">
               <div style="font-size:13px;font-weight:700;color:#0f172a">{{ vr.name }}</div>
-              <div style="font-size:11px;color:#64748b">{{ vr.volunteer_interest }}</div>
+              <div style="font-size:11px;color:#192338">{{ vr.volunteer_interest }}</div>
               <div style="font-size:11px;color:#94a3b8">{{ vr.availability }} · {{ vr.mobile }}</div>
             </div>
             <form method="post" action="/portal/c/{{ community.page_id }}/volunteers/" style="display:flex;gap:6px">
@@ -158,7 +158,7 @@
           <div style="display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid #f1f5f9">
             <div>
               <div style="font-size:13px;font-weight:800;color:#0f172a">{{ event.name }}</div>
-              <div style="font-size:11px;color:#64748b">{{ event.date|date:"d M Y" }} · {{ event.location }}</div>
+              <div style="font-size:11px;color:#192338">{{ event.date|date:"d M Y" }} · {{ event.location }}</div>
               <div style="font-size:11px;color:#94a3b8">{{ event.participant_count }} registered</div>
             </div>
             <a href="/portal/event/{{ event.pk }}/manage/" class="pbtn pbtn-outline pbtn-sm" style="margin-left:auto;white-space:nowrap">Manage</a>
@@ -186,7 +186,7 @@
       <div class="pcard">
         <div class="pcard-head"><div class="pcard-title">Community Info</div></div>
         <div class="pcard-body" style="font-size:12px;display:flex;flex-direction:column;gap:8px">
-          <div><span style="color:#94a3b8">Page ID:</span> <strong style="font-family:monospace;color:#1d4ed8">{{ community.page_id }}</strong></div>
+          <div><span style="color:#94a3b8">Page ID:</span> <strong style="font-family:monospace;color:#192338">{{ community.page_id }}</strong></div>
           <div><span style="color:#94a3b8">Join Mode:</span> <span class="pbadge {% if community.join_mode == 'open' %}pbadge-green{% else %}pbadge-orange{% endif %}">{{ community.get_join_mode_display }}</span></div>
           <div><span style="color:#94a3b8">Status:</span> {% if community.is_verified %}<span class="pbadge pbadge-green">Verified</span>{% else %}<span class="pbadge pbadge-gray">Pending Verification</span>{% endif %}</div>
           <div><span style="color:#94a3b8">Location:</span> {{ community.location }} {{ community.pincode }}</div>

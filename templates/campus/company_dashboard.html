@@ -6,7 +6,7 @@
   <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
     <div>
       <div style="font-size:18px;font-weight:800;color:#0F172A">{{ company.company_name }}</div>
-      <div style="font-size:12px;color:#64748B">{{ company.industry }}</div>
+      <div style="font-size:12px;color:#192338">{{ company.industry }}</div>
     </div>
     <span class="cp-badge {% if company.status == 'verified' %}cp-badge-verified{% elif company.status == 'pending' %}cp-badge-pending{% else %}cp-badge-rejected{% endif %}">{{ company.status }}</span>
   </div>
@@ -24,9 +24,9 @@
   </div>
 
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0">
-    <a href="/campus/company/opportunities/post/" class="cp-card" style="padding:16px;text-decoration:none;display:block;text-align:center;border:2px solid #4F46E5">
+    <a href="/campus/company/opportunities/post/" class="cp-card" style="padding:16px;text-decoration:none;display:block;text-align:center;border:2px solid #192338">
       <div style="font-size:2rem;margin-bottom:6px">➕</div>
-      <div style="font-size:13px;font-weight:700;color:#4F46E5">Post Opportunity</div>
+      <div style="font-size:13px;font-weight:700;color:#192338">Post Opportunity</div>
     </a>
     <a href="/campus/company/applications/" class="cp-card" style="padding:16px;text-decoration:none;display:block;text-align:center">
       <div style="font-size:2rem;margin-bottom:6px">📋</div>
@@ -47,7 +47,7 @@
       </div>
       <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px">
         <span class="cp-badge {% if opp.status == 'published' %}cp-badge-published{% elif opp.status == 'draft' %}cp-badge-draft{% else %}cp-badge-closed{% endif %}">{{ opp.status }}</span>
-        <a href="/campus/company/opportunities/{{ opp.pk }}/edit/" style="font-size:11px;color:#6366F1;font-weight:600">Edit</a>
+        <a href="/campus/company/opportunities/{{ opp.pk }}/edit/" style="font-size:11px;color:#192338;font-weight:600">Edit</a>
       </div>
     </div>
     {% endfor %}

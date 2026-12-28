@@ -7,25 +7,25 @@
   <!-- PENDING SHARES (need Accept/Reject) -->
   {% if shared_opps %}
   <div style="font-size:18px;font-weight:800;color:#0F172A;margin-bottom:8px">Shared Opportunities</div>
-  <p style="font-size:12px;color:#64748B;margin-bottom:14px">Opportunities shared by companies — review and accept or reject.</p>
+  <p style="font-size:12px;color:#192338;margin-bottom:14px">Opportunities shared by companies — review and accept or reject.</p>
 
   {% for share in shared_opps %}
   <div class="cp-card" style="margin-bottom:12px;{% if share.status == 'pending' %}border:2px solid #FCD34D;{% elif share.status == 'accepted' %}border:2px solid #6EE7B7;{% else %}border:2px solid #FCA5A5;{% endif %}">
     <div style="padding:16px">
       <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap">
         <div style="flex:1;min-width:200px">
-          <div style="font-size:10px;font-weight:700;color:#6366F1;text-transform:uppercase;margin-bottom:4px">{{ share.opportunity.get_opp_type_display }}</div>
+          <div style="font-size:10px;font-weight:700;color:#192338;text-transform:uppercase;margin-bottom:4px">{{ share.opportunity.get_opp_type_display }}</div>
           <div style="font-size:15px;font-weight:800;color:#0F172A;margin-bottom:2px">{{ share.opportunity.title }}</div>
-          <div style="font-size:12px;color:#64748B;margin-bottom:6px">{{ share.opportunity.company.company_name }}</div>
+          <div style="font-size:12px;color:#192338;margin-bottom:6px">{{ share.opportunity.company.company_name }}</div>
           <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px">
             {% if share.opportunity.location %}<span class="cp-badge">📍 {{ share.opportunity.location }}</span>{% endif %}
             {% if share.opportunity.salary %}<span class="cp-badge">💰 {{ share.opportunity.salary }}</span>{% endif %}
             <span class="cp-badge">{{ share.opportunity.openings }} openings</span>
-            {% if share.opportunity.min_cgpa %}<span class="cp-badge" style="background:#EFF6FF;color:#1D4ED8">CGPA ≥ {{ share.opportunity.min_cgpa }}</span>{% endif %}
+            {% if share.opportunity.min_cgpa %}<span class="cp-badge" style="background:#fff1e5;color:#192338">CGPA ≥ {{ share.opportunity.min_cgpa }}</span>{% endif %}
             {% if share.opportunity.no_arrears_required %}<span class="cp-badge" style="background:#FEF3C7;color:#92400E">No Arrears</span>{% endif %}
             {% if share.department %}<span class="cp-badge">{{ share.department.name }}</span>{% endif %}
           </div>
-          {% if share.note %}<div style="font-size:12px;color:#64748B;font-style:italic;margin-bottom:8px">"{{ share.note }}"</div>{% endif %}
+          {% if share.note %}<div style="font-size:12px;color:#192338;font-style:italic;margin-bottom:8px">"{{ share.note }}"</div>{% endif %}
         </div>
         <div>
           {% if share.status == 'pending' %}
@@ -55,19 +55,19 @@
   <!-- NEW (not yet shared to this institution) -->
   {% if new_opps %}
   <div style="font-size:18px;font-weight:800;color:#0F172A;margin:18px 0 8px">New Available Opportunities</div>
-  <p style="font-size:12px;color:#64748B;margin-bottom:14px">Matching your institution's PIN code. Review and accept to notify students.</p>
+  <p style="font-size:12px;color:#192338;margin-bottom:14px">Matching your institution's PIN code. Review and accept to notify students.</p>
 
   {% for opp in new_opps %}
   <div class="cp-card" style="margin-bottom:12px">
     <div style="padding:16px">
-      <div style="font-size:10px;font-weight:700;color:#6366F1;text-transform:uppercase;margin-bottom:4px">{{ opp.get_opp_type_display }}</div>
+      <div style="font-size:10px;font-weight:700;color:#192338;text-transform:uppercase;margin-bottom:4px">{{ opp.get_opp_type_display }}</div>
       <div style="font-size:15px;font-weight:800;color:#0F172A;margin-bottom:2px">{{ opp.title }}</div>
-      <div style="font-size:12px;color:#64748B;margin-bottom:8px">{{ opp.company.company_name }}</div>
+      <div style="font-size:12px;color:#192338;margin-bottom:8px">{{ opp.company.company_name }}</div>
       <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px">
         {% if opp.location %}<span class="cp-badge">📍 {{ opp.location }}</span>{% endif %}
         {% if opp.salary %}<span class="cp-badge">💰 {{ opp.salary }}</span>{% endif %}
         <span class="cp-badge">{{ opp.openings }} openings</span>
-        {% if opp.min_cgpa %}<span class="cp-badge" style="background:#EFF6FF;color:#1D4ED8">CGPA ≥ {{ opp.min_cgpa }}</span>{% endif %}
+        {% if opp.min_cgpa %}<span class="cp-badge" style="background:#fff1e5;color:#192338">CGPA ≥ {{ opp.min_cgpa }}</span>{% endif %}
         {% if opp.no_arrears_required %}<span class="cp-badge" style="background:#FEF3C7;color:#92400E">No Arrears</span>{% endif %}
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
@@ -92,7 +92,7 @@
 <div id="respondModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:2000;align-items:center;justify-content:center">
   <div style="background:#fff;border-radius:18px;padding:24px;max-width:420px;width:90%;margin:auto">
     <div style="font-size:17px;font-weight:800;color:#0F172A;margin-bottom:6px" id="modalTitle">Respond to Opportunity</div>
-    <div style="font-size:13px;color:#64748B;margin-bottom:16px" id="modalSub"></div>
+    <div style="font-size:13px;color:#192338;margin-bottom:16px" id="modalSub"></div>
     <form method="post" id="respondForm" action="">
       {% csrf_token %}
       <input type="hidden" name="action" id="respondAction">

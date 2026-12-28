@@ -1,12 +1,12 @@
 ﻿{% extends 'base.html' %}
 {% load static %}
 {% block title %}Saved Jobs - OUR PINCODE{% endblock %}
-{% block extra_css %}<link rel="stylesheet" href="{% static 'css/jobs.css' %}">{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/jobs.css' %}?v=brand-2">{% endblock %}
 
 {% block content %}
 <div class="jobs-page">
   <div style="margin-bottom:24px">
-    <h2 style="font-size:24px;font-weight:800"><i class="fas fa-bookmark" style="color:#0a66c2"></i> Saved Jobs</h2>
+    <h2 style="font-size:24px;font-weight:800"><i class="fas fa-bookmark" style="color:#192338"></i> Saved Jobs</h2>
     <p style="color:#666;margin-top:4px">{{ saves.count }} saved job{{ saves.count|pluralize }}</p>
   </div>
 

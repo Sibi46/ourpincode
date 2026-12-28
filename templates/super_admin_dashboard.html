@@ -64,8 +64,8 @@
   transition: all .18s;
 }
 .sa-action:hover {
-  border-color: #4F46E5;
-  background: #EEF2FF;
+  border-color: #192338;
+  background: #fff1e5;
   transform: translateY(-2px);
   box-shadow: 0 4px 12px rgba(79,70,229,.10);
 }
@@ -81,7 +81,7 @@
   margin-top: 2px;
 }
 .sa-badge.warn { background: #F59E0B; }
-.sa-badge.info { background: #2563EB; }
+.sa-badge.info { background: #192338; }
 .sa-section{border:1px solid #dce6e1;box-shadow:none;border-radius:16px}.sa-section-head{padding:18px 22px;background:#f9fbfa;border-bottom:1px solid #e8efeb}.sa-section-title{font-size:15px;color:#183e33}.sa-action-grid{grid-template-columns:repeat(auto-fill,minmax(180px,1fr));padding:20px;gap:12px}.sa-action{flex-direction:row;text-align:left;justify-content:flex-start;padding:16px;border:1px solid #e2eae5;background:#fff;border-radius:12px;gap:12px}.sa-action i{font-size:19px;min-width:24px}.sa-action:hover{border-color:#529980;background:#f0f8f3;box-shadow:none}.sa-action .sa-badge{margin-left:auto}.ap-main{background:#f3f6f4}.ap-stat-card{box-shadow:none!important;border:1px solid #dce6e1!important}@media(max-width:560px){.sa-action-grid{grid-template-columns:repeat(2,minmax(0,1fr));padding:12px;gap:8px}.sa-action{font-size:11px;flex-direction:column;text-align:center;padding:14px 8px}}
 </style>
 {% endblock %}
@@ -105,7 +105,7 @@
   </a>
   {% endif %}
   {% if paid_verify_count %}
-  <a href="/district-admin/jobs/?tab=payment" style="background:#fff;border:1.5px solid #93C5FD;color:#1E40AF;padding:5px 12px;border-radius:20px;font-size:12px;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:5px">
+  <a href="/district-admin/jobs/?tab=payment" style="background:#fff;border:1.5px solid #93C5FD;color:#192338;padding:5px 12px;border-radius:20px;font-size:12px;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:5px">
     <i class="fas fa-receipt"></i> {{ paid_verify_count }} Payment{{ paid_verify_count|pluralize }} to Verify
   </a>
   {% endif %}
@@ -120,12 +120,12 @@
   </a>
   {% endif %}
   {% if voucher_biz_pending %}
-  <a href="/vouchers/admin-panel/" style="background:#fff;border:1.5px solid #C4B5FD;color:#5B21B6;padding:5px 12px;border-radius:20px;font-size:12px;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:5px">
+  <a href="/vouchers/admin-panel/" style="background:#fff;border:1.5px solid #C4B5FD;color:#192338;padding:5px 12px;border-radius:20px;font-size:12px;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:5px">
     <i class="fas fa-store"></i> {{ voucher_biz_pending }} Biz Approval{{ voucher_biz_pending|pluralize }}
   </a>
   {% endif %}
   {% if voucher_slot_pending %}
-  <a href="/vouchers/admin-panel/" style="background:#fff;border:1.5px solid #C4B5FD;color:#5B21B6;padding:5px 12px;border-radius:20px;font-size:12px;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:5px">
+  <a href="/vouchers/admin-panel/" style="background:#fff;border:1.5px solid #C4B5FD;color:#192338;padding:5px 12px;border-radius:20px;font-size:12px;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:5px">
     <i class="fas fa-layer-group"></i> {{ voucher_slot_pending }} Slot{{ voucher_slot_pending|pluralize }} Pending
   </a>
   {% endif %}
@@ -191,12 +191,12 @@
       Tuition &amp; Learning
     </h2>
   </div>
-  <p style="margin:14px 18px;color:#64748B;font-size:13px">Approve teachers and academies, verify guardians, and manage learning activities, students and reports.</p>
+  <p style="margin:14px 18px;color:#192338;font-size:13px">Approve teachers and academies, verify guardians, and manage learning activities, students and reports.</p>
   <div class="sa-action-grid">
     <a href="{% url 'tuition:admin_hub' %}" class="sa-action"><i class="fas fa-chalkboard-teacher" style="color:#047857" aria-hidden="true"></i> Manage Tuition &amp; Approvals</a>
-    <a href="{% url 'tuition:review' %}" class="sa-action"><i class="fas fa-user-shield" style="color:#4F46E5" aria-hidden="true"></i> Teacher &amp; Guardian Verification ({{ pending_tuition_profiles }} pending)</a>
+    <a href="{% url 'tuition:review' %}" class="sa-action"><i class="fas fa-user-shield" style="color:#192338" aria-hidden="true"></i> Teacher &amp; Guardian Verification ({{ pending_tuition_profiles }} pending)</a>
     <a href="{% url 'tuition:subject_create' %}" class="sa-action"><i class="fas fa-book" style="color:#9A3412" aria-hidden="true"></i> Add Teaching Subject</a>
-    <a href="{% url 'tuition:discover' %}" class="sa-action"><i class="fas fa-search" style="color:#64748B" aria-hidden="true"></i> View Tuition Directory</a>
+    <a href="{% url 'tuition:discover' %}" class="sa-action"><i class="fas fa-search" style="color:#192338" aria-hidden="true"></i> View Tuition Directory</a>
   </div>
 </section>
 
@@ -207,27 +207,27 @@
       News &amp; Local Stories
     </h2>
   </div>
-  <p style="margin:14px 18px;color:#64748B;font-size:13px">Publish local news and events, manage stories, and assign news agents to pincodes.</p>
+  <p style="margin:14px 18px;color:#192338;font-size:13px">Publish local news and events, manage stories, and assign news agents to pincodes.</p>
   <div class="sa-action-grid">
     <a href="{% url 'newsdesk:manage' %}" class="sa-action"><i class="fas fa-newspaper" style="color:#9A3412" aria-hidden="true"></i> Manage News</a>
     <a href="{% url 'newsdesk:submissions' %}" class="sa-action"><i class="fas fa-inbox" aria-hidden="true"></i> Reader submissions</a>
-    <a href="{% url 'newsdesk:create' %}" class="sa-action"><i class="fas fa-pen" style="color:#4F46E5" aria-hidden="true"></i> Post News</a>
+    <a href="{% url 'newsdesk:create' %}" class="sa-action"><i class="fas fa-pen" style="color:#192338" aria-hidden="true"></i> Post News</a>
     <a href="{% url 'newsdesk:agents' %}" class="sa-action"><i class="fas fa-user-plus" style="color:#059669" aria-hidden="true"></i> Assign News Agents</a>
-    <a href="{% url 'newsdesk:feed' %}" class="sa-action"><i class="fas fa-book-open" style="color:#64748B" aria-hidden="true"></i> View Newspaper</a>
+    <a href="{% url 'newsdesk:feed' %}" class="sa-action"><i class="fas fa-book-open" style="color:#192338" aria-hidden="true"></i> View Newspaper</a>
   </div>
 </section>
 
 <section class="sa-section" id="smart-marketing-agents" aria-labelledby="marketing-agents-heading">
   <div class="sa-section-head">
     <h2 class="sa-section-title" id="marketing-agents-heading">
-      <span class="sa-section-icon" style="background:#EEF2FF;color:#4F46E5"><i class="fas fa-user-tie" aria-hidden="true"></i></span>
+      <span class="sa-section-icon" style="background:#fff1e5;color:#192338"><i class="fas fa-user-tie" aria-hidden="true"></i></span>
       Smart Marketing Agents
     </h2>
   </div>
-  <p style="margin:14px 18px;color:#64748B;font-size:13px">Create agents with a username, phone number, pincode and password. Shop owners can authorize them to manage offers, gift vouchers, videos and coupons.</p>
+  <p style="margin:14px 18px;color:#192338;font-size:13px">Create agents with a username, phone number, pincode and password. Shop owners can authorize them to manage offers, gift vouchers, videos and coupons.</p>
   <div class="sa-action-grid">
     <a href="{% url 'marketing_admin' %}#create-agent" class="sa-action">
-      <i class="fas fa-user-plus" style="color:#4F46E5" aria-hidden="true"></i>
+      <i class="fas fa-user-plus" style="color:#192338" aria-hidden="true"></i>
       Create Smart Marketing Agent
     </a>
     <a href="{% url 'marketing_admin' %}#agent-list" class="sa-action">
@@ -243,31 +243,31 @@
 <div class="sa-section">
   <div class="sa-section-head">
     <h3 class="sa-section-title">
-      <div class="sa-section-icon" style="background:#FFF7ED;color:#EA580C"><i class="fas fa-briefcase"></i></div>
+      <div class="sa-section-icon" style="background:#FFF7ED;color:#f2541b"><i class="fas fa-briefcase"></i></div>
       Jobs Management
     </h3>
     <div style="display:flex;gap:6px">
       {% if pending_jobs_count %}<span style="background:#FEE2E2;color:#991B1B;font-size:11px;font-weight:800;padding:3px 10px;border-radius:20px">{{ pending_jobs_count }} pending</span>{% endif %}
-      {% if paid_verify_count %}<span style="background:#DBEAFE;color:#1E40AF;font-size:11px;font-weight:800;padding:3px 10px;border-radius:20px">{{ paid_verify_count }} to verify</span>{% endif %}
+      {% if paid_verify_count %}<span style="background:#DBEAFE;color:#192338;font-size:11px;font-weight:800;padding:3px 10px;border-radius:20px">{{ paid_verify_count }} to verify</span>{% endif %}
     </div>
   </div>
   <div class="sa-action-grid">
     <a href="/district-admin/jobs/?tab=pending" class="sa-action" style="{% if pending_jobs_count %}border-color:#FCA5A5;background:#FEF2F2{% endif %}">
-      <i class="fas fa-check-square" style="color:{% if pending_jobs_count %}#DC2626{% else %}#EA580C{% endif %}"></i>
+      <i class="fas fa-check-square" style="color:{% if pending_jobs_count %}#DC2626{% else %}#f2541b{% endif %}"></i>
       Job Approval
       {% if pending_jobs_count %}<span class="sa-badge">{{ pending_jobs_count }} pending</span>{% endif %}
     </a>
-    <a href="/district-admin/jobs/?tab=payment" class="sa-action" style="{% if paid_verify_count %}border-color:#93C5FD;background:#EFF6FF{% endif %}">
-      <i class="fas fa-receipt" style="color:#2563EB"></i>
+    <a href="/district-admin/jobs/?tab=payment" class="sa-action" style="{% if paid_verify_count %}border-color:#93C5FD;background:#fff1e5{% endif %}">
+      <i class="fas fa-receipt" style="color:#192338"></i>
       Verify Payments
       {% if paid_verify_count %}<span class="sa-badge info">{{ paid_verify_count }} to verify</span>{% endif %}
     </a>
     <a href="/jobs/" class="sa-action">
-      <i class="fas fa-list" style="color:#64748B"></i>
+      <i class="fas fa-list" style="color:#192338"></i>
       All Jobs
     </a>
     <a href="/super-admin/industries/" class="sa-action">
-      <i class="fas fa-industry" style="color:#EA580C"></i>
+      <i class="fas fa-industry" style="color:#f2541b"></i>
       Industries
     </a>
     <a href="/super-admin/job-roles/" class="sa-action">
@@ -275,7 +275,7 @@
       Job Roles
     </a>
     <a href="/super-admin/payment-plans/" class="sa-action">
-      <i class="fas fa-credit-card" style="color:#7C3AED"></i>
+      <i class="fas fa-credit-card" style="color:#192338"></i>
       Payment Plans
     </a>
     <a href="/super-admin/discounts/" class="sa-action">
@@ -296,9 +296,9 @@
         <tbody>
           {% for job in recent_jobs %}
           <tr>
-            <td><a href="/jobs/{{ job.pk }}/" style="color:#2563EB;font-weight:700;text-decoration:none">{{ job.title }}</a></td>
-            <td><span style="font-size:11px;font-weight:700;{% if job.collar_type == 'white' %}color:#2563EB;background:#EFF6FF{% else %}color:#EA580C;background:#FFF7ED{% endif %};padding:2px 8px;border-radius:6px">{{ job.get_collar_type_display }}</span></td>
-            <td style="font-size:12px;color:#64748B">{{ job.location }} {{ job.pincode }}</td>
+            <td><a href="/jobs/{{ job.pk }}/" style="color:#192338;font-weight:700;text-decoration:none">{{ job.title }}</a></td>
+            <td><span style="font-size:11px;font-weight:700;{% if job.collar_type == 'white' %}color:#192338;background:#fff1e5{% else %}color:#f2541b;background:#FFF7ED{% endif %};padding:2px 8px;border-radius:6px">{{ job.get_collar_type_display }}</span></td>
+            <td style="font-size:12px;color:#192338">{{ job.location }} {{ job.pincode }}</td>
             <td style="font-size:12px">{% if job.posted_by %}{{ job.posted_by.get_full_name|default:job.posted_by.username }}{% else %}—{% endif %}</td>
             <td><span class="status-pill pill-{% if job.status == 'active' %}active{% else %}inactive{% endif %}">{{ job.get_status_display }}</span></td>
             <td style="font-size:12px;color:#94A3B8;white-space:nowrap">{{ job.created_at|date:"d M Y" }}</td>
@@ -325,11 +325,11 @@
   </div>
   <div class="sa-action-grid">
     <a href="/super-admin/users/" class="sa-action">
-      <i class="fas fa-users" style="color:#7C3AED"></i>
+      <i class="fas fa-users" style="color:#192338"></i>
       All Users
     </a>
     <a href="/admin-panel/users/?type=employer" class="sa-action">
-      <i class="fas fa-building" style="color:#2563EB"></i>
+      <i class="fas fa-building" style="color:#192338"></i>
       Employers
     </a>
     <a href="/admin-panel/users/?type=jobseeker" class="sa-action">
@@ -337,7 +337,7 @@
       Job Seekers
     </a>
     <a href="/super-admin/state-admins/" class="sa-action">
-      <i class="fas fa-user-shield" style="color:#7C3AED"></i>
+      <i class="fas fa-user-shield" style="color:#192338"></i>
       State Admins
     </a>
     <a href="/super-admin/state-admins/create/" class="sa-action">
@@ -345,12 +345,12 @@
       Add State Admin
     </a>
     <a href="/super-admin/feedback/" class="sa-action" style="{% if open_complaints %}border-color:#FCA5A5;background:#FEF2F2{% endif %}">
-      <i class="fas fa-comment-dots" style="color:{% if open_complaints %}#DC2626{% else %}#2563EB{% endif %}"></i>
+      <i class="fas fa-comment-dots" style="color:{% if open_complaints %}#DC2626{% else %}#192338{% endif %}"></i>
       Feedback
       {% if open_complaints %}<span class="sa-badge">{{ open_complaints }} open</span>{% endif %}
     </a>
     <a href="/admin/" class="sa-action">
-      <i class="fas fa-cog" style="color:#64748B"></i>
+      <i class="fas fa-cog" style="color:#192338"></i>
       Django Admin
     </a>
   </div>
@@ -397,20 +397,20 @@
       Pending Ads
     </a>
     <a href="/super-admin/ad-packages/" class="sa-action">
-      <i class="fas fa-box-open" style="color:#EA580C"></i>
+      <i class="fas fa-box-open" style="color:#f2541b"></i>
       Ad Packages
     </a>
     <a href="/admin-panel/advertisers/" class="sa-action">
-      <i class="fas fa-user-tie" style="color:#2563EB"></i>
+      <i class="fas fa-user-tie" style="color:#192338"></i>
       Advertisers
       {% if pending_adverts %}<span class="sa-badge warn">{{ pending_adverts }}</span>{% endif %}
     </a>
     <a href="/super-admin/ad-posts/" class="sa-action">
-      <i class="fas fa-ad" style="color:#7C3AED"></i>
+      <i class="fas fa-ad" style="color:#192338"></i>
       Advertisements
     </a>
     <a href="/super-admin/offers/" class="sa-action" style="{% if pending_offers_count %}border-color:#FCA5A5;background:#FEF2F2{% endif %}">
-      <i class="fas fa-tag" style="color:#EA580C"></i>
+      <i class="fas fa-tag" style="color:#f2541b"></i>
       Offers
       {% if pending_offers_count %}<span class="sa-badge">{{ pending_offers_count }} pending</span>{% endif %}
     </a>
@@ -427,19 +427,19 @@
 <div class="sa-section">
   <div class="sa-section-head">
     <h3 class="sa-section-title">
-      <div class="sa-section-icon" style="background:#EEF2FF;color:#4F46E5"><i class="fas fa-people-roof"></i></div>
+      <div class="sa-section-icon" style="background:#fff1e5;color:#192338"><i class="fas fa-people-roof"></i></div>
       Community & Content
     </h3>
     {% if community_pending_count %}<span style="background:#FEF3C7;color:#92400E;font-size:11px;font-weight:800;padding:3px 10px;border-radius:20px">{{ community_pending_count }} pending</span>{% endif %}
   </div>
   <div class="sa-action-grid">
-    <a href="/portal/admin/communities/" class="sa-action" style="{% if community_pending_count %}border-color:#FCD34D;background:#FFFBEB{% else %}border-color:#C7D2FE;background:#EEF2FF{% endif %}">
-      <i class="fas fa-people-roof" style="color:{% if community_pending_count %}#D97706{% else %}#4F46E5{% endif %}"></i>
+    <a href="/portal/admin/communities/" class="sa-action" style="{% if community_pending_count %}border-color:#FCD34D;background:#FFFBEB{% else %}border-color:#C7D2FE;background:#fff1e5{% endif %}">
+      <i class="fas fa-people-roof" style="color:{% if community_pending_count %}#D97706{% else %}#192338{% endif %}"></i>
       Communities
       {% if community_pending_count %}<span class="sa-badge warn">{{ community_pending_count }} pending</span>{% endif %}
     </a>
-    <a href="/campus/admin/dashboard/" class="sa-action" style="border-color:#C7D2FE;background:#EEF2FF">
-      <i class="fas fa-graduation-cap" style="color:#4F46E5"></i>
+    <a href="/campus/admin/dashboard/" class="sa-action" style="border-color:#C7D2FE;background:#fff1e5">
+      <i class="fas fa-graduation-cap" style="color:#192338"></i>
       Campus Admin
     </a>
     <a href="/community/school-corner/admin/list/" class="sa-action" style="border-color:#BBF7D0;background:#F0FDF4">
@@ -447,7 +447,7 @@
       Schools
     </a>
     <a href="/super-admin/flicks/" class="sa-action">
-      <i class="fas fa-bolt" style="color:#7C3AED"></i>
+      <i class="fas fa-bolt" style="color:#192338"></i>
       Flick Management
     </a>
     <a href="/super-admin/notifications/" class="sa-action">
@@ -455,11 +455,11 @@
       Notifications
     </a>
     <a href="/super-admin/states/" class="sa-action">
-      <i class="fas fa-flag" style="color:#2563EB"></i>
+      <i class="fas fa-flag" style="color:#192338"></i>
       Manage States
     </a>
     <a href="/super-admin/pincodes/" class="sa-action">
-      <i class="fas fa-map-pin" style="color:#64748B"></i>
+      <i class="fas fa-map-pin" style="color:#192338"></i>
       PIN Codes
     </a>
   </div>
@@ -484,12 +484,12 @@
           <tr>
             <td>
               <div style="font-weight:800;color:#0F172A;font-size:13px">{{ c.name }}</div>
-              <div style="font-size:11px;color:#64748B">{{ c.purpose|truncatechars:50 }}</div>
+              <div style="font-size:11px;color:#192338">{{ c.purpose|truncatechars:50 }}</div>
             </td>
-            <td><span style="font-family:monospace;font-size:12px;font-weight:700;color:#1D4ED8;background:#EFF6FF;padding:2px 8px;border-radius:6px">{{ c.page_id }}</span></td>
+            <td><span style="font-family:monospace;font-size:12px;font-weight:700;color:#192338;background:#fff1e5;padding:2px 8px;border-radius:6px">{{ c.page_id }}</span></td>
             <td style="font-size:12px">{% if c.created_by %}{{ c.created_by.get_full_name|default:c.created_by.username }}{% else %}—{% endif %}</td>
-            <td style="font-size:12px;color:#64748B">{{ c.category.name|default:"—" }}</td>
-            <td style="font-size:12px;color:#64748B">{{ c.location }}, {{ c.pincode }}</td>
+            <td style="font-size:12px;color:#192338">{{ c.category.name|default:"—" }}</td>
+            <td style="font-size:12px;color:#192338">{{ c.location }}, {{ c.pincode }}</td>
             <td>
               <div style="display:flex;gap:6px;flex-wrap:wrap">
                 <a href="/portal/c/{{ c.page_id }}/" target="_blank" class="ap-btn ap-btn-gray" style="font-size:11px">View</a>
@@ -512,7 +512,7 @@
 <div class="sa-section">
   <div class="sa-section-head">
     <h3 class="sa-section-title">
-      <div class="sa-section-icon" style="background:#F5F3FF;color:#7C3AED"><i class="fas fa-gift"></i></div>
+      <div class="sa-section-icon" style="background:#fff1e5;color:#192338"><i class="fas fa-gift"></i></div>
       Gift Vouchers
     </h3>
     <div style="display:flex;gap:6px;align-items:center">
@@ -527,16 +527,16 @@
 
   <!-- Voucher stats row -->
   <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;padding:14px 16px;border-bottom:1.5px solid #F1F5F9">
-    <a href="/vouchers/admin-panel/" style="text-decoration:none;background:#F5F3FF;border:1.5px solid #DDD6FE;border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:3px">
-      <span style="font-size:20px;font-weight:900;color:#7C3AED;font-variant-numeric:tabular-nums">{{ voucher_total_biz }}</span>
+    <a href="/vouchers/admin-panel/" style="text-decoration:none;background:#fff1e5;border:1.5px solid #DDD6FE;border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:3px">
+      <span style="font-size:20px;font-weight:900;color:#192338;font-variant-numeric:tabular-nums">{{ voucher_total_biz }}</span>
       <span style="font-size:11px;color:#6B7280;font-weight:600">Active Businesses</span>
     </a>
-    <a href="/vouchers/admin-panel/" style="text-decoration:none;background:{% if voucher_biz_pending %}#FFFBEB{% else %}#F5F3FF{% endif %};border:1.5px solid {% if voucher_biz_pending %}#FCD34D{% else %}#DDD6FE{% endif %};border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:3px">
-      <span style="font-size:20px;font-weight:900;color:{% if voucher_biz_pending %}#D97706{% else %}#7C3AED{% endif %};font-variant-numeric:tabular-nums">{{ voucher_biz_pending }}</span>
+    <a href="/vouchers/admin-panel/" style="text-decoration:none;background:{% if voucher_biz_pending %}#FFFBEB{% else %}#fff1e5{% endif %};border:1.5px solid {% if voucher_biz_pending %}#FCD34D{% else %}#DDD6FE{% endif %};border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:3px">
+      <span style="font-size:20px;font-weight:900;color:{% if voucher_biz_pending %}#D97706{% else %}#192338{% endif %};font-variant-numeric:tabular-nums">{{ voucher_biz_pending }}</span>
       <span style="font-size:11px;color:#6B7280;font-weight:600">Biz Approvals</span>
     </a>
-    <a href="/vouchers/admin-panel/" style="text-decoration:none;background:{% if voucher_slot_pending %}#FFFBEB{% else %}#F5F3FF{% endif %};border:1.5px solid {% if voucher_slot_pending %}#FCD34D{% else %}#DDD6FE{% endif %};border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:3px">
-      <span style="font-size:20px;font-weight:900;color:{% if voucher_slot_pending %}#D97706{% else %}#7C3AED{% endif %};font-variant-numeric:tabular-nums">{{ voucher_slot_pending }}</span>
+    <a href="/vouchers/admin-panel/" style="text-decoration:none;background:{% if voucher_slot_pending %}#FFFBEB{% else %}#fff1e5{% endif %};border:1.5px solid {% if voucher_slot_pending %}#FCD34D{% else %}#DDD6FE{% endif %};border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:3px">
+      <span style="font-size:20px;font-weight:900;color:{% if voucher_slot_pending %}#D97706{% else %}#192338{% endif %};font-variant-numeric:tabular-nums">{{ voucher_slot_pending }}</span>
       <span style="font-size:11px;color:#6B7280;font-weight:600">Slot Requests</span>
     </a>
     <a href="/vouchers/marketplace/" style="text-decoration:none;background:#F0FDF4;border:1.5px solid #BBF7D0;border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:3px">
@@ -550,12 +550,12 @@
   </div>
 
   <div class="sa-action-grid">
-    <a href="/vouchers/admin-panel/" class="sa-action" style="{% if voucher_biz_pending or voucher_slot_pending %}border-color:#C4B5FD;background:#F5F3FF{% endif %}">
-      <i class="fas fa-gift" style="color:#7C3AED"></i>
+    <a href="/vouchers/admin-panel/" class="sa-action" style="{% if voucher_biz_pending or voucher_slot_pending %}border-color:#C4B5FD;background:#fff1e5{% endif %}">
+      <i class="fas fa-gift" style="color:#192338"></i>
       Voucher Admin
     </a>
     <a href="/vouchers/marketplace/" class="sa-action">
-      <i class="fas fa-store" style="color:#7C3AED"></i>
+      <i class="fas fa-store" style="color:#192338"></i>
       Marketplace
     </a>
   </div>
@@ -626,7 +626,7 @@
 <div class="sa-section">
   <div class="sa-section-head">
     <h3 class="sa-section-title">
-      <div class="sa-section-icon" style="background:#EFF6FF;color:#2563EB"><i class="fas fa-map"></i></div>
+      <div class="sa-section-icon" style="background:#fff1e5;color:#192338"><i class="fas fa-map"></i></div>
       Geography & Configuration
     </h3>
     <a href="/super-admin/states/" class="ap-btn ap-btn-primary" style="font-size:12px"><i class="fas fa-plus"></i> Add State</a>
@@ -643,7 +643,7 @@
           {% for s in state_list %}
           <tr>
             <td><strong>{{ s.name }}</strong></td>
-            <td><code style="background:#F1F5F9;padding:2px 8px;border-radius:6px;font-size:11px;color:#475569">{{ s.code }}</code></td>
+            <td><code style="background:#F1F5F9;padding:2px 8px;border-radius:6px;font-size:11px;color:#192338">{{ s.code }}</code></td>
             <td style="font-variant-numeric:tabular-nums">{{ s.d_count }}</td>
             <td><span class="status-pill {% if s.is_active %}pill-active{% else %}pill-inactive{% endif %}">{{ s.is_active|yesno:"Active,Inactive" }}</span></td>
             <td><a href="/super-admin/states/{{ s.pk }}/districts/" class="ap-btn ap-btn-gray" style="font-size:11px">Districts</a></td>
@@ -652,7 +652,7 @@
         </tbody>
       </table>
       {% else %}
-      <div class="ap-empty"><i class="fas fa-flag"></i><p>No states yet. <a href="/super-admin/states/" style="color:#4F46E5">Add one</a>.</p></div>
+      <div class="ap-empty"><i class="fas fa-flag"></i><p>No states yet. <a href="/super-admin/states/" style="color:#192338">Add one</a>.</p></div>
       {% endif %}
     </div>
 
@@ -660,17 +660,17 @@
     <div>
       <div style="font-size:11px;font-weight:800;color:#94A3B8;text-transform:uppercase;letter-spacing:.8px;margin-bottom:10px">Config Links</div>
       <div style="display:flex;flex-direction:column;gap:8px">
-        <a href="/super-admin/analytics/" style="display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:10px;border:1.5px solid #E2E8F0;text-decoration:none;color:#0F172A;font-size:13px;font-weight:700;transition:.15s" onmouseover="this.style.borderColor='#4F46E5'" onmouseout="this.style.borderColor='#E2E8F0'">
+        <a href="/super-admin/analytics/" style="display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:10px;border:1.5px solid #E2E8F0;text-decoration:none;color:#0F172A;font-size:13px;font-weight:700;transition:.15s" onmouseover="this.style.borderColor='#192338'" onmouseout="this.style.borderColor='#E2E8F0'">
           <i class="fas fa-chart-bar" style="color:#F59E0B;width:18px;text-align:center"></i> Analytics
         </a>
-        <a href="/super-admin/pincodes/" style="display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:10px;border:1.5px solid #E2E8F0;text-decoration:none;color:#0F172A;font-size:13px;font-weight:700;transition:.15s" onmouseover="this.style.borderColor='#4F46E5'" onmouseout="this.style.borderColor='#E2E8F0'">
-          <i class="fas fa-map-pin" style="color:#64748B;width:18px;text-align:center"></i> PIN Codes
+        <a href="/super-admin/pincodes/" style="display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:10px;border:1.5px solid #E2E8F0;text-decoration:none;color:#0F172A;font-size:13px;font-weight:700;transition:.15s" onmouseover="this.style.borderColor='#192338'" onmouseout="this.style.borderColor='#E2E8F0'">
+          <i class="fas fa-map-pin" style="color:#192338;width:18px;text-align:center"></i> PIN Codes
         </a>
-        <a href="/health/admin/" style="display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:10px;border:1.5px solid #E2E8F0;text-decoration:none;color:#0F172A;font-size:13px;font-weight:700;transition:.15s" onmouseover="this.style.borderColor='#4F46E5'" onmouseout="this.style.borderColor='#E2E8F0'">
+        <a href="/health/admin/" style="display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:10px;border:1.5px solid #E2E8F0;text-decoration:none;color:#0F172A;font-size:13px;font-weight:700;transition:.15s" onmouseover="this.style.borderColor='#192338'" onmouseout="this.style.borderColor='#E2E8F0'">
           <i class="fas fa-heartbeat" style="color:#EF4444;width:18px;text-align:center"></i> Health Guide
         </a>
-        <a href="/admin/" style="display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:10px;border:1.5px solid #E2E8F0;text-decoration:none;color:#0F172A;font-size:13px;font-weight:700;transition:.15s" onmouseover="this.style.borderColor='#4F46E5'" onmouseout="this.style.borderColor='#E2E8F0'">
-          <i class="fas fa-cog" style="color:#64748B;width:18px;text-align:center"></i> Django Admin
+        <a href="/admin/" style="display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:10px;border:1.5px solid #E2E8F0;text-decoration:none;color:#0F172A;font-size:13px;font-weight:700;transition:.15s" onmouseover="this.style.borderColor='#192338'" onmouseout="this.style.borderColor='#E2E8F0'">
+          <i class="fas fa-cog" style="color:#192338;width:18px;text-align:center"></i> Django Admin
         </a>
       </div>
     </div>
@@ -686,18 +686,18 @@
 <div class="sa-section">
   <div class="sa-section-head">
     <h3 class="sa-section-title">
-      <div class="sa-section-icon" style="background:#ede9fe;color:#7c3aed"><i class="fas fa-ticket-alt"></i></div>
+      <div class="sa-section-icon" style="background:#fff1e5;color:#192338"><i class="fas fa-ticket-alt"></i></div>
       OPC Point &amp; Gift Coupon System
     </h3>
-    <a href="/coupons/admin/" style="background:#ede9fe;color:#4f46e5;font-size:12px;font-weight:700;padding:5px 12px;border-radius:8px;text-decoration:none">Open Admin →</a>
+    <a href="/coupons/admin/" style="background:#fff1e5;color:#192338;font-size:12px;font-weight:700;padding:5px 12px;border-radius:8px;text-decoration:none">Open Admin →</a>
   </div>
   <div class="sa-action-grid">
     <a href="/coupons/admin/" class="sa-action">
-      <i class="fas fa-tachometer-alt" style="color:#4f46e5"></i>
+      <i class="fas fa-tachometer-alt" style="color:#192338"></i>
       Coupon Dashboard
     </a>
     <a href="/coupons/admin/salesmen/" class="sa-action">
-      <i class="fas fa-user-tie" style="color:#7c3aed"></i>
+      <i class="fas fa-user-tie" style="color:#192338"></i>
       Salesmen
     </a>
     <a href="/coupons/admin/salesmen/create/" class="sa-action">
@@ -709,11 +709,11 @@
       All Shops
     </a>
     <a href="/coupons/admin/coupons/" class="sa-action">
-      <i class="fas fa-ticket-alt" style="color:#4f46e5"></i>
+      <i class="fas fa-ticket-alt" style="color:#192338"></i>
       Coupons
     </a>
     <a href="/coupons/admin/coupon-audit/" class="sa-action">
-      <i class="fas fa-search" style="color:#0ea5e9"></i>
+      <i class="fas fa-search" style="color:#192338"></i>
       Coupon Audit
     </a>
     <a href="/coupons/admin/rewards/" class="sa-action">
@@ -726,7 +726,7 @@
       Spin Wheel
     </a>
     <a href="/coupons/admin/customers/" class="sa-action">
-      <i class="fas fa-wallet" style="color:#7c3aed"></i>
+      <i class="fas fa-wallet" style="color:#192338"></i>
       Points Wallets
     </a>
     <a href="/coupons/admin/redemptions/" class="sa-action">

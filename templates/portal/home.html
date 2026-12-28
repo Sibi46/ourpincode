@@ -8,7 +8,7 @@
 .portal-hero img{width:100%;height:420px;object-fit:cover;object-position:center;display:block}
 .portal-hero-overlay{position:absolute;inset:0;background:linear-gradient(to right,rgba(5,5,20,0.88) 40%,rgba(5,5,20,0.15) 100%)}
 .portal-hero-content{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:40px 48px}
-.portal-hero-label{font-size:10px;font-weight:800;letter-spacing:.14em;color:#f97316;text-transform:uppercase;margin-bottom:10px}
+.portal-hero-label{font-size:10px;font-weight:800;letter-spacing:.14em;color:#f2541b;text-transform:uppercase;margin-bottom:10px}
 .portal-hero-title{font-size:clamp(24px,4.5vw,42px);font-weight:900;color:#fff;line-height:1.2;margin:0 0 12px;max-width:420px}
 .portal-hero-desc{font-size:14px;color:rgba(255,255,255,.85);line-height:1.7;margin:0 0 24px;max-width:380px}
 .portal-hero-btns{display:flex;gap:12px;flex-wrap:wrap}
@@ -30,7 +30,7 @@
   <div class="portal-hero-overlay"></div>
   <div class="portal-hero-content">
     <div class="portal-hero-label">🏘️ {% if pincode %}Communities Near You{% else %}All Communities{% endif %}</div>
-    <h1 class="portal-hero-title">Don't just post.<br><span style="color:#f97316">Participate.</span></h1>
+    <h1 class="portal-hero-title">Don't just post.<br><span style="color:#f2541b">Participate.</span></h1>
     <p class="portal-hero-desc portal-hero-desc-hide">Join communities around your Pincode. Support causes, attend events & create real-world impact.</p>
     <div class="portal-hero-btns">
       <a href="/portal/create/" class="pbtn pbtn-orange" style="font-size:13px;padding:12px 26px"><i class="fas fa-plus"></i> Create Community</a>
@@ -73,7 +73,7 @@
   <!-- COMMUNITIES GRID -->
   <div class="psec-header">
     <div class="psec-title">{% if pincode %}Communities Near You{% else %}All Communities{% endif %}</div>
-    <a href="/portal/communities/" style="font-size:12px;color:#1d4ed8;font-weight:700">View all →</a>
+    <a href="/portal/communities/" style="font-size:12px;color:#192338;font-weight:700">View all →</a>
   </div>
 
   {% if communities %}
@@ -86,7 +86,7 @@
         {% endif %}
         <div class="comm-card-cover-overlay"></div>
         {% if c.logo %}<img src="{{ c.logo.url }}" alt="{{ c.name }}" class="comm-card-logo">
-        {% else %}<div class="comm-card-logo-wrap" style="background:{{ c.name|length|divisibleby:5|yesno:'linear-gradient(135deg,#6366f1,#8b5cf6),linear-gradient(135deg,#0ea5e9,#6366f1)' }}"><span class="logo-initials">{{ c.name|slice:":2"|upper }}</span><span class="logo-dot"></span></div>{% endif %}
+        {% else %}<div class="comm-card-logo-wrap" style="background:{{ c.name|length|divisibleby:5|yesno:'linear-gradient(135deg,#192338,#192338),linear-gradient(135deg,#192338,#192338)' }}"><span class="logo-initials">{{ c.name|slice:":2"|upper }}</span><span class="logo-dot"></span></div>{% endif %}
         {% if c.category %}<span class="comm-card-cat-badge">{{ c.category.icon }} {{ c.category.name }}</span>{% endif %}
       </div>
       <div class="comm-card-body">
@@ -94,8 +94,8 @@
         <div class="comm-card-name">{{ c.name }}</div>
         <div class="comm-card-purpose">{{ c.purpose }}</div>
         <div class="comm-card-meta">
-          <span><i class="fas fa-users" style="color:#1d4ed8"></i> {{ c.member_count }}</span>
-          <span><i class="fas fa-map-marker-alt" style="color:#f97316"></i> {{ c.pincode }}</span>
+          <span><i class="fas fa-users" style="color:#192338"></i> {{ c.member_count }}</span>
+          <span><i class="fas fa-map-marker-alt" style="color:#f2541b"></i> {{ c.pincode }}</span>
           {% if c.is_verified %}<span class="pbadge pbadge-green">✓</span>{% endif %}
         </div>
       </div>
@@ -113,12 +113,12 @@
 
   <!-- UPCOMING EVENTS -->
   <div style="margin-top:8px">
-    <div class="psec-header"><div class="psec-title">📅 Upcoming Events</div><a href="/portal/events/" style="font-size:12px;color:#1d4ed8;font-weight:700">All events →</a></div>
+    <div class="psec-header"><div class="psec-title">📅 Upcoming Events</div><a href="/portal/events/" style="font-size:12px;color:#192338;font-weight:700">All events →</a></div>
     {% for event in upcoming_events %}
     <a href="/portal/event/{{ event.pk }}/" class="pcard" style="display:block;margin-bottom:10px">
       <div class="pcard-body" style="padding:12px 14px">
         <div style="font-size:13px;font-weight:800;color:#0f172a;margin-bottom:2px">{{ event.name }}</div>
-        <div style="font-size:11px;color:#64748b">{{ event.community.name }} · {{ event.date|date:"d M Y" }} {{ event.time|time:"g:i A" }}</div>
+        <div style="font-size:11px;color:#192338">{{ event.community.name }} · {{ event.date|date:"d M Y" }} {{ event.time|time:"g:i A" }}</div>
         <div style="font-size:11px;color:#94a3b8;margin-top:2px"><i class="fas fa-map-marker-alt"></i> {{ event.location }}</div>
       </div>
     </a>

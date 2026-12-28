@@ -8,7 +8,7 @@
       <h1 style="font-size:20px;font-weight:900;color:#111;margin:0 0 4px"><i class="fas fa-flag" style="color:#ef4444"></i> Flick Reports</h1>
       <p style="font-size:13px;color:#888;margin:0">{{ pending_count }} pending report{{ pending_count|pluralize }}</p>
     </div>
-    <a href="/super-admin/flicks/" style="font-size:13px;color:#0a66c2;font-weight:700"><i class="fas fa-arrow-left"></i> Back to Flicks</a>
+    <a href="/super-admin/flicks/" style="font-size:13px;color:#192338;font-weight:700"><i class="fas fa-arrow-left"></i> Back to Flicks</a>
   </div>
 
   <!-- Filter tabs -->
@@ -19,7 +19,7 @@
       Pending
     </a>
     <a href="?status=reviewed" style="padding:7px 16px;border-radius:20px;font-size:13px;font-weight:700;text-decoration:none;
-      {% if status_filter == 'reviewed' %}background:#0a66c2;color:#fff{% else %}background:#f3f4f6;color:#444{% endif %}">
+      {% if status_filter == 'reviewed' %}background:#192338;color:#fff{% else %}background:#f3f4f6;color:#444{% endif %}">
       Reviewed
     </a>
     <a href="?status=dismissed" style="padding:7px 16px;border-radius:20px;font-size:13px;font-weight:700;text-decoration:none;
@@ -36,7 +36,7 @@
   <div style="display:flex;flex-direction:column;gap:14px">
     {% for report in reports %}
     <div style="background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.06);
-      border-left:4px solid {% if report.status == 'pending' %}#ef4444{% elif report.status == 'reviewed' %}#0a66c2{% else %}#9ca3af{% endif %}">
+      border-left:4px solid {% if report.status == 'pending' %}#ef4444{% elif report.status == 'reviewed' %}#192338{% else %}#9ca3af{% endif %}">
 
       <div style="display:flex;align-items:stretch;gap:0">
 
@@ -56,7 +56,7 @@
           <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px">
             <span style="font-size:12px;font-weight:800;padding:3px 10px;border-radius:20px;
               {% if report.status == 'pending' %}background:#fee2e2;color:#991b1b
-              {% elif report.status == 'reviewed' %}background:#dbeafe;color:#1e40af
+              {% elif report.status == 'reviewed' %}background:#dbeafe;color:#192338
               {% else %}background:#f3f4f6;color:#6b7280{% endif %}">
               {{ report.get_status_display }}
             </span>
@@ -66,14 +66,14 @@
           </div>
 
           <div style="font-size:13px;font-weight:700;color:#111;margin-bottom:2px">
-            Flick by: <span style="color:#0a66c2">{{ report.flick.user.get_full_name|default:report.flick.user.phone }}</span>
+            Flick by: <span style="color:#192338">{{ report.flick.user.get_full_name|default:report.flick.user.phone }}</span>
             {% if report.flick.title %} — "{{ report.flick.title }}"{% endif %}
           </div>
           <div style="font-size:12px;color:#666;margin-bottom:4px">
             Reported by: <strong>{{ report.user.get_full_name|default:report.user.phone }}</strong> · {{ report.created_at|date:"d M Y, h:i A" }}
           </div>
           {% if report.note %}
-          <div style="font-size:12px;color:#374151;background:#f9fafb;border-radius:8px;padding:6px 10px;margin-top:4px;border-left:3px solid #ef4444">
+          <div style="font-size:12px;color:#192338;background:#f9fafb;border-radius:8px;padding:6px 10px;margin-top:4px;border-left:3px solid #ef4444">
             "{{ report.note }}"
           </div>
           {% endif %}
@@ -97,7 +97,7 @@
           <input type="hidden" name="report_id" value="{{ report.pk }}">
           <input type="hidden" name="action" value="reviewed">
           <button type="submit"
-            style="padding:7px 16px;background:#0a66c2;color:#fff;border:none;border-radius:20px;font-size:12px;font-weight:700;cursor:pointer">
+            style="padding:7px 16px;background:#192338;color:#fff;border:none;border-radius:20px;font-size:12px;font-weight:700;cursor:pointer">
             <i class="fas fa-check"></i> Mark Reviewed
           </button>
         </form>

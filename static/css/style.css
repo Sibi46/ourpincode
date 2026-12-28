@@ -8,8 +8,8 @@
 }
 
 :root {
-    --primary: #0a66c2;
-    --primary-dark: #004182;
+    --primary: #192338;
+    --primary-dark: #192338;
     --secondary: #f3a000;
     --white: #ffffff;
     --light-bg: #f3f2ee;
@@ -17,8 +17,8 @@
     --text-dark: #191919;
     --text-mid: #555555;
     --text-light: #888888;
-    --blue-collar: #e65c00;
-    --white-collar: #0a66c2;
+    --blue-collar: #f2541b;
+    --white-collar: #192338;
     --border: #e0e0e0;
     --shadow: 0 2px 14px rgba(17,24,39,0.08);
     --shadow-lg: 0 8px 28px rgba(17,24,39,0.12);
@@ -224,7 +224,7 @@ input[type="number"], input[type="url"], input[type="date"], textarea, select {
 
 /* ===== HERO ===== */
 .hero {
-    background: linear-gradient(135deg, #0a66c2 0%, #004182 60%, #002855 100%);
+    background: linear-gradient(135deg, #192338 0%, #192338 60%, #192338 100%);
     color: white;
     padding: 70px 20px;
     display: flex;
@@ -438,7 +438,7 @@ input[type="number"], input[type="url"], input[type="date"], textarea, select {
 
 .modal-type-card:hover {
     border-color: var(--primary);
-    background: #e8f0fe;
+    background: #fff1e5;
     transform: translateY(-3px);
     box-shadow: 0 6px 18px rgba(10,102,194,0.15);
 }
@@ -454,10 +454,10 @@ input[type="number"], input[type="url"], input[type="date"], textarea, select {
     font-size: 22px;
 }
 
-.modal-icon.blue   { background: #e8f0fe; color: #0a66c2; }
+.modal-icon.blue   { background: #fff1e5; color: #192338; }
 .modal-icon.green  { background: #e6f4ea; color: #2e7d32; }
-.modal-icon.orange { background: #fff3e0; color: #e65100; }
-.modal-icon.purple { background: #f3e5f5; color: #6a1b9a; }
+.modal-icon.orange { background: #fff3e0; color: #f2541b; }
+.modal-icon.purple { background: #f3e5f5; color: #192338; }
 .modal-icon.red    { background: #fce4ec; color: #c62828; }
 
 .modal-type-card h4 {
@@ -667,7 +667,7 @@ input[type="number"], input[type="url"], input[type="date"], textarea, select {
     width: 48px;
     height: 48px;
     border-radius: 10px;
-    background: #e8f0fe;
+    background: #fff1e5;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -690,7 +690,7 @@ input[type="number"], input[type="url"], input[type="date"], textarea, select {
 }
 
 .white-badge {
-    background: #e8f0fe;
+    background: #fff1e5;
     color: var(--primary);
 }
 

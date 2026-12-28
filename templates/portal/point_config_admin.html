@@ -28,14 +28,14 @@
             </td>
             <td style="padding:12px 16px;text-align:center">
               <input type="number" name="points_{{ cfg.pk }}" value="{{ cfg.points }}" min="0" max="9999"
-                style="width:80px;padding:7px 10px;border:1.5px solid #e5e7eb;border-radius:8px;font-size:14px;font-weight:800;text-align:center;color:#4f46e5">
+                style="width:80px;padding:7px 10px;border:1.5px solid #e5e7eb;border-radius:8px;font-size:14px;font-weight:800;text-align:center;color:#192338">
             </td>
           </tr>
           {% endfor %}
         </tbody>
       </table>
       <div style="padding:16px;border-top:1px solid #f1f5f9;display:flex;gap:10px;justify-content:flex-end">
-        <a href="{% url 'community_leaderboard' slug=community.slug %}" style="background:#f1f5f9;color:#374151;padding:10px 18px;border-radius:10px;font-size:13px;font-weight:700;text-decoration:none">← Back</a>
+        <a href="{% url 'community_leaderboard' slug=community.slug %}" style="background:#f1f5f9;color:#192338;padding:10px 18px;border-radius:10px;font-size:13px;font-weight:700;text-decoration:none">← Back</a>
         <button type="submit" style="background:#059669;color:#fff;border:none;padding:10px 22px;border-radius:10px;font-size:13px;font-weight:800;cursor:pointer">Save Changes</button>
       </div>
     </form>

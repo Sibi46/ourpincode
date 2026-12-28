@@ -5,13 +5,13 @@
 nav.navbar{display:none!important}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:#F0F2FF;font-family:'Inter',system-ui,sans-serif;min-height:100vh}
-:root{--blue:#1d4ed8;--purple:#7c3aed;--grad:linear-gradient(135deg,#1d4ed8,#7c3aed)}
+:root{--blue:#192338;--purple:#192338;--grad:linear-gradient(135deg,#192338,#192338)}
 
 /* ── TOP BAR ── */
 .fw-topbar{background:#fff;border-bottom:1px solid #E0E7FF;padding:0 16px;height:52px;display:flex;align-items:center;gap:10px}
-.fw-back{width:34px;height:34px;border-radius:10px;background:#F1F5F9;display:flex;align-items:center;justify-content:center;color:#374151;text-decoration:none;font-size:17px;flex-shrink:0}
+.fw-back{width:34px;height:34px;border-radius:10px;background:#F1F5F9;display:flex;align-items:center;justify-content:center;color:#192338;text-decoration:none;font-size:17px;flex-shrink:0}
 .fw-topbar-title{font-size:16px;font-weight:800;color:#0F172A;flex:1}
-.fw-topbar-step{font-size:12px;font-weight:700;color:#7C3AED;background:#F3E8FF;padding:4px 10px;border-radius:12px}
+.fw-topbar-step{font-size:12px;font-weight:700;color:#192338;background:#fff1e5;padding:4px 10px;border-radius:12px}
 
 /* ── STEP FLOW BAR ── */
 .fw-flow{background:#fff;border-bottom:1px solid #E0E7FF;padding:14px 0 12px;overflow-x:auto;scrollbar-width:none}
@@ -23,7 +23,7 @@ body{background:#F0F2FF;font-family:'Inter',system-ui,sans-serif;min-height:100v
 .fw-step-circle.active{background:var(--grad);border-color:transparent;box-shadow:0 0 0 4px rgba(99,102,241,.2)}
 .fw-step-label{font-size:9px;font-weight:700;color:#94A3B8;white-space:nowrap;letter-spacing:.02em}
 .fw-step-label.active{color:var(--blue)}
-.fw-step-label.done{color:#64748B}
+.fw-step-label.done{color:#192338}
 .fw-connector{width:28px;height:2px;background:#E2E8F0;margin-top:18px;flex-shrink:0;transition:all .3s}
 .fw-connector.done{background:var(--blue)}
 
@@ -40,16 +40,16 @@ body{background:#F0F2FF;font-family:'Inter',system-ui,sans-serif;min-height:100v
 
 /* ── FORM ── */
 .fg{margin-bottom:16px}
-.fl{display:block;font-size:11px;font-weight:800;color:#374151;margin-bottom:6px;text-transform:uppercase;letter-spacing:.05em}
+.fl{display:block;font-size:11px;font-weight:800;color:#192338;margin-bottom:6px;text-transform:uppercase;letter-spacing:.05em}
 .fi{width:100%;padding:11px 14px;border:1.5px solid #E2E8F0;border-radius:12px;font-size:14px;outline:none;background:#F8FAFC;transition:.2s;font-family:inherit}
 .fi:focus{border-color:var(--blue);background:#fff;box-shadow:0 0 0 3px rgba(29,78,216,.1)}
 
 /* ── GENDER PICK ── */
 .fw-pick-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:4px}
 .fw-pick{border:2px solid #E2E8F0;border-radius:16px;padding:20px 12px;text-align:center;cursor:pointer;transition:.2s;background:#F8FAFC;position:relative}
-.fw-pick:hover{border-color:#A5B4FC;background:#EEF2FF}
+.fw-pick:hover{border-color:#A5B4FC;background:#fff1e5}
 .fw-pick input{position:absolute;opacity:0;pointer-events:none}
-.fw-pick.selected{border-color:var(--blue);background:#EFF6FF}
+.fw-pick.selected{border-color:var(--blue);background:#fff1e5}
 .fw-pick-icon{font-size:2.4rem;display:block;margin-bottom:8px}
 .fw-pick-name{font-size:14px;font-weight:800;color:#0F172A}
 
@@ -57,21 +57,21 @@ body{background:#F0F2FF;font-family:'Inter',system-ui,sans-serif;min-height:100v
 .fbtn{display:block;width:100%;padding:14px;border:none;border-radius:14px;font-size:15px;font-weight:800;cursor:pointer;text-align:center;text-decoration:none;transition:.2s;font-family:inherit}
 .fbtn-primary{background:var(--grad);color:#fff;box-shadow:0 4px 14px rgba(79,70,229,.3)}
 .fbtn-primary:active{transform:scale(.98)}
-.fbtn-outline{background:#fff;border:1.5px solid #E2E8F0;color:#64748B;width:auto;padding:11px 18px;display:inline-block}
+.fbtn-outline{background:#fff;border:1.5px solid #E2E8F0;color:#192338;width:auto;padding:11px 18px;display:inline-block}
 .fw-btn-row{display:flex;gap:10px;margin-top:4px}
 
 /* ── REPEATER ── */
 .frep{background:#F8FAFC;border:1.5px solid #E5E7EB;border-radius:14px;padding:16px;margin-bottom:12px;position:relative}
 .frep-remove{position:absolute;top:12px;right:12px;background:#FEE2E2;border:none;border-radius:8px;width:28px;height:28px;cursor:pointer;font-size:13px;color:#DC2626;display:flex;align-items:center;justify-content:center;line-height:1}
-.fadd-btn{display:flex;align-items:center;gap:8px;background:#EFF6FF;border:1.5px dashed #93C5FD;border-radius:12px;padding:12px 16px;width:100%;cursor:pointer;font-size:13px;font-weight:700;color:var(--blue);margin-bottom:12px;font-family:inherit}
-.f18-sec{background:#EFF6FF;border:1.5px solid #BFDBFE;border-radius:10px;padding:12px;margin-top:10px}
+.fadd-btn{display:flex;align-items:center;gap:8px;background:#fff1e5;border:1.5px dashed #93C5FD;border-radius:12px;padding:12px 16px;width:100%;cursor:pointer;font-size:13px;font-weight:700;color:var(--blue);margin-bottom:12px;font-family:inherit}
+.f18-sec{background:#fff1e5;border:1.5px solid #BFDBFE;border-radius:10px;padding:12px;margin-top:10px}
 .f18-title{font-size:12px;font-weight:800;color:var(--blue);margin-bottom:8px}
 
 /* ── PHOTO BOX ── */
 .fphoto-row{display:flex;align-items:center;gap:14px;margin-bottom:18px}
 .fphoto-box{width:72px;height:72px;border-radius:14px;border:2px dashed #CBD5E1;display:flex;align-items:center;justify-content:center;cursor:pointer;overflow:hidden;background:#F8FAFC;flex-shrink:0}
 .fphoto-box img{width:100%;height:100%;object-fit:cover}
-.fphoto-hint{font-size:12px;color:#64748B;margin-top:3px}
+.fphoto-hint{font-size:12px;color:#192338;margin-top:3px}
 
 /* ── ERROR ── */
 .ferr{background:#FEF2F2;border:1px solid #FECACA;border-radius:10px;padding:10px 14px;margin-bottom:16px;font-size:13px;color:#B91C1C}
@@ -82,7 +82,7 @@ body{background:#F0F2FF;font-family:'Inter',system-ui,sans-serif;min-height:100v
 /* ── GP SECTION ── */
 .fgp-side{font-size:13px;font-weight:800;color:var(--blue);padding-bottom:8px;border-bottom:1.5px solid #E5E7EB;margin-bottom:12px}
 .fgp-box{background:#F8FAFC;border-radius:12px;padding:14px;margin-bottom:12px}
-.fgp-box-title{font-size:12px;font-weight:700;color:#374151;margin-bottom:10px}
+.fgp-box-title{font-size:12px;font-weight:700;color:#192338;margin-bottom:10px}
 </style>
 
 <!-- TOP BAR -->
@@ -261,7 +261,7 @@ body{background:#F0F2FF;font-family:'Inter',system-ui,sans-serif;min-height:100v
           <div class="fphoto-box" onclick="openCropper('father')" id="fatherPhotoBox" style="width:72px;height:72px;border-radius:50%;flex-shrink:0">
             {% if my_father and my_father.photo %}<img src="{{ my_father.photo.url }}" id="fatherPhotoPreview" style="width:100%;height:100%;object-fit:cover;border-radius:50%">{% else %}<span style="font-size:26px">📷</span>{% endif %}
           </div>
-          <div><div style="font-size:12px;font-weight:700;color:#374151;margin-bottom:2px">Father's Photo</div><div class="fphoto-hint">Tap to upload</div></div>
+          <div><div style="font-size:12px;font-weight:700;color:#192338;margin-bottom:2px">Father's Photo</div><div class="fphoto-hint">Tap to upload</div></div>
           <input type="file" id="fatherPhotoFile" accept="image/*" style="display:none" onchange="onMemberPhoto(this,'father')">
           <input type="hidden" name="father_photo_data" id="fatherPhotoData">
         </div>
@@ -276,12 +276,12 @@ body{background:#F0F2FF;font-family:'Inter',system-ui,sans-serif;min-height:100v
             <label style="flex:1;border:2px solid #E2E8F0;border-radius:12px;padding:10px;text-align:center;cursor:pointer;background:#F8FAFC;transition:.2s" id="fatherLivingBtn" onclick="setStatus('father','living')">
               <input type="radio" name="father_status" value="living" style="display:none" {% if not my_father or my_father.status == 'living' %}checked{% endif %}>
               <span style="font-size:20px;display:block">💚</span>
-              <span style="font-size:12px;font-weight:700;color:#374151">Living</span>
+              <span style="font-size:12px;font-weight:700;color:#192338">Living</span>
             </label>
             <label style="flex:1;border:2px solid #E2E8F0;border-radius:12px;padding:10px;text-align:center;cursor:pointer;background:#F8FAFC;transition:.2s" id="fatherPassedBtn" onclick="setStatus('father','passed')">
               <input type="radio" name="father_status" value="passed" style="display:none" {% if my_father and my_father.status == 'passed' %}checked{% endif %}>
               <span style="font-size:20px;display:block">🕊️</span>
-              <span style="font-size:12px;font-weight:700;color:#374151">Passed Away</span>
+              <span style="font-size:12px;font-weight:700;color:#192338">Passed Away</span>
             </label>
           </div>
         </div>
@@ -313,7 +313,7 @@ body{background:#F0F2FF;font-family:'Inter',system-ui,sans-serif;min-height:100v
           <div class="fphoto-box" onclick="openCropper('mother')" id="motherPhotoBox" style="width:72px;height:72px;border-radius:50%;flex-shrink:0">
             {% if my_mother and my_mother.photo %}<img src="{{ my_mother.photo.url }}" id="motherPhotoPreview" style="width:100%;height:100%;object-fit:cover;border-radius:50%">{% else %}<span style="font-size:26px">📷</span>{% endif %}
           </div>
-          <div><div style="font-size:12px;font-weight:700;color:#374151;margin-bottom:2px">Mother's Photo</div><div class="fphoto-hint">Tap to upload</div></div>
+          <div><div style="font-size:12px;font-weight:700;color:#192338;margin-bottom:2px">Mother's Photo</div><div class="fphoto-hint">Tap to upload</div></div>
           <input type="file" id="motherPhotoFile" accept="image/*" style="display:none" onchange="onMemberPhoto(this,'mother')">
           <input type="hidden" name="mother_photo_data" id="motherPhotoData">
         </div>
@@ -328,12 +328,12 @@ body{background:#F0F2FF;font-family:'Inter',system-ui,sans-serif;min-height:100v
             <label style="flex:1;border:2px solid #E2E8F0;border-radius:12px;padding:10px;text-align:center;cursor:pointer;background:#F8FAFC;transition:.2s" id="motherLivingBtn" onclick="setStatus('mother','living')">
               <input type="radio" name="mother_status" value="living" style="display:none" {% if not my_mother or my_mother.status == 'living' %}checked{% endif %}>
               <span style="font-size:20px;display:block">💚</span>
-              <span style="font-size:12px;font-weight:700;color:#374151">Living</span>
+              <span style="font-size:12px;font-weight:700;color:#192338">Living</span>
             </label>
             <label style="flex:1;border:2px solid #E2E8F0;border-radius:12px;padding:10px;text-align:center;cursor:pointer;background:#F8FAFC;transition:.2s" id="motherPassedBtn" onclick="setStatus('mother','passed')">
               <input type="radio" name="mother_status" value="passed" style="display:none" {% if my_mother and my_mother.status == 'passed' %}checked{% endif %}>
               <span style="font-size:20px;display:block">🕊️</span>
-              <span style="font-size:12px;font-weight:700;color:#374151">Passed Away</span>
+              <span style="font-size:12px;font-weight:700;color:#192338">Passed Away</span>
             </label>
           </div>
         </div>
@@ -365,7 +365,7 @@ body{background:#F0F2FF;font-family:'Inter',system-ui,sans-serif;min-height:100v
 <!-- ══ STEP 5: Partner ══ -->
 {% elif step == "5" %}
 <div class="fw-card">
-  <div class="fw-card-head" style="background:linear-gradient(135deg,#BE185D,#7C3AED)">
+  <div class="fw-card-head" style="background:linear-gradient(135deg,#BE185D,#192338)">
     <div class="fw-card-icon">💑</div>
     <div>
       <div class="fw-card-title">Partner's Details</div>
@@ -609,7 +609,7 @@ body{background:#F0F2FF;font-family:'Inter',system-ui,sans-serif;min-height:100v
       </div>
 
       {% if setup.marital_status == 'married' %}
-      <div class="fgp-side" style="color:#7C3AED;margin-top:8px">💑 Partner's Side</div>
+      <div class="fgp-side" style="color:#192338;margin-top:8px">💑 Partner's Side</div>
       <div class="fgp-box" style="background:#FAF5FF">
         <div class="fgp-box-title">👴 Grandfather</div>
         <div class="fg"><label class="fl">Name</label><input type="text" name="wgf_name" class="fi" placeholder="Grandfather's name" value="{% for gp in grandparents %}{% if gp.member_type == 'grandfather' and gp.side == 'wife' %}{{ gp.name }}{% endif %}{% endfor %}"></div>
@@ -732,7 +732,7 @@ function setStatus(who, val){
     lBtn.querySelector('input').checked=true;
     if(deathRow) deathRow.style.display='none';
   } else {
-    pBtn.style.borderColor='#9333EA'; pBtn.style.background='#FAF5FF';
+    pBtn.style.borderColor='#192338'; pBtn.style.background='#FAF5FF';
     lBtn.style.borderColor='#E2E8F0'; lBtn.style.background='#F8FAFC';
     pBtn.querySelector('input').checked=true;
     if(deathRow) deathRow.style.display='block';
@@ -786,8 +786,8 @@ function closeMemberCrop(){
     <div style="font-weight:800;font-size:15px;margin-bottom:12px;color:#0F172A">Adjust Photo</div>
     <div style="width:100%;max-height:300px;overflow:hidden;border-radius:10px"><img id="memberCropImg" style="max-width:100%"></div>
     <div style="display:flex;gap:10px;margin-top:14px">
-      <button type="button" onclick="closeMemberCrop()" style="flex:1;padding:11px;border-radius:10px;border:1.5px solid #E2E8F0;background:#fff;font-weight:700;color:#374151;cursor:pointer">Cancel</button>
-      <button type="button" onclick="memberCropDone()" style="flex:2;padding:11px;border-radius:10px;background:linear-gradient(135deg,#1d4ed8,#7c3aed);color:#fff;border:none;font-weight:800;cursor:pointer">Use Photo</button>
+      <button type="button" onclick="closeMemberCrop()" style="flex:1;padding:11px;border-radius:10px;border:1.5px solid #E2E8F0;background:#fff;font-weight:700;color:#192338;cursor:pointer">Cancel</button>
+      <button type="button" onclick="memberCropDone()" style="flex:2;padding:11px;border-radius:10px;background:linear-gradient(135deg,#192338,#192338);color:#fff;border:none;font-weight:800;cursor:pointer">Use Photo</button>
     </div>
   </div>
 </div>
@@ -804,7 +804,7 @@ function closeMemberCrop(){
 </style>
 <nav class="fs-botnav">
   <div class="fs-botnav-inner">
-    <a href="/community/family/" class="fs-bn active" style="color:#7c3aed"><i class="fas fa-user-plus"></i><span>Add Relative</span></a>
+    <a href="/community/family/" class="fs-bn active" style="color:#192338"><i class="fas fa-user-plus"></i><span>Add Relative</span></a>
     <a href="/advertise/" class="fs-bn">
       <span style="display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;background:#ef4444;color:#fff;font-size:7px;font-weight:900;letter-spacing:.2px;clip-path:polygon(50% 0%,54% 7%,61% 2%,63% 10%,71% 6%,71% 14%,79% 12%,77% 20%,86% 20%,82% 27%,91% 29%,85% 35%,93% 39%,86% 44%,93% 50%,86% 56%,93% 61%,85% 65%,91% 71%,82% 73%,86% 80%,77% 80%,79% 88%,71% 86%,71% 94%,63% 90%,61% 98%,54% 93%,50% 100%,46% 93%,39% 98%,37% 90%,29% 94%,29% 86%,21% 88%,23% 80%,14% 80%,18% 73%,9% 71%,15% 65%,7% 61%,14% 56%,7% 50%,14% 44%,7% 39%,15% 35%,9% 29%,18% 27%,14% 20%,23% 20%,21% 12%,29% 14%,29% 6%,37% 10%,39% 2%,46% 7%);box-shadow:0 2px 8px rgba(239,68,68,.4)">OFFER</span>
       <span>Offers</span>

@@ -12,13 +12,13 @@
       <div style="padding:16px">
         <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px">
           <div>
-            <div style="font-size:10px;font-weight:700;color:#6366F1;text-transform:uppercase;margin-bottom:4px">{{ opp.get_opp_type_display }}</div>
+            <div style="font-size:10px;font-weight:700;color:#192338;text-transform:uppercase;margin-bottom:4px">{{ opp.get_opp_type_display }}</div>
             <div style="font-size:15px;font-weight:800;color:#0F172A;margin-bottom:2px">{{ opp.title }}</div>
-            <div style="font-size:12px;color:#64748B;margin-bottom:8px">{{ opp.company.company_name }}</div>
+            <div style="font-size:12px;color:#192338;margin-bottom:8px">{{ opp.company.company_name }}</div>
             <div style="display:flex;flex-wrap:wrap;gap:6px">
-              {% if opp.location %}<span style="font-size:10px;font-weight:600;color:#64748B;background:#F1F5F9;padding:3px 8px;border-radius:6px">📍 {{ opp.location }}</span>{% endif %}
-              {% if opp.salary %}<span style="font-size:10px;font-weight:600;color:#64748B;background:#F1F5F9;padding:3px 8px;border-radius:6px">💰 {{ opp.salary }}</span>{% endif %}
-              <span style="font-size:10px;font-weight:600;color:#64748B;background:#F1F5F9;padding:3px 8px;border-radius:6px">{{ opp.openings }} opening{{ opp.openings|pluralize }}</span>
+              {% if opp.location %}<span style="font-size:10px;font-weight:600;color:#192338;background:#F1F5F9;padding:3px 8px;border-radius:6px">📍 {{ opp.location }}</span>{% endif %}
+              {% if opp.salary %}<span style="font-size:10px;font-weight:600;color:#192338;background:#F1F5F9;padding:3px 8px;border-radius:6px">💰 {{ opp.salary }}</span>{% endif %}
+              <span style="font-size:10px;font-weight:600;color:#192338;background:#F1F5F9;padding:3px 8px;border-radius:6px">{{ opp.openings }} opening{{ opp.openings|pluralize }}</span>
             </div>
           </div>
           {% if opp.apply_end %}<div style="font-size:10px;color:#EF4444;font-weight:700;text-align:right;white-space:nowrap">Apply by<br>{{ opp.apply_end|date:"d M" }}</div>{% endif %}

@@ -8,7 +8,7 @@
   <div class="cp-card" style="margin-bottom:14px">
     <div style="padding:18px">
       <div style="font-size:16px;font-weight:800;color:#0F172A;margin-bottom:2px">{{ application.opportunity.title }}</div>
-      <div style="font-size:12px;color:#64748B;margin-bottom:10px">{{ application.opportunity.company.company_name }}</div>
+      <div style="font-size:12px;color:#192338;margin-bottom:10px">{{ application.opportunity.company.company_name }}</div>
       <div style="display:flex;align-items:center;gap:10px">
         <span class="cp-badge {% if application.status == 'selected' %}cp-badge-selected{% elif application.status == 'rejected' %}cp-badge-rejected{% elif application.status == 'shortlisted' %}cp-badge-shortlisted{% elif application.status == 'interview' %}cp-badge-interview{% else %}cp-badge-applied{% endif %}" style="font-size:12px;padding:5px 14px">{{ application.get_status_display }}</span>
         <span style="font-size:11px;color:#94A3B8">Applied {{ application.applied_at|date:"d M Y" }}</span>
@@ -22,9 +22,9 @@
     <div class="cp-card-head"><div class="cp-card-title">Student</div></div>
     <div style="padding:16px">
       <div style="font-size:14px;font-weight:700;color:#0F172A">{{ application.student.user.get_full_name }}</div>
-      <div style="font-size:12px;color:#64748B;margin-top:2px">{{ application.student.course }} · {{ application.student.department.name }} · Year {{ application.student.year }}</div>
-      <div style="font-size:12px;color:#64748B;margin-top:2px">{{ application.student.institution.name }}</div>
-      {% if application.student.skills %}<div style="font-size:12px;color:#4F46E5;margin-top:8px;font-weight:600">Skills: {{ application.student.skills }}</div>{% endif %}
+      <div style="font-size:12px;color:#192338;margin-top:2px">{{ application.student.course }} · {{ application.student.department.name }} · Year {{ application.student.year }}</div>
+      <div style="font-size:12px;color:#192338;margin-top:2px">{{ application.student.institution.name }}</div>
+      {% if application.student.skills %}<div style="font-size:12px;color:#192338;margin-top:8px;font-weight:600">Skills: {{ application.student.skills }}</div>{% endif %}
     </div>
   </div>
   {% endif %}
@@ -33,7 +33,7 @@
   {% if application.company_note %}
   <div class="cp-card" style="margin-bottom:14px;border:1px solid #A5B4FC">
     <div style="padding:16px">
-      <div style="font-size:11px;font-weight:600;color:#6366F1;margin-bottom:6px">MESSAGE FROM COMPANY</div>
+      <div style="font-size:11px;font-weight:600;color:#192338;margin-bottom:6px">MESSAGE FROM COMPANY</div>
       <div style="font-size:13px;color:#0F172A;line-height:1.6">{{ application.company_note }}</div>
     </div>
   </div>
@@ -48,7 +48,7 @@
       <div style="margin-bottom:6px"><span style="font-size:11px;color:#94A3B8;font-weight:600">DATE & TIME</span><div style="font-size:14px;font-weight:700;color:#0F172A">{{ iv.scheduled_at|date:"d M Y, H:i" }}</div></div>
       <div style="margin-bottom:6px"><span style="font-size:11px;color:#94A3B8;font-weight:600">MODE</span><div style="font-size:13px;color:#0F172A">{{ iv.get_mode_display }}</div></div>
       {% if iv.location %}<div style="margin-bottom:6px"><span style="font-size:11px;color:#94A3B8;font-weight:600">LOCATION</span><div style="font-size:13px;color:#0F172A">{{ iv.location }}</div></div>{% endif %}
-      {% if iv.link %}<div><span style="font-size:11px;color:#94A3B8;font-weight:600">LINK</span><div><a href="{{ iv.link }}" style="font-size:13px;color:#4F46E5;font-weight:600">Join Interview</a></div></div>{% endif %}
+      {% if iv.link %}<div><span style="font-size:11px;color:#94A3B8;font-weight:600">LINK</span><div><a href="{{ iv.link }}" style="font-size:13px;color:#192338;font-weight:600">Join Interview</a></div></div>{% endif %}
     </div>
   </div>
   {% endwith %}
@@ -93,7 +93,7 @@
   <div class="cp-sec">Documents Submitted</div>
   <div class="cp-card" style="padding:16px;display:flex;flex-wrap:wrap;gap:8px">
     {% for doc in application.documents.all %}
-    <a href="{{ doc.file.url }}" target="_blank" style="font-size:12px;color:#4F46E5;background:#EEF2FF;padding:6px 12px;border-radius:8px;text-decoration:none">📎 {{ doc.document_name }}</a>
+    <a href="{{ doc.file.url }}" target="_blank" style="font-size:12px;color:#192338;background:#fff1e5;padding:6px 12px;border-radius:8px;text-decoration:none">📎 {{ doc.document_name }}</a>
     {% endfor %}
   </div>
   {% endif %}
@@ -104,7 +104,7 @@
   <div class="cp-card" style="padding:16px">
     {% for ans in application.answers.all %}
     <div style="margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid #F1F5F9;last-child:border-none">
-      <div style="font-size:12px;font-weight:700;color:#64748B">{{ ans.question.question }}</div>
+      <div style="font-size:12px;font-weight:700;color:#192338">{{ ans.question.question }}</div>
       <div style="font-size:14px;color:#0F172A;margin-top:3px;font-weight:600">{{ ans.answer }}</div>
     </div>
     {% endfor %}

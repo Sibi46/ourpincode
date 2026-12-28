@@ -9,25 +9,25 @@
   .sa-head a{color:#6b7280;text-decoration:none;font-size:13px}
   .sa-head h2{font-size:20px;font-weight:900;color:#111;margin:0}
   .sa-card{background:#fff;border-radius:16px;padding:20px;box-shadow:0 1px 6px rgba(0,0,0,.07);margin-bottom:20px}
-  .sa-card h3{font-size:14px;font-weight:800;color:#374151;margin:0 0 14px;display:flex;align-items:center;gap:7px}
+  .sa-card h3{font-size:14px;font-weight:800;color:#192338;margin:0 0 14px;display:flex;align-items:center;gap:7px}
   .field{margin-bottom:12px}
-  .field label{display:block;font-size:12px;font-weight:700;color:#374151;margin-bottom:4px}
+  .field label{display:block;font-size:12px;font-weight:700;color:#192338;margin-bottom:4px}
   .field input,.field textarea{width:100%;padding:10px 12px;border:1.5px solid #d1d5db;border-radius:10px;font-size:14px;box-sizing:border-box;outline:none;font-family:inherit}
-  .field input:focus,.field textarea:focus{border-color:#7c3aed}
+  .field input:focus,.field textarea:focus{border-color:#192338}
   .field-row{display:flex;gap:10px}
   .field-row .field{flex:1}
-  .btn-primary{background:linear-gradient(135deg,#7c3aed,#0a66c2);color:#fff;border:none;border-radius:10px;padding:11px 20px;font-size:14px;font-weight:800;cursor:pointer;width:100%}
+  .btn-primary{background:linear-gradient(135deg,#192338,#192338);color:#fff;border:none;border-radius:10px;padding:11px 20px;font-size:14px;font-weight:800;cursor:pointer;width:100%}
   .gift-list{display:flex;flex-direction:column;gap:12px}
   .gift-row{display:flex;align-items:center;gap:12px;padding:12px;border:1.5px solid #e5e7eb;border-radius:12px;background:#fafafa}
   .gift-img{width:56px;height:56px;border-radius:10px;object-fit:cover;flex-shrink:0;background:#f0fdf4;border:1px solid #e5e7eb}
   .gift-info{flex:1;min-width:0}
   .gift-name{font-size:14px;font-weight:800;color:#111;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .gift-meta{font-size:11px;color:#6b7280;margin-top:2px}
-  .gift-code{font-size:16px;font-weight:900;color:#7c3aed;letter-spacing:.15em}
+  .gift-code{font-size:16px;font-weight:900;color:#192338;letter-spacing:.15em}
   .badge-on{background:#dcfce7;color:#16a34a;font-size:10px;font-weight:800;padding:3px 8px;border-radius:6px}
   .badge-off{background:#f3f4f6;color:#9ca3af;font-size:10px;font-weight:800;padding:3px 8px;border-radius:6px}
   .act-btn{border:none;background:none;cursor:pointer;padding:6px 10px;border-radius:8px;font-size:12px;font-weight:700}
-  .act-toggle{background:#f3f4f6;color:#374151}
+  .act-toggle{background:#f3f4f6;color:#192338}
   .act-del{background:#fee2e2;color:#dc2626}
   .empty{text-align:center;padding:2rem;color:#9ca3af;font-size:13px}
 </style>
@@ -40,7 +40,7 @@
 
   <!-- Add Form -->
   <div class="sa-card">
-    <h3><i class="fas fa-plus" style="color:#7c3aed"></i> Add New Gift</h3>
+    <h3><i class="fas fa-plus" style="color:#192338"></i> Add New Gift</h3>
     <form method="post" enctype="multipart/form-data">
       {% csrf_token %}
       <div class="field">
@@ -64,7 +64,7 @@
           <label>6-Digit Code</label>
           <div style="display:flex;gap:8px;align-items:center">
             <input type="text" name="code" id="codeInput" maxlength="6" pattern="\d{6}" placeholder="Auto-generate ↓" required style="flex:1;font-size:20px;font-weight:900;letter-spacing:.2em;text-align:center">
-            <button type="button" onclick="genCode()" style="background:#7c3aed;color:#fff;border:none;border-radius:10px;padding:10px 14px;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap">&#9889; Generate</button>
+            <button type="button" onclick="genCode()" style="background:#192338;color:#fff;border:none;border-radius:10px;padding:10px 14px;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap">&#9889; Generate</button>
           </div>
         </div>
       </div>
@@ -74,7 +74,7 @@
 
   <!-- Gift List -->
   <div class="sa-card">
-    <h3><i class="fas fa-gift" style="color:#7c3aed"></i> All Gifts ({{ gifts.count }})</h3>
+    <h3><i class="fas fa-gift" style="color:#192338"></i> All Gifts ({{ gifts.count }})</h3>
     {% if gifts %}
     <div class="gift-list">
       {% for g in gifts %}

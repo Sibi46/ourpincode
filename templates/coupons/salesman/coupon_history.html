@@ -11,8 +11,8 @@
       <div style="font-size:11px;color:#94a3b8">{{ b.shop.pincode }} · {{ b.created_at|date:"d M Y" }}</div>
     </div>
     <div style="text-align:right">
-      <div style="font-size:14px;font-weight:700;color:#4f46e5">{{ b.quantity }} coupons</div>
-      <div style="font-size:12px;font-family:monospace;color:#64748b">{{ b.start_code }} → {{ b.end_code }} / {{ b.get_category_display|default:"Standard" }}</div>
+      <div style="font-size:14px;font-weight:700;color:#192338">{{ b.quantity }} coupons</div>
+      <div style="font-size:12px;font-family:monospace;color:#192338">{{ b.start_code }} → {{ b.end_code }} / {{ b.get_category_display|default:"Standard" }}</div>
     </div>
   </div>
 </div>
@@ -20,7 +20,7 @@
 {% else %}
 <div class="sm-card" style="text-align:center;padding:40px 20px">
   <div style="font-size:40px;margin-bottom:10px">🎟️</div>
-  <div style="font-size:14px;color:#64748b">No coupon history yet</div>
+  <div style="font-size:14px;color:#192338">No coupon history yet</div>
 </div>
 {% endif %}
 {% endblock %}

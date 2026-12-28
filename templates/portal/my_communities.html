@@ -10,16 +10,16 @@
     {% for m in memberships %}
     <a href="/portal/c/{{ m.community.page_id }}/" class="pcard">
       <div class="pcard-body">
-        <div style="font-size:10px;font-family:monospace;color:#1d4ed8;font-weight:700;margin-bottom:4px">{{ m.community.page_id }}</div>
+        <div style="font-size:10px;font-family:monospace;color:#192338;font-weight:700;margin-bottom:4px">{{ m.community.page_id }}</div>
         <div style="font-size:15px;font-weight:800;color:#0f172a;margin-bottom:4px">{{ m.community.name }}</div>
-        <div style="font-size:11px;color:#64748b;margin-bottom:8px">{{ m.community.purpose|truncatechars:60 }}</div>
+        <div style="font-size:11px;color:#192338;margin-bottom:8px">{{ m.community.purpose|truncatechars:60 }}</div>
         <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
           {% if m.community.is_verified %}
             <span class="pbadge pbadge-green">✓ Verified</span>
           {% else %}
             <span class="pbadge pbadge-orange">⏳ Pending Approval</span>
           {% endif %}
-          {% if m.role == 'admin' or m.role == 'moderator' %}<span class="pbadge" style="background:#eff6ff;color:#1d4ed8">Admin</span>{% endif %}
+          {% if m.role == 'admin' or m.role == 'moderator' %}<span class="pbadge" style="background:#fff1e5;color:#192338">Admin</span>{% endif %}
         </div>
       </div>
     </a>

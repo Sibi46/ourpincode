@@ -6,15 +6,15 @@
 <style>
 .ca-pkg-radio { display:none }
 .ca-pkg { border:2px solid #e5e7eb; border-radius:14px; padding:18px 16px; cursor:pointer; transition:.2s; position:relative; background:#fff }
-.ca-pkg:hover { border-color:#0a66c2; background:#f8fbff }
-.ca-pkg.sel   { border-color:#0a66c2; background:#e8f0fe }
+.ca-pkg:hover { border-color:#192338; background:#f8fbff }
+.ca-pkg.sel   { border-color:#192338; background:#fff1e5 }
 .ca-pkg .ca-check { position:absolute;top:12px;right:12px;width:22px;height:22px;border-radius:50%;border:2px solid #ccc;display:flex;align-items:center;justify-content:center;color:transparent;font-size:11px;transition:.2s }
-.ca-pkg.sel .ca-check { background:#0a66c2;border-color:#0a66c2;color:#fff }
+.ca-pkg.sel .ca-check { background:#192338;border-color:#192338;color:#fff }
 .ca-upload { border:2px dashed #c9d6e8; border-radius:12px; padding:32px 20px; text-align:center; cursor:pointer; transition:.2s; background:#f8faff }
-.ca-upload:hover { border-color:#0a66c2; background:#f0f6ff }
+.ca-upload:hover { border-color:#192338; background:#f0f6ff }
 .ca-inp { padding:11px 14px; border:1.5px solid #dde1ea; border-radius:10px; font-size:14px; font-family:inherit; outline:none; transition:border-color .2s; width:100%; box-sizing:border-box; background:#fafbfc }
-.ca-inp:focus { border-color:#0a66c2; box-shadow:0 0 0 3px rgba(10,102,194,.08) }
-.ca-step-num { display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:#0a66c2;color:#fff;font-size:12px;font-weight:800;flex-shrink:0 }
+.ca-inp:focus { border-color:#192338; box-shadow:0 0 0 3px rgba(10,102,194,.08) }
+.ca-step-num { display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:#192338;color:#fff;font-size:12px;font-weight:800;flex-shrink:0 }
 @media(max-width:600px){
   .ca-pkg-grid { grid-template-columns:1fr !important }
   .ca-form-row { grid-template-columns:1fr !important }
@@ -24,7 +24,7 @@
 <div style="max-width:820px;margin:0 auto;padding:28px 16px 60px">
 
   <!-- Header -->
-  <div style="background:linear-gradient(135deg,#0a66c2,#004182);border-radius:16px;padding:28px 28px 24px;color:#fff;margin-bottom:28px">
+  <div style="background:linear-gradient(135deg,#192338,#192338);border-radius:16px;padding:28px 28px 24px;color:#fff;margin-bottom:28px">
     <div style="font-size:12px;font-weight:700;opacity:.75;text-transform:uppercase;letter-spacing:.6px;margin-bottom:6px">
       <a href="/advertiser/dashboard/" style="color:#fff;text-decoration:none;opacity:.75"><i class="fas fa-arrow-left"></i> My Ads</a>
     </div>
@@ -63,7 +63,7 @@
         <label class="ca-pkg" id="pkg-lbl-{{ pkg.pk }}">
           <input class="ca-pkg-radio" type="radio" name="package" value="{{ pkg.pk }}" required onchange="caSelectPkg(this)">
           <div class="ca-check"><i class="fas fa-check"></i></div>
-          <div style="width:40px;height:40px;border-radius:10px;background:#e8f0fe;color:#0a66c2;display:flex;align-items:center;justify-content:center;font-size:18px;margin-bottom:10px">
+          <div style="width:40px;height:40px;border-radius:10px;background:#fff1e5;color:#192338;display:flex;align-items:center;justify-content:center;font-size:18px;margin-bottom:10px">
             {% if pkg.ad_type == 'homepage_banner' %}<i class="fas fa-image"></i>
             {% elif pkg.ad_type == 'district_banner' %}<i class="fas fa-map-marker-alt"></i>
             {% elif pkg.ad_type == 'state_banner' %}<i class="fas fa-flag"></i>
@@ -78,7 +78,7 @@
           </div>
           <div style="font-size:14px;font-weight:800;color:#111;margin-bottom:2px">{{ pkg.name }}</div>
           <div style="font-size:11px;color:#888;margin-bottom:8px">{{ pkg.get_ad_type_display }}</div>
-          <div style="font-size:20px;font-weight:900;color:#0a66c2;margin-bottom:2px">₹{{ pkg.price }}</div>
+          <div style="font-size:20px;font-weight:900;color:#192338;margin-bottom:2px">₹{{ pkg.price }}</div>
           <div style="font-size:11px;color:#aaa"><i class="fas fa-calendar" style="margin-right:3px"></i>{{ pkg.duration_days }} days</div>
           {% if pkg.size_specs %}<div style="font-size:10px;color:#bbb;margin-top:2px"><i class="fas fa-expand" style="margin-right:3px"></i>{{ pkg.size_specs }}</div>{% endif %}
           {% if pkg.description %}<div style="font-size:11px;color:#777;margin-top:6px;line-height:1.5">{{ pkg.description }}</div>{% endif %}
@@ -99,28 +99,28 @@
       </div>
 
       <div style="margin-bottom:16px">
-        <label style="display:block;font-size:13px;font-weight:700;color:#374151;margin-bottom:6px">Ad Title / Headline <span style="color:#ef4444">*</span></label>
+        <label style="display:block;font-size:13px;font-weight:700;color:#192338;margin-bottom:6px">Ad Title / Headline <span style="color:#ef4444">*</span></label>
         <input class="ca-inp" type="text" name="title" required maxlength="200" placeholder="Catchy headline for your ad">
       </div>
 
       <div class="ca-form-row" style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px">
         <div>
-          <label style="display:block;font-size:13px;font-weight:700;color:#374151;margin-bottom:6px">Destination URL</label>
+          <label style="display:block;font-size:13px;font-weight:700;color:#192338;margin-bottom:6px">Destination URL</label>
           <input class="ca-inp" type="url" name="link_url" value="{{ prefill_website }}" placeholder="https://yourwebsite.com">
           <div style="font-size:11px;color:#aaa;margin-top:4px">Where users go when they click your ad</div>
         </div>
         <div id="districtField" style="display:none">
-          <label style="display:block;font-size:13px;font-weight:700;color:#374151;margin-bottom:6px">Target District</label>
+          <label style="display:block;font-size:13px;font-weight:700;color:#192338;margin-bottom:6px">Target District</label>
           <input class="ca-inp" type="text" name="district" placeholder="e.g. Chennai">
         </div>
         <div id="stateField" style="display:none">
-          <label style="display:block;font-size:13px;font-weight:700;color:#374151;margin-bottom:6px">Target State</label>
+          <label style="display:block;font-size:13px;font-weight:700;color:#192338;margin-bottom:6px">Target State</label>
           <input class="ca-inp" type="text" name="state" placeholder="e.g. Tamil Nadu">
         </div>
       </div>
 
       <div>
-        <label style="display:block;font-size:13px;font-weight:700;color:#374151;margin-bottom:6px">
+        <label style="display:block;font-size:13px;font-weight:700;color:#192338;margin-bottom:6px">
           Ad Description <span style="color:#ef4444">*</span>
           <span style="font-weight:400;color:#aaa"> — shown below your image</span>
         </label>
@@ -146,7 +146,7 @@
 
       <div class="ca-upload" id="caUploadArea" onclick="document.getElementById('caImageInput').click()">
         <i class="fas fa-cloud-upload-alt" style="font-size:32px;color:#93c5fd;margin-bottom:10px;display:block"></i>
-        <div style="font-size:14px;font-weight:700;color:#374151;margin-bottom:4px">Click to upload your ad image</div>
+        <div style="font-size:14px;font-weight:700;color:#192338;margin-bottom:4px">Click to upload your ad image</div>
         <div style="font-size:12px;color:#aaa" id="caFileName">JPG, PNG, GIF · Max 2MB</div>
       </div>
       <input type="file" id="caImageInput" name="image" accept="image/*" required style="display:none" onchange="caPreviewImg(this)">
@@ -158,7 +158,7 @@
 
     <!-- Order Summary -->
     <div id="caOrderSummary" style="display:none;background:#f8f9ff;border:1.5px solid #c9d9f0;border-radius:14px;padding:20px;margin-bottom:20px">
-      <div style="font-size:14px;font-weight:800;color:#111;margin-bottom:14px"><i class="fas fa-receipt" style="color:#0a66c2;margin-right:6px"></i>Order Summary</div>
+      <div style="font-size:14px;font-weight:800;color:#111;margin-bottom:14px"><i class="fas fa-receipt" style="color:#192338;margin-right:6px"></i>Order Summary</div>
       <div style="display:flex;justify-content:space-between;font-size:14px;padding:8px 0;border-bottom:1px solid #e0e8f0">
         <span id="caOrdName" style="color:#555">—</span><span id="caOrdBase" style="font-weight:700">—</span>
       </div>
@@ -166,17 +166,17 @@
         <span>GST (18%)</span><span id="caOrdGst">—</span>
       </div>
       <div style="display:flex;justify-content:space-between;font-size:16px;font-weight:900;padding:10px 0 0">
-        <span>Total</span><span id="caOrdTotal" style="color:#0a66c2">—</span>
+        <span>Total</span><span id="caOrdTotal" style="color:#192338">—</span>
       </div>
     </div>
 
-    <div style="background:#e8f0fe;border:1px solid #c8ddf8;border-radius:10px;padding:12px 16px;font-size:13px;color:#0a66c2;margin-bottom:20px;display:flex;gap:10px">
+    <div style="background:#fff1e5;border:1px solid #c8ddf8;border-radius:10px;padding:12px 16px;font-size:13px;color:#192338;margin-bottom:20px;display:flex;gap:10px">
       <i class="fas fa-info-circle" style="margin-top:1px;flex-shrink:0"></i>
       <span>After submission you'll be redirected to the payment page. Your ad goes live after payment is confirmed.</span>
     </div>
 
     <button type="submit" id="caSubmitBtn" disabled
-      style="width:100%;padding:15px;background:#0a66c2;color:#fff;border:none;border-radius:12px;font-size:16px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;opacity:.5;transition:.2s">
+      style="width:100%;padding:15px;background:#192338;color:#fff;border:none;border-radius:12px;font-size:16px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;opacity:.5;transition:.2s">
       <i class="fas fa-arrow-right"></i> Proceed to Payment
     </button>
 
@@ -236,7 +236,7 @@ function caCountChars(ta) {
   const len = ta.value.length;
   const el = document.getElementById('caCharCount');
   el.textContent = len + ' / 500';
-  el.style.color = len > 450 ? '#e65100' : len > 300 ? '#f3a000' : '#aaa';
+  el.style.color = len > 450 ? '#f2541b' : len > 300 ? '#f3a000' : '#aaa';
   caUpdateSubmit();
 }
 

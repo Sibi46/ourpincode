@@ -3,34 +3,34 @@
 {% block extra_css %}
 <style>
 .ja-wrap{max-width:760px;margin:0 auto;padding:20px 16px 60px}
-.ja-hero{background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;border-radius:16px;padding:24px;margin-bottom:24px}
+.ja-hero{background:linear-gradient(135deg,#192338,#192338);color:#fff;border-radius:16px;padding:24px;margin-bottom:24px}
 .ja-hero h1{margin:0 0 6px;font-size:1.4rem;font-weight:900}
 .ja-hero p{margin:0;opacity:.85;font-size:13px}
 .ja-card{background:#fff;border-radius:14px;box-shadow:0 2px 12px rgba(0,0,0,.07);overflow:hidden;margin-bottom:18px}
-.ja-card-head{background:#f8f7ff;border-bottom:1px solid #ede9fe;padding:12px 20px;display:flex;align-items:center;gap:8px}
-.ja-card-head h3{margin:0;font-size:.88rem;font-weight:800;color:#4f46e5}
-.ja-card-head .ja-step{background:#4f46e5;color:#fff;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;flex-shrink:0}
+.ja-card-head{background:#f8f7ff;border-bottom:1px solid #fff1e5;padding:12px 20px;display:flex;align-items:center;gap:8px}
+.ja-card-head h3{margin:0;font-size:.88rem;font-weight:800;color:#192338}
+.ja-card-head .ja-step{background:#192338;color:#fff;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;flex-shrink:0}
 .ja-body{padding:18px 20px}
 .ja-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 @media(max-width:580px){.ja-grid{grid-template-columns:1fr}}
 .ja-full{grid-column:1/-1}
 .fg{margin-bottom:0}
-.fg label{display:block;font-size:11px;font-weight:700;color:#374151;margin-bottom:5px}
+.fg label{display:block;font-size:11px;font-weight:700;color:#192338;margin-bottom:5px}
 .fg label .req{color:#ef4444}
 .fg input,.fg select,.fg textarea{width:100%;padding:10px 13px;border:1.5px solid #e2e8f0;border-radius:10px;font-size:13px;font-family:inherit;box-sizing:border-box;transition:border-color .15s;color:#111}
-.fg input:focus,.fg select:focus,.fg textarea:focus{outline:none;border-color:#7c3aed;box-shadow:0 0 0 3px rgba(124,58,237,.1)}
+.fg input:focus,.fg select:focus,.fg textarea:focus{outline:none;border-color:#192338;box-shadow:0 0 0 3px rgba(124,58,237,.1)}
 .fg textarea{resize:vertical;min-height:90px}
 .fg .hint{font-size:11px;color:#94a3b8;margin-top:4px}
 .radio-row{display:flex;gap:10px;flex-wrap:wrap}
-.radio-row label{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:#374151;cursor:pointer;padding:8px 14px;border:1.5px solid #e2e8f0;border-radius:10px;transition:.15s}
-.radio-row input[type=radio]{accent-color:#7c3aed;width:16px;height:16px}
-.radio-row label:has(input:checked){border-color:#7c3aed;background:#f5f3ff}
-.ja-submit{width:100%;padding:15px;background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;border:none;border-radius:12px;font-size:15px;font-weight:800;cursor:pointer;font-family:inherit;margin-top:4px;transition:.2s}
+.radio-row label{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:#192338;cursor:pointer;padding:8px 14px;border:1.5px solid #e2e8f0;border-radius:10px;transition:.15s}
+.radio-row input[type=radio]{accent-color:#192338;width:16px;height:16px}
+.radio-row label:has(input:checked){border-color:#192338;background:#fff1e5}
+.ja-submit{width:100%;padding:15px;background:linear-gradient(135deg,#192338,#192338);color:#fff;border:none;border-radius:12px;font-size:15px;font-weight:800;cursor:pointer;font-family:inherit;margin-top:4px;transition:.2s}
 .ja-submit:hover{opacity:.92}
 .ja-submit:disabled{opacity:.6;cursor:not-allowed}
 .decl-box{background:#f0fdf4;border:1.5px solid #bbf7d0;border-radius:12px;padding:16px;display:flex;gap:12px;align-items:flex-start}
 .decl-box input[type=checkbox]{width:18px;height:18px;margin-top:2px;accent-color:#059669;flex-shrink:0}
-.autofill-note{background:#eff6ff;border:1.5px solid #bfdbfe;border-radius:10px;padding:10px 14px;font-size:12px;color:#1e40af;margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.autofill-note{background:#fff1e5;border:1.5px solid #bfdbfe;border-radius:10px;padding:10px 14px;font-size:12px;color:#192338;margin-bottom:16px;display:flex;align-items:center;gap:8px}
 </style>
 {% endblock %}
 
@@ -358,7 +358,7 @@
       🚀 Submit Application
     </button>
     <p style="text-align:center;font-size:12px;color:#94a3b8;margin-top:12px">
-      <a href="/jobs/{{ job.pk }}/" style="color:#7c3aed;font-weight:600">← Back to Job</a>
+      <a href="/jobs/{{ job.pk }}/" style="color:#192338;font-weight:600">← Back to Job</a>
     </p>
   </form>
 </div>

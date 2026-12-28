@@ -37,7 +37,7 @@
 
   <!-- Jobs by Collar -->
   <div class="ap-card">
-    <div class="ap-card-header"><h3><i class="fas fa-briefcase" style="color:#0a66c2"></i> Jobs by Type</h3></div>
+    <div class="ap-card-header"><h3><i class="fas fa-briefcase" style="color:#192338"></i> Jobs by Type</h3></div>
     <canvas id="collarChart" height="230"></canvas>
   </div>
 
@@ -52,7 +52,7 @@
 <!-- Recent Jobs -->
 <div class="ap-card">
   <div class="ap-card-header">
-    <h3><i class="fas fa-briefcase" style="color:#e65100"></i> Jobs Posted This Month</h3>
+    <h3><i class="fas fa-briefcase" style="color:#f2541b"></i> Jobs Posted This Month</h3>
     <a href="/district-admin/jobs/" class="ap-btn ap-btn-gray">Moderate</a>
   </div>
   {% if recent_jobs %}
@@ -63,17 +63,17 @@
         {% for job in recent_jobs %}
         <tr>
           <td>
-            <a href="/jobs/{{ job.pk }}/" style="color:#0a66c2;font-weight:600">{{ job.title }}</a>
+            <a href="/jobs/{{ job.pk }}/" style="color:#192338;font-weight:600">{{ job.title }}</a>
             <div style="font-size:11px;color:#888">{{ job.category }}</div>
           </td>
           <td>
-            <span style="font-size:11px;font-weight:600;{% if job.collar_type == 'white' %}color:#0a66c2{% else %}color:#e65100{% endif %}">
+            <span style="font-size:11px;font-weight:600;{% if job.collar_type == 'white' %}color:#192338{% else %}color:#f2541b{% endif %}">
               {{ job.get_collar_type_display }}
             </span>
           </td>
           <td style="font-size:12px">{{ job.posted_by.get_full_name|default:job.posted_by.username }}</td>
           <td>
-            <span style="background:#e8f0fe;color:#0a66c2;padding:3px 10px;border-radius:8px;font-size:12px;font-weight:700">
+            <span style="background:#fff1e5;color:#192338;padding:3px 10px;border-radius:8px;font-size:12px;font-weight:700">
               {{ job.applications.count }}
             </span>
           </td>
@@ -105,7 +105,7 @@
         {% for c in complaints %}
         <tr>
           <td><strong>{{ c.subject|truncatechars:45 }}</strong></td>
-          <td><span style="font-size:11px;color:#6a1b9a;font-weight:600">{{ c.get_complaint_type_display }}</span></td>
+          <td><span style="font-size:11px;color:#192338;font-weight:600">{{ c.get_complaint_type_display }}</span></td>
           <td style="font-size:12px">{{ c.submitted_by.username }}</td>
           <td><span class="status-pill pill-{{ c.status }}">{{ c.get_status_display }}</span></td>
           <td style="font-size:12px;color:#888">{{ c.created_at|date:"d M" }}</td>
@@ -126,7 +126,7 @@ new Chart(document.getElementById('collarChart'), {
     labels: ['White Collar', 'Blue Collar'],
     datasets: [{
       data: [{{ white_jobs }}, {{ blue_jobs }}],
-      backgroundColor: ['#0a66c2', '#e65100'],
+      backgroundColor: ['#192338', '#f2541b'],
       borderWidth: 0,
     }]
   },

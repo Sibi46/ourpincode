@@ -9,7 +9,7 @@
     if (button.disabled) return;
     const data = new FormData(form);
     button.disabled = true;
-    status.style.color = '#344054';
+    status.style.color = '#192338';
     status.textContent = 'Saving profile...';
     try {
       const response = await fetch(form.action, {

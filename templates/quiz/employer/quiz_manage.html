@@ -3,7 +3,7 @@
 {% block content %}
 <div style="max-width:720px;margin:30px auto;padding:0 16px 60px">
   <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;flex-wrap:wrap;gap:10px">
-    <a href="/quiz/" style="font-size:13px;color:#4f46e5;text-decoration:none">← My Quizzes</a>
+    <a href="/quiz/" style="font-size:13px;color:#192338;text-decoration:none">← My Quizzes</a>
     <form method="post" action="/quiz/{{ quiz.pk }}/toggle/">
       {% csrf_token %}
       <button type="submit" style="background:{% if quiz.is_active %}#fee2e2{% else %}#dcfce7{% endif %};color:{% if quiz.is_active %}#dc2626{% else %}#166534{% endif %};border:none;padding:8px 16px;border-radius:8px;font-size:12px;font-weight:800;cursor:pointer">
@@ -14,7 +14,7 @@
 
   <div style="margin-bottom:20px">
     <div style="font-size:22px;font-weight:900;color:#0f172a">{{ quiz.title }}</div>
-    <div style="font-size:13px;color:#64748b;margin-top:4px">
+    <div style="font-size:13px;color:#192338;margin-top:4px">
       {{ questions|length }} / 20 questions ·
       <span style="font-weight:700;{% if quiz.is_active %}color:#059669{% else %}color:#94a3b8{% endif %}">
         {% if quiz.is_active %}Active{% else %}Paused{% endif %}
@@ -29,8 +29,8 @@
   <!-- Overall Stats -->
   <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:20px">
     <div style="background:#fff;border:1.5px solid #e2e8f0;border-radius:12px;padding:14px;text-align:center">
-      <div style="font-size:22px;font-weight:900;color:#4f46e5">{{ overall.users|default:0 }}</div>
-      <div style="font-size:11px;font-weight:700;color:#64748b;margin-top:3px">Users</div>
+      <div style="font-size:22px;font-weight:900;color:#192338">{{ overall.users|default:0 }}</div>
+      <div style="font-size:11px;font-weight:700;color:#192338;margin-top:3px">Users</div>
     </div>
     <div style="background:#dcfce7;border:1.5px solid #86efac;border-radius:12px;padding:14px;text-align:center">
       <div style="font-size:22px;font-weight:900;color:#166534">{{ overall.correct|default:0 }}</div>
@@ -41,14 +41,14 @@
       <div style="font-size:11px;font-weight:700;color:#dc2626;margin-top:3px">✕ Wrong</div>
     </div>
     <div style="background:#f1f5f9;border:1.5px solid #e2e8f0;border-radius:12px;padding:14px;text-align:center">
-      <div style="font-size:22px;font-weight:900;color:#64748b">{{ overall.skipped|default:0 }}</div>
-      <div style="font-size:11px;font-weight:700;color:#64748b;margin-top:3px">⏭ Skipped</div>
+      <div style="font-size:22px;font-weight:900;color:#192338">{{ overall.skipped|default:0 }}</div>
+      <div style="font-size:11px;font-weight:700;color:#192338;margin-top:3px">⏭ Skipped</div>
     </div>
   </div>
 
   {% if can_add %}
   <a href="/quiz/{{ quiz.pk }}/questions/add/"
-    style="display:flex;align-items:center;justify-content:center;gap:8px;background:#4f46e5;color:#fff;padding:13px;border-radius:12px;font-size:14px;font-weight:800;text-decoration:none;margin-bottom:20px">
+    style="display:flex;align-items:center;justify-content:center;gap:8px;background:#192338;color:#fff;padding:13px;border-radius:12px;font-size:14px;font-weight:800;text-decoration:none;margin-bottom:20px">
     + Add Question ({{ questions|length }}/20)
   </a>
   {% else %}
@@ -62,29 +62,29 @@
   <div style="background:#fff;border:1.5px solid #e2e8f0;border-radius:12px;padding:16px 18px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.04)">
     <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px">
       <div style="flex:1;min-width:0">
-        <div style="font-size:11px;font-weight:700;color:#4f46e5;margin-bottom:5px">Q{{ q.order }}</div>
+        <div style="font-size:11px;font-weight:700;color:#192338;margin-bottom:5px">Q{{ q.order }}</div>
         <div style="font-size:14px;font-weight:700;color:#0f172a;margin-bottom:10px">{{ q.question_text }}</div>
         {% if q.question_image %}
         <img src="{{ q.question_image.url }}" style="max-height:80px;border-radius:8px;margin-bottom:10px">
         {% endif %}
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
-          <div style="padding:7px 10px;border-radius:8px;font-size:12px;font-weight:600;{% if q.correct_answer == 'A' %}background:#dcfce7;color:#166534;border:1.5px solid #86efac{% else %}background:#f8fafc;color:#374151;border:1.5px solid #e2e8f0{% endif %}">
+          <div style="padding:7px 10px;border-radius:8px;font-size:12px;font-weight:600;{% if q.correct_answer == 'A' %}background:#dcfce7;color:#166534;border:1.5px solid #86efac{% else %}background:#f8fafc;color:#192338;border:1.5px solid #e2e8f0{% endif %}">
             A. {{ q.option_a_text }}{% if q.correct_answer == 'A' %} ✓{% endif %}
           </div>
-          <div style="padding:7px 10px;border-radius:8px;font-size:12px;font-weight:600;{% if q.correct_answer == 'B' %}background:#dcfce7;color:#166534;border:1.5px solid #86efac{% else %}background:#f8fafc;color:#374151;border:1.5px solid #e2e8f0{% endif %}">
+          <div style="padding:7px 10px;border-radius:8px;font-size:12px;font-weight:600;{% if q.correct_answer == 'B' %}background:#dcfce7;color:#166534;border:1.5px solid #86efac{% else %}background:#f8fafc;color:#192338;border:1.5px solid #e2e8f0{% endif %}">
             B. {{ q.option_b_text }}{% if q.correct_answer == 'B' %} ✓{% endif %}
           </div>
-          <div style="padding:7px 10px;border-radius:8px;font-size:12px;font-weight:600;{% if q.correct_answer == 'C' %}background:#dcfce7;color:#166534;border:1.5px solid #86efac{% else %}background:#f8fafc;color:#374151;border:1.5px solid #e2e8f0{% endif %}">
+          <div style="padding:7px 10px;border-radius:8px;font-size:12px;font-weight:600;{% if q.correct_answer == 'C' %}background:#dcfce7;color:#166534;border:1.5px solid #86efac{% else %}background:#f8fafc;color:#192338;border:1.5px solid #e2e8f0{% endif %}">
             C. {{ q.option_c_text }}{% if q.correct_answer == 'C' %} ✓{% endif %}
           </div>
-          <div style="padding:7px 10px;border-radius:8px;font-size:12px;font-weight:600;{% if q.correct_answer == 'D' %}background:#dcfce7;color:#166534;border:1.5px solid #86efac{% else %}background:#f8fafc;color:#374151;border:1.5px solid #e2e8f0{% endif %}">
+          <div style="padding:7px 10px;border-radius:8px;font-size:12px;font-weight:600;{% if q.correct_answer == 'D' %}background:#dcfce7;color:#166534;border:1.5px solid #86efac{% else %}background:#f8fafc;color:#192338;border:1.5px solid #e2e8f0{% endif %}">
             D. {{ q.option_d_text }}{% if q.correct_answer == 'D' %} ✓{% endif %}
           </div>
         </div>
       </div>
       <div style="display:flex;flex-direction:column;gap:6px;align-items:flex-end;flex-shrink:0">
         <a href="/quiz/{{ quiz.pk }}/questions/{{ q.pk }}/edit/"
-          style="background:#f1f5f9;color:#374151;padding:7px 12px;border-radius:8px;font-size:12px;font-weight:700;text-decoration:none;white-space:nowrap">Edit</a>
+          style="background:#f1f5f9;color:#192338;padding:7px 12px;border-radius:8px;font-size:12px;font-weight:700;text-decoration:none;white-space:nowrap">Edit</a>
         {% if q.stat_total %}
         <div style="font-size:10px;font-weight:700;text-align:right;line-height:1.8">
           <span style="color:#166534">✓ {{ q.stat_correct }}</span>

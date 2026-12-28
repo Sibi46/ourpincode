@@ -58,13 +58,13 @@ function selectType(type) {
 
 // Badge colour → banner background mapping
 const BADGE_COLORS = {
-    blue:   {bg:'linear-gradient(135deg,#e8f0fe,#dbeafe)', border:'#c5d9f5', icon:'#0a66c2', text:'#0a47a1'},
-    purple: {bg:'linear-gradient(135deg,#f3e5f5,#e8d5f5)', border:'#d4b8e8', icon:'#6a1b9a', text:'#4a0e6e'},
-    orange: {bg:'linear-gradient(135deg,#fff3e0,#ffe5b4)', border:'#ffcc80', icon:'#e65100', text:'#bf360c'},
+    blue:   {bg:'linear-gradient(135deg,#fff1e5,#dbeafe)', border:'#c5d9f5', icon:'#192338', text:'#192338'},
+    purple: {bg:'linear-gradient(135deg,#f3e5f5,#e8d5f5)', border:'#d4b8e8', icon:'#192338', text:'#192338'},
+    orange: {bg:'linear-gradient(135deg,#fff3e0,#ffe5b4)', border:'#ffcc80', icon:'#f2541b', text:'#bf360c'},
     red:    {bg:'linear-gradient(135deg,#fce4ec,#f8c1ce)', border:'#f48fb1', icon:'#c62828', text:'#b71c1c'},
     green:  {bg:'linear-gradient(135deg,#e8f5e9,#c8e6c9)', border:'#a5d6a7', icon:'#2e7d32', text:'#1b5e20'},
     teal:   {bg:'linear-gradient(135deg,#e0f7fa,#b2ebf2)', border:'#80deea', icon:'#00838f', text:'#006064'},
-    gold:   {bg:'linear-gradient(135deg,#fff8e1,#ffecb3)', border:'#ffe082', icon:'#f9a825', text:'#e65100'},
+    gold:   {bg:'linear-gradient(135deg,#fff8e1,#ffecb3)', border:'#ffe082', icon:'#f9a825', text:'#f2541b'},
 };
 
 function loadEmployerForm(type) {

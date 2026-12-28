@@ -1,7 +1,7 @@
 ﻿{% extends 'base.html' %}
 {% load static %}
 {% block title %}Payment Successful!{% endblock %}
-{% block extra_css %}<link rel="stylesheet" href="{% static 'css/advertiser.css' %}?v=2">{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/advertiser.css' %}?v=brand-2">{% endblock %}
 
 {% block content %}
 <div class="success-page" style="padding-top:50px">
@@ -46,7 +46,7 @@
     <a href="/advertiser/dashboard/" class="success-home-btn">
       <i class="fas fa-tachometer-alt"></i> My Ads Dashboard
     </a>
-    <a href="/advertiser/performance/{{ ad.pk }}/" style="padding:13px 24px;border:2px solid #0a66c2;color:#0a66c2;border-radius:25px;font-weight:700;font-size:14px;text-decoration:none">
+    <a href="/advertiser/performance/{{ ad.pk }}/" style="padding:13px 24px;border:2px solid #192338;color:#192338;border-radius:25px;font-weight:700;font-size:14px;text-decoration:none">
       <i class="fas fa-chart-bar"></i> View Performance
     </a>
   </div>

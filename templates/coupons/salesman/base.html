@@ -8,27 +8,27 @@
   <style>
     *{box-sizing:border-box;margin:0;padding:0}
     body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f8fafc;color:#0f172a;min-height:100vh}
-    .sm-header{background:linear-gradient(135deg,#4f46e5,#7c3aed);padding:0 20px;height:56px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100}
+    .sm-header{background:linear-gradient(135deg,#192338,#192338);padding:0 20px;height:56px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100}
     .sm-logo{font-size:11px;font-weight:900;color:rgba(255,255,255,.7);letter-spacing:.08em;text-transform:uppercase}
     .sm-name{font-size:14px;font-weight:700;color:#fff}
     .sm-nav{background:#fff;border-bottom:1px solid #e2e8f0;padding:0 20px;display:flex;gap:0;overflow-x:auto}
-    .sm-nav a{padding:12px 14px;font-size:12px;font-weight:700;color:#64748b;text-decoration:none;white-space:nowrap;border-bottom:2px solid transparent}
-    .sm-nav a.active,.sm-nav a:hover{color:#4f46e5;border-bottom-color:#4f46e5}
+    .sm-nav a{padding:12px 14px;font-size:12px;font-weight:700;color:#192338;text-decoration:none;white-space:nowrap;border-bottom:2px solid transparent}
+    .sm-nav a.active,.sm-nav a:hover{color:#192338;border-bottom-color:#192338}
     .sm-page{max-width:900px;margin:0 auto;padding:16px}
     .sm-card{background:#fff;border:1.5px solid #e2e8f0;border-radius:16px;padding:20px;margin-bottom:16px}
     .sm-stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:20px}
     .sm-stat{background:#fff;border:1.5px solid #e2e8f0;border-radius:14px;padding:14px;text-align:center}
-    .sm-stat-num{font-size:24px;font-weight:900;color:#4f46e5}
+    .sm-stat-num{font-size:24px;font-weight:900;color:#192338}
     .sm-stat-label{font-size:11px;color:#94a3b8;margin-top:2px}
     .sm-btn{display:inline-block;padding:10px 18px;border-radius:10px;border:none;font-size:13px;font-weight:700;cursor:pointer;text-decoration:none}
-    .sm-btn-primary{background:#4f46e5;color:#fff}
+    .sm-btn-primary{background:#192338;color:#fff}
     .sm-btn-green{background:#059669;color:#fff}
-    .sm-btn-ghost{background:#ede9fe;color:#4f46e5}
+    .sm-btn-ghost{background:#fff1e5;color:#192338}
     .sm-input{width:100%;box-sizing:border-box;border:1.5px solid #e2e8f0;border-radius:10px;padding:10px 12px;font-size:14px;outline:none}
-    .sm-input:focus{border-color:#4f46e5}
-    .sm-label{font-size:11px;font-weight:700;color:#64748b;margin-bottom:4px;display:block;text-transform:uppercase;letter-spacing:.04em}
+    .sm-input:focus{border-color:#192338}
+    .sm-label{font-size:11px;font-weight:700;color:#192338;margin-bottom:4px;display:block;text-transform:uppercase;letter-spacing:.04em}
     .sm-field{margin-bottom:14px}
-    .sm-badge-purple{background:#ede9fe;color:#4f46e5;padding:2px 10px;border-radius:20px;font-size:11px;font-weight:700}
+    .sm-badge-purple{background:#fff1e5;color:#192338;padding:2px 10px;border-radius:20px;font-size:11px;font-weight:700}
     .sm-badge-gold{background:#fef3c7;color:#d97706;padding:2px 10px;border-radius:20px;font-size:11px;font-weight:700}
     .sm-badge-green{background:#d1fae5;color:#059669;padding:2px 10px;border-radius:20px;font-size:11px;font-weight:700}
     .sm-table{width:100%;border-collapse:collapse;font-size:13px}
@@ -43,7 +43,7 @@
 </head>
 <body>
 <div class="sm-header">
-  <div class="sm-logo">OURPINCODE Salesman</div>
+  <div class="sm-logo">{% include 'includes/brand_wordmark.html' %}<small>Salesman</small></div>
   <div class="sm-name">{{ request.user.get_full_name|default:request.user.username }}</div>
 </div>
 <nav class="sm-nav">
@@ -59,10 +59,10 @@
 </div>
 
 <!-- ── PAGE LOADING INDICATOR ── -->
-<div id="opc-bar" style="position:fixed;top:0;left:0;width:0%;height:3px;background:linear-gradient(90deg,#1d4ed8,#f97316,#059669);z-index:99999;transition:width .25s ease,opacity .3s ease;opacity:0;pointer-events:none"></div>
+<div id="opc-bar" style="position:fixed;top:0;left:0;width:0%;height:3px;background:linear-gradient(90deg,#192338,#f2541b,#059669);z-index:99999;transition:width .25s ease,opacity .3s ease;opacity:0;pointer-events:none"></div>
 <div id="opc-loader" style="display:none;position:fixed;inset:0;background:rgba(255,255,255,.82);backdrop-filter:blur(3px);z-index:99998;align-items:center;justify-content:center;flex-direction:column;gap:14px">
-  <div style="width:44px;height:44px;border-radius:50%;border:4px solid #e5e7eb;border-top-color:#1d4ed8;animation:opc-spin .7s linear infinite"></div>
-  <div style="font-size:13px;font-weight:700;color:#374151;font-family:system-ui,sans-serif">Loading…</div>
+  <div style="width:44px;height:44px;border-radius:50%;border:4px solid #e5e7eb;border-top-color:#192338;animation:opc-spin .7s linear infinite"></div>
+  <div style="font-size:13px;font-weight:700;color:#192338;font-family:system-ui,sans-serif">Loading…</div>
 </div>
 <style>@keyframes opc-spin{to{transform:rotate(360deg)}}</style>
 <script>

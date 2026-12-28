@@ -1,7 +1,7 @@
 ﻿{% extends 'base.html' %}
 {% load static %}
 {% block title %}{{ job.title }} - OUR PINCODE{% endblock %}
-{% block extra_css %}<link rel="stylesheet" href="{% static 'css/jobs.css' %}">{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/jobs.css' %}?v=brand-2">{% endblock %}
 
 {% block content %}
 <div class="job-detail-page">
@@ -89,7 +89,7 @@
           <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
             <input type="text" id="shareUrl" value="{{ request.build_absolute_uri }}" readonly
               style="flex:1;padding:8px 12px;border:1.5px solid #ddd;border-radius:8px;font-size:13px;min-width:200px">
-            <button onclick="copyLink()" style="padding:8px 14px;background:#0a66c2;color:white;border:none;border-radius:8px;cursor:pointer;font-size:13px">
+            <button onclick="copyLink()" style="padding:8px 14px;background:#192338;color:white;border:none;border-radius:8px;cursor:pointer;font-size:13px">
               <i class="fas fa-copy"></i> Copy
             </button>
             <a href="https://wa.me/?text={{ job.title }} - Apply Now: {{ request.build_absolute_uri }}" target="_blank"
@@ -97,7 +97,7 @@
               <i class="fab fa-whatsapp"></i> WhatsApp
             </a>
             <a href="https://www.facebook.com/sharer/sharer.php?u={{ request.build_absolute_uri }}" target="_blank"
-              style="padding:8px 14px;background:#1877F2;color:white;border-radius:8px;font-size:13px;text-decoration:none">
+              style="padding:8px 14px;background:#192338;color:white;border-radius:8px;font-size:13px;text-decoration:none">
               <i class="fab fa-facebook"></i> Facebook
             </a>
           </div>
@@ -200,7 +200,7 @@ function getCookie(name) {
       <textarea name="cover_note" rows="4" placeholder="Why are you a good fit? (optional)"
         style="width:100%;padding:12px;border:1.5px solid #ddd;border-radius:8px;font-size:14px;outline:none;resize:none"></textarea>
       <button type="submit"
-        style="width:100%;margin-top:14px;padding:14px;background:#0a66c2;color:white;border:none;border-radius:10px;font-size:15px;font-weight:700;cursor:pointer">
+        style="width:100%;margin-top:14px;padding:14px;background:#192338;color:white;border:none;border-radius:10px;font-size:15px;font-weight:700;cursor:pointer">
         <i class="fas fa-paper-plane"></i> Submit Application
       </button>
     </form>

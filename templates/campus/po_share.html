@@ -9,11 +9,11 @@
   <!-- Opportunity summary -->
   <div class="cp-card" style="margin-bottom:16px">
     <div style="padding:16px">
-      <div style="font-size:10px;font-weight:700;color:#6366F1;text-transform:uppercase;margin-bottom:4px">{{ opportunity.get_opp_type_display }}</div>
+      <div style="font-size:10px;font-weight:700;color:#192338;text-transform:uppercase;margin-bottom:4px">{{ opportunity.get_opp_type_display }}</div>
       <div style="font-size:16px;font-weight:800;color:#0F172A;margin-bottom:2px">{{ opportunity.title }}</div>
-      <div style="font-size:12px;color:#64748B">{{ opportunity.company.company_name }}</div>
+      <div style="font-size:12px;color:#192338">{{ opportunity.company.company_name }}</div>
       {% if opportunity.description %}
-      <div style="font-size:12px;color:#475569;margin-top:10px;line-height:1.6">{{ opportunity.description|truncatechars:200 }}</div>
+      <div style="font-size:12px;color:#192338;margin-top:10px;line-height:1.6">{{ opportunity.description|truncatechars:200 }}</div>
       {% endif %}
     </div>
   </div>

@@ -3,7 +3,7 @@
 {% block sm_content %}
 <div style="max-width:480px">
   <div style="font-size:18px;font-weight:900;margin-bottom:4px">🎟️ Give Coupons</div>
-  <div style="font-size:13px;color:#64748b;margin-bottom:20px">Select a shop, enter distribution date and coupon number range</div>
+  <div style="font-size:13px;color:#192338;margin-bottom:20px">Select a shop, enter distribution date and coupon number range</div>
   {% if messages %}{% for m in messages %}<div class="{% if 'coupons given' in m|lower %}msg-success{% else %}msg-error{% endif %}" style="margin-bottom:12px;padding:10px 14px;border-radius:10px;font-size:13px;font-weight:600;{% if 'coupons given' in m|lower %}background:#dcfce7;color:#166534{% else %}background:#fee2e2;color:#dc2626{% endif %}">{{ m }}</div>{% endfor %}{% endif %}
   <div class="sm-card">
     <form method="post" id="giveForm">
@@ -59,7 +59,7 @@
         <div id="rangePreview" style="display:none;margin-top:12px;background:#f0fdf4;border:1.5px solid #bbf7d0;border-radius:10px;padding:12px;text-align:center">
           <div style="font-size:11px;color:#94a3b8;font-weight:600;margin-bottom:4px">COUPON RANGE PREVIEW</div>
           <div style="font-family:monospace;font-size:16px;font-weight:900;color:#059669" id="rangeLabel">—</div>
-          <div style="font-size:13px;font-weight:700;color:#374151;margin-top:4px"><span id="qtyLabel">0</span> coupons total</div>
+          <div style="font-size:13px;font-weight:700;color:#192338;margin-top:4px"><span id="qtyLabel">0</span> coupons total</div>
         </div>
         <div style="font-size:11px;color:#94a3b8;margin-top:8px">Enter the printed numbers on the physical coupon booklet</div>
       </div>

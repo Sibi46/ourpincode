@@ -1,10 +1,10 @@
 {% load static %}
 {% if not request.user.is_authenticated %}
-<link rel="stylesheet" href="{% static 'css/welcome-intro.css' %}?v=2">
+<link rel="stylesheet" href="{% static 'css/welcome-intro.css' %}?v=brand-2">
 <dialog id="welcomeIntro" class="welcome-intro" aria-labelledby="local-welcome-title" aria-describedby="local-welcome-description">
   <div class="welcome-shell">
     <header class="welcome-header">
-      <span class="welcome-brand">OUR<span>PINCODE</span></span>
+      <span class="welcome-brand">{% include 'includes/brand_wordmark.html' %}</span>
       <button type="button" class="welcome-skip" data-welcome-skip>Skip intro <i class="fas fa-arrow-right" aria-hidden="true"></i></button>
     </header>
     {% include 'home/welcome.html' %}

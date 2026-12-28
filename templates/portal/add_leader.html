@@ -14,7 +14,7 @@
       <div style="display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid #f1f5f9">
         <div style="flex:1">
           <div style="font-size:13px;font-weight:700;color:#0f172a">{{ leader.user.get_full_name }}</div>
-          <div style="font-size:11px;color:#64748b">{{ leader.get_role_label }}</div>
+          <div style="font-size:11px;color:#192338">{{ leader.get_role_label }}</div>
         </div>
         <span class="pbadge {% if leader.status == 'accepted' %}pbadge-green{% elif leader.status == 'pending' %}pbadge-orange{% else %}pbadge-red{% endif %}">{{ leader.get_status_display }}</span>
       </div>

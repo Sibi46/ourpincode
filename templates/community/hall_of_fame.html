@@ -5,7 +5,7 @@
   nav.navbar{display:none!important}
   body{background:#fffbeb}
   #hofTopBar{position:sticky;top:0;z-index:200;background:#fff;border-bottom:1px solid #fde68a;padding:10px 16px;display:flex;align-items:center;gap:10px}
-  #hofTopBar a.back{color:#374151;text-decoration:none;font-size:20px}
+  #hofTopBar a.back{color:#192338;text-decoration:none;font-size:20px}
   #hofTopBar h2{font-size:16px;font-weight:900;color:#111;margin:0;flex:1}
 
   .hof-hero{background:linear-gradient(135deg,#ca8a04,#d97706);padding:20px 16px;text-align:center;color:#fff}
@@ -19,7 +19,7 @@
   .hof-cat.active{background:#fde68a;color:#78350f;border-color:#fbbf24}
   .hof-years{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
   .hof-years::-webkit-scrollbar{display:none}
-  .hof-year{flex-shrink:0;padding:4px 10px;border-radius:16px;font-size:11px;font-weight:800;text-decoration:none;background:#f3f4f6;color:#374151;border:1.5px solid transparent}
+  .hof-year{flex-shrink:0;padding:4px 10px;border-radius:16px;font-size:11px;font-weight:800;text-decoration:none;background:#f3f4f6;color:#192338;border:1.5px solid transparent}
   .hof-year.active{background:#fde68a;color:#78350f;border-color:#fbbf24}
 
   .hof-fab{position:fixed;bottom:80px;right:16px;z-index:100;background:linear-gradient(135deg,#ca8a04,#d97706);color:#fff;border:none;width:52px;height:52px;border-radius:50%;font-size:22px;cursor:pointer;box-shadow:0 4px 14px rgba(202,138,4,.4);display:flex;align-items:center;justify-content:center;text-decoration:none}
@@ -32,14 +32,14 @@
   .rank-1 .hof-rank-badge{background:linear-gradient(135deg,#ca8a04,#f59e0b);font-size:16px}
   .rank-2 .hof-rank-badge{background:#9ca3af}
   .rank-3 .hof-rank-badge{background:#b45309}
-  .hof-rank-badge.other{background:#e5e7eb;color:#374151}
+  .hof-rank-badge.other{background:#e5e7eb;color:#192338}
   .hof-card-img{width:100%;max-height:160px;object-fit:cover;display:block}
   .hof-card-body{padding:14px}
   .hof-top{display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap}
   .hof-badge{font-size:10px;font-weight:800;padding:3px 10px;border-radius:8px;background:#fef3c7;color:#ca8a04}
   .hof-year-tag{font-size:10px;font-weight:800;color:#6b7280;background:#f3f4f6;padding:3px 8px;border-radius:6px;margin-left:auto}
   .hof-name{font-size:17px;font-weight:900;color:#111;margin-bottom:3px}
-  .hof-achievement{font-size:13px;color:#374151;font-style:italic;margin-bottom:6px}
+  .hof-achievement{font-size:13px;color:#192338;font-style:italic;margin-bottom:6px}
   .hof-desc{font-size:12px;color:#6b7280;line-height:1.5}
   .hof-meta{font-size:11px;color:#9ca3af;margin-top:6px}
   .hof-actions{display:flex;border-top:1px solid #fef3c7;margin-top:10px}
@@ -108,7 +108,7 @@
   {% else %}
   <div class="hof-empty">
     <div style="font-size:3rem;margin-bottom:8px">🏆</div>
-    <p style="font-weight:700;color:#374151;margin-bottom:4px">No nominees yet</p>
+    <p style="font-weight:700;color:#192338;margin-bottom:4px">No nominees yet</p>
     <p style="font-size:13px">Nominate a top achiever from your community!</p>
     {% if request.user.is_authenticated %}
     <a href="/community/hall-of-fame/nominate/" style="display:inline-block;margin-top:12px;background:#ca8a04;color:#fff;padding:10px 24px;border-radius:24px;font-weight:800;font-size:13px;text-decoration:none">Nominate Someone</a>

@@ -76,7 +76,7 @@
         if (input.value.replace(/\D/g, '') !== pin) return;
         if (!res) {
           lastPin = '';
-          hint.style.color = '#e65100';
+          hint.style.color = '#f2541b';
           hint.textContent = '⚠️ PIN code not found';
           return;
         }

@@ -13,7 +13,7 @@
     <h2 style="font-size:22px;font-weight:900;color:#191919;margin-bottom:6px">Your Free Week Has Ended</h2>
     <p style="color:#666;font-size:14px">Upgrade <strong>{{ job.title }}</strong> to stay visible to job seekers for 12 more weeks</p>
     {% else %}
-    <div style="width:64px;height:64px;background:#e8f0fe;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;font-size:28px">
+    <div style="width:64px;height:64px;background:#fff1e5;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;font-size:28px">
       🚀
     </div>
     <h2 style="font-size:22px;font-weight:900;color:#191919;margin-bottom:6px">Job Approved! Choose a Plan</h2>
@@ -24,10 +24,10 @@
   {% if is_upgrade %}
   <!-- ── UPGRADE MODE: only ₹999 option ── -->
   <div id="card-paid" onclick="selectPlan('paid')"
-       style="border:2px solid #e65100;border-radius:16px;padding:28px 20px;cursor:pointer;text-align:center;background:#fff8f5;margin-bottom:24px">
+       style="border:2px solid #f2541b;border-radius:16px;padding:28px 20px;cursor:pointer;text-align:center;background:#fff8f5;margin-bottom:24px">
     <div style="font-size:36px;margin-bottom:10px">⭐</div>
     <div style="font-size:13px;color:#888;margin-bottom:4px">12 Weeks Plan</div>
-    <div style="font-size:38px;font-weight:900;color:#e65100">₹999</div>
+    <div style="font-size:38px;font-weight:900;color:#f2541b">₹999</div>
     <div style="font-size:13px;color:#555;margin:8px 0 12px">Your job stays live for 12 weeks after payment</div>
     <div style="background:#fff3cd;color:#856404;font-size:12px;font-weight:700;padding:5px 14px;border-radius:20px;display:inline-block">
       <i class="fas fa-shield-alt"></i> Admin verified payment
@@ -64,7 +64,7 @@
         <input type="file" id="ss-input" name="screenshot" accept="image/*" required style="display:none"
                onchange="document.getElementById('ss-label').textContent=this.files[0]?this.files[0].name:'Tap to select screenshot'">
       </div>
-      <button type="submit" style="width:100%;padding:14px;background:#e65100;color:#fff;border:none;border-radius:10px;font-size:15px;font-weight:800;cursor:pointer">
+      <button type="submit" style="width:100%;padding:14px;background:#f2541b;color:#fff;border:none;border-radius:10px;font-size:15px;font-weight:800;cursor:pointer">
         <i class="fas fa-paper-plane"></i> Submit ₹999 Payment &amp; Upgrade (12 Weeks)
       </button>
     </form>
@@ -87,10 +87,10 @@
     <!-- Paid Card -->
     <div id="card-paid" onclick="selectPlan('paid')"
          style="border:2px solid #e0e0e0;border-radius:16px;padding:22px 16px;cursor:pointer;text-align:center;transition:all .2s;position:relative;overflow:hidden">
-      <div style="position:absolute;top:10px;right:-22px;background:#e65100;color:#fff;font-size:10px;font-weight:900;padding:3px 30px;transform:rotate(45deg)">50% OFF</div>
+      <div style="position:absolute;top:10px;right:-22px;background:#f2541b;color:#fff;font-size:10px;font-weight:900;padding:3px 30px;transform:rotate(45deg)">50% OFF</div>
       <div style="font-size:32px;margin-bottom:8px">⭐</div>
       <div style="font-size:13px;color:#aaa;text-decoration:line-through">₹999</div>
-      <div style="font-size:26px;font-weight:900;color:#e65100">₹499</div>
+      <div style="font-size:26px;font-weight:900;color:#f2541b">₹499</div>
       <div style="font-size:13px;color:#555;margin:6px 0 10px">12 Weeks</div>
       <div style="background:#fff3cd;color:#856404;font-size:11px;font-weight:700;padding:4px 10px;border-radius:20px;display:inline-block">Best Value</div>
     </div>
@@ -101,7 +101,7 @@
     <div style="display:grid;grid-template-columns:1fr 80px 80px;gap:8px;align-items:center;padding-bottom:8px;border-bottom:1px solid #e8e8e8">
       <div style="font-weight:700;color:#444;font-size:12px">Feature</div>
       <div style="text-align:center;font-weight:700;color:#2e7d32;font-size:12px">Free</div>
-      <div style="text-align:center;font-weight:700;color:#e65100;font-size:12px">₹499</div>
+      <div style="text-align:center;font-weight:700;color:#f2541b;font-size:12px">₹499</div>
     </div>
     {% for label, free_val, paid_val in benefits_data %}
     <div style="display:grid;grid-template-columns:1fr 80px 80px;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid #f0f0f0">
@@ -113,7 +113,7 @@
     <div style="display:grid;grid-template-columns:1fr 80px 80px;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid #f0f0f0">
       <div style="color:#555">Visibility</div>
       <div style="text-align:center;font-size:13px">7 days</div>
-      <div style="text-align:center;font-size:13px;color:#e65100;font-weight:700">84 days</div>
+      <div style="text-align:center;font-size:13px;color:#f2541b;font-weight:700">84 days</div>
     </div>
     <div style="display:grid;grid-template-columns:1fr 80px 80px;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid #f0f0f0">
       <div style="color:#555">Seeker notifications</div>
@@ -122,7 +122,7 @@
     </div>
     <div style="display:grid;grid-template-columns:1fr 80px 80px;gap:8px;align-items:center;padding:6px 0">
       <div style="color:#555">Upgrade after expiry</div>
-      <div style="text-align:center;font-size:12px;color:#e65100">₹999</div>
+      <div style="text-align:center;font-size:12px;color:#f2541b">₹999</div>
       <div style="text-align:center">—</div>
     </div>
     {% endfor %}
@@ -170,7 +170,7 @@
         <input type="file" id="ss-input" name="screenshot" accept="image/*" required style="display:none"
                onchange="document.getElementById('ss-label').textContent=this.files[0]?this.files[0].name:'Tap to select screenshot'">
       </div>
-      <button type="submit" style="width:100%;padding:14px;background:#e65100;color:#fff;border:none;border-radius:10px;font-size:15px;font-weight:800;cursor:pointer">
+      <button type="submit" style="width:100%;padding:14px;background:#f2541b;color:#fff;border:none;border-radius:10px;font-size:15px;font-weight:800;cursor:pointer">
         <i class="fas fa-paper-plane"></i> Submit ₹499 Payment &amp; Go Live (12 Weeks)
       </button>
     </form>
@@ -191,7 +191,7 @@
       freeSection.style.display = 'block';
       paidSection.style.display = 'none';
     } else {
-      paidCard.style.borderColor = '#e65100';
+      paidCard.style.borderColor = '#f2541b';
       paidCard.style.background = '#fff8f5';
       freeCard.style.borderColor = '#e0e0e0';
       freeCard.style.background = '#fff';

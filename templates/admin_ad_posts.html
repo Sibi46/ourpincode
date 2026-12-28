@@ -5,10 +5,10 @@
 
   <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:22px">
     <div>
-      <h1 style="font-size:22px;font-weight:900;color:#111;margin:0 0 4px"><i class="fas fa-bullhorn" style="color:#0a66c2"></i> Ad Management</h1>
+      <h1 style="font-size:22px;font-weight:900;color:#111;margin:0 0 4px"><i class="fas fa-bullhorn" style="color:#192338"></i> Ad Management</h1>
       <p style="font-size:13px;color:#888;margin:0">Review advertisements and renewal payments</p>
     </div>
-    <a href="/super-admin/" style="font-size:13px;color:#0a66c2;text-decoration:none"><i class="fas fa-arrow-left"></i> Dashboard</a>
+    <a href="/super-admin/" style="font-size:13px;color:#192338;text-decoration:none"><i class="fas fa-arrow-left"></i> Dashboard</a>
   </div>
 
   {% if messages %}
@@ -21,7 +21,7 @@
 
   <!-- Settings panel -->
   <div style="background:#fff;border:1.5px solid #e5e7eb;border-radius:14px;padding:20px;margin-bottom:24px">
-    <div style="font-size:14px;font-weight:800;color:#111;margin-bottom:14px"><i class="fas fa-cog" style="color:#0a66c2"></i> Ad Renewal Settings</div>
+    <div style="font-size:14px;font-weight:800;color:#111;margin-bottom:14px"><i class="fas fa-cog" style="color:#192338"></i> Ad Renewal Settings</div>
     <form method="POST" action="/super-admin/ad-settings/" style="display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end">
       {% csrf_token %}
       <div style="flex:1;min-width:220px">
@@ -39,24 +39,24 @@
         <input type="number" name="renewal_days" value="{{ settings.renewal_days }}" min="1"
           style="width:100%;padding:9px 12px;border:1.5px solid #d1d5db;border-radius:8px;font-size:14px;box-sizing:border-box;outline:none">
       </div>
-      <button type="submit" style="padding:9px 20px;background:#0a66c2;color:#fff;border:none;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap">
+      <button type="submit" style="padding:9px 20px;background:#192338;color:#fff;border:none;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap">
         <i class="fas fa-save"></i> Save Settings
       </button>
     </form>
     {% if settings.upi_id %}
     <div style="font-size:12px;color:#2e7d32;margin-top:10px;font-weight:700">
-      <i class="fas fa-check-circle"></i> Active UPI: <span style="color:#0a66c2">{{ settings.upi_id }}</span> &nbsp;·&nbsp; ₹{{ settings.renewal_price }} / {{ settings.renewal_days }} days
+      <i class="fas fa-check-circle"></i> Active UPI: <span style="color:#192338">{{ settings.upi_id }}</span> &nbsp;·&nbsp; ₹{{ settings.renewal_price }} / {{ settings.renewal_days }} days
     </div>
     {% endif %}
   </div>
 
   <!-- Tabs -->
   <div style="display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap">
-    <a href="?tab=ads" style="padding:8px 18px;border-radius:20px;font-size:13px;font-weight:700;text-decoration:none;{% if tab != 'renewals' %}background:#0a66c2;color:#fff{% else %}background:#f0f0f0;color:#555{% endif %}">
+    <a href="?tab=ads" style="padding:8px 18px;border-radius:20px;font-size:13px;font-weight:700;text-decoration:none;{% if tab != 'renewals' %}background:#192338;color:#fff{% else %}background:#f0f0f0;color:#555{% endif %}">
       <i class="fas fa-bullhorn"></i> Ads
       {% if pending_count %}<span style="background:rgba(0,0,0,.15);border-radius:10px;padding:1px 7px;font-size:11px;margin-left:4px">{{ pending_count }}</span>{% endif %}
     </a>
-    <a href="?tab=renewals" style="padding:8px 18px;border-radius:20px;font-size:13px;font-weight:700;text-decoration:none;{% if tab == 'renewals' %}background:#e65100;color:#fff{% else %}background:#fff3e0;color:#e65100{% endif %}">
+    <a href="?tab=renewals" style="padding:8px 18px;border-radius:20px;font-size:13px;font-weight:700;text-decoration:none;{% if tab == 'renewals' %}background:#f2541b;color:#fff{% else %}background:#fff3e0;color:#f2541b{% endif %}">
       <i class="fas fa-redo"></i> Renewals
       {% if renewal_count %}<span style="background:rgba(0,0,0,.15);border-radius:10px;padding:1px 7px;font-size:11px;margin-left:4px">{{ renewal_count }}</span>{% endif %}
     </a>
@@ -89,17 +89,17 @@
         <!-- Payment info -->
         <div style="min-width:180px">
           <div style="font-size:12px;color:#555;font-weight:700;margin-bottom:6px"><i class="fas fa-receipt" style="color:#f3a000"></i> Payment Info</div>
-          <div style="font-size:12px;color:#333;margin-bottom:3px">Amount: <strong style="color:#0a66c2">₹{{ r.amount }}</strong></div>
+          <div style="font-size:12px;color:#333;margin-bottom:3px">Amount: <strong style="color:#192338">₹{{ r.amount }}</strong></div>
           <div style="font-size:12px;color:#333;margin-bottom:3px">UTR / Txn ID: <strong>{{ r.transaction_id }}</strong></div>
           <div style="font-size:11px;color:#888"><i class="fas fa-clock"></i> Submitted {{ r.created_at|date:"d M Y, H:i" }}</div>
         </div>
         <!-- Screenshot -->
         <div style="flex-shrink:0">
-          <div style="font-size:12px;color:#555;font-weight:700;margin-bottom:6px"><i class="fas fa-image" style="color:#0a66c2"></i> Screenshot</div>
+          <div style="font-size:12px;color:#555;font-weight:700;margin-bottom:6px"><i class="fas fa-image" style="color:#192338"></i> Screenshot</div>
           <a href="{{ r.screenshot.url }}" target="_blank">
             <img src="{{ r.screenshot.url }}" style="width:100px;height:80px;object-fit:cover;border-radius:8px;border:1.5px solid #e5e7eb;display:block">
           </a>
-          <div style="font-size:10px;color:#0a66c2;text-align:center;margin-top:3px">Tap to enlarge</div>
+          <div style="font-size:10px;color:#192338;text-align:center;margin-top:3px">Tap to enlarge</div>
         </div>
       </div>
 
@@ -147,7 +147,7 @@
 
   <!-- Status filter tabs -->
   <div style="display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap">
-    <a href="?tab=ads" style="padding:6px 14px;border-radius:20px;font-size:12px;font-weight:700;text-decoration:none;{% if not status_filter %}background:#0a66c2;color:#fff{% else %}background:#f0f0f0;color:#555{% endif %}">All</a>
+    <a href="?tab=ads" style="padding:6px 14px;border-radius:20px;font-size:12px;font-weight:700;text-decoration:none;{% if not status_filter %}background:#192338;color:#fff{% else %}background:#f0f0f0;color:#555{% endif %}">All</a>
     <a href="?tab=ads&status=pending" style="padding:6px 14px;border-radius:20px;font-size:12px;font-weight:700;text-decoration:none;{% if status_filter == 'pending' %}background:#f59e0b;color:#fff{% else %}background:#fff8e1;color:#92400e{% endif %}">
       Pending {% if pending_count %}<span style="background:rgba(0,0,0,.15);border-radius:10px;padding:1px 6px;font-size:10px">{{ pending_count }}</span>{% endif %}
     </a>
@@ -183,7 +183,7 @@
               <span style="padding:4px 12px;border-radius:20px;font-size:12px;font-weight:700;background:#fce4ec;color:#c62828">Rejected</span>
             {% endif %}
             {% if ad.pincode %}
-            <span style="font-size:11px;background:#f0f9ff;color:#0369a1;padding:3px 10px;border-radius:20px;font-weight:700"><i class="fas fa-map-marker-alt"></i> {{ ad.pincode }}</span>
+            <span style="font-size:11px;background:#f0f9ff;color:#192338;padding:3px 10px;border-radius:20px;font-weight:700"><i class="fas fa-map-marker-alt"></i> {{ ad.pincode }}</span>
             {% endif %}
           </div>
           <div style="font-size:16px;font-weight:800;color:#111;margin-bottom:4px">{{ ad.company_name }}</div>
@@ -192,7 +192,7 @@
             <span><i class="fas fa-user"></i> {{ ad.user.get_full_name|default:ad.user.username }} ({{ ad.user.phone }})</span>
             <span><i class="fas fa-clock"></i> {{ ad.created_at|date:"d M Y" }}</span>
             {% if ad.expires_at %}<span {% if ad.is_expired %}style="color:#c62828;font-weight:700"{% elif ad.is_live %}style="color:#166534;font-weight:700"{% endif %}><i class="fas fa-calendar"></i> {% if ad.is_expired %}Expired{% else %}Valid till{% endif %} {{ ad.expires_at|date:"d M Y" }}</span>{% endif %}
-            {% if ad.website %}<span><a href="{{ ad.website }}" target="_blank" style="color:#0a66c2"><i class="fas fa-external-link-alt"></i> Link</a></span>{% endif %}
+            {% if ad.website %}<span><a href="{{ ad.website }}" target="_blank" style="color:#192338"><i class="fas fa-external-link-alt"></i> Link</a></span>{% endif %}
             {% if ad.views %}<span><i class="fas fa-eye"></i> {{ ad.views }} views</span>{% endif %}
           </div>
         </div>

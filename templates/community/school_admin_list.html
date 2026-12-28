@@ -5,9 +5,9 @@
   nav.navbar{display:none!important}
   body{background:#f4f6f9}
   .sa-topbar{position:sticky;top:0;z-index:100;background:#fff;border-bottom:1px solid #e5e7eb;padding:14px 20px;display:flex;align-items:center;gap:12px}
-  .sa-topbar a{color:#374151;text-decoration:none;font-size:20px}
+  .sa-topbar a{color:#192338;text-decoration:none;font-size:20px}
   .sa-topbar h2{font-size:16px;font-weight:900;color:#111;margin:0;flex:1}
-  .sa-topbar .badge{background:#e0e7ff;color:#4338ca;font-size:12px;font-weight:700;padding:3px 10px;border-radius:20px}
+  .sa-topbar .badge{background:#e0e7ff;color:#192338;font-size:12px;font-weight:700;padding:3px 10px;border-radius:20px}
   .sa-body{max-width:900px;margin:0 auto;padding:20px 16px 80px}
   .school-card{background:#fff;border-radius:14px;border:1.5px solid #e5e7eb;padding:16px 18px;margin-bottom:12px;display:flex;align-items:center;gap:14px}
   .school-logo{width:52px;height:52px;border-radius:10px;object-fit:cover;background:#e0e7ff;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0}
@@ -52,7 +52,7 @@
         </div>
       </div>
       <div style="display:flex;gap:8px;align-items:center;flex-shrink:0">
-        <a href="/community/school-corner/{{ school.pk }}/" style="background:#e0e7ff;color:#4338ca;border:none;padding:8px 14px;border-radius:8px;font-size:12px;font-weight:700;text-decoration:none">View</a>
+        <a href="/community/school-corner/{{ school.pk }}/" style="background:#e0e7ff;color:#192338;border:none;padding:8px 14px;border-radius:8px;font-size:12px;font-weight:700;text-decoration:none">View</a>
         <form method="post" action="/community/school-corner/{{ school.pk }}/delete/" onsubmit="return confirm('Delete {{ school.name }}? This cannot be undone.')">
           {% csrf_token %}
           <button type="submit" class="del-btn"><i class="fas fa-trash"></i> Delete</button>

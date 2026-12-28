@@ -5,10 +5,10 @@
 
   <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px">
     <div>
-      <h1 style="font-size:24px;font-weight:900;color:#111;margin:0 0 4px"><i class="fas fa-bolt" style="color:#7c3aed"></i> Manage Flicks</h1>
+      <h1 style="font-size:24px;font-weight:900;color:#111;margin:0 0 4px"><i class="fas fa-bolt" style="color:#192338"></i> Manage Flicks</h1>
       <p style="font-size:13px;color:#888;margin:0">{{ flicks.count }} total flicks</p>
     </div>
-    <a href="/super-admin/" style="font-size:13px;color:#0a66c2;text-decoration:none"><i class="fas fa-arrow-left"></i> Back to Dashboard</a>
+    <a href="/super-admin/" style="font-size:13px;color:#192338;text-decoration:none"><i class="fas fa-arrow-left"></i> Back to Dashboard</a>
   </div>
 
   {% if messages %}
@@ -22,7 +22,7 @@
   {% include 'includes/flick_review_queue.html' %}
   <!-- ── Ad Settings ── -->
   <div style="background:#fff;border:1.5px solid #e5e7eb;border-radius:14px;padding:20px;margin-bottom:24px">
-    <h3 style="font-size:15px;font-weight:900;color:#111;margin:0 0 16px"><i class="fas fa-cog" style="color:#0a66c2"></i> Advertise Plan Settings</h3>
+    <h3 style="font-size:15px;font-weight:900;color:#111;margin:0 0 16px"><i class="fas fa-cog" style="color:#192338"></i> Advertise Plan Settings</h3>
     <form method="POST" style="display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end">
       {% csrf_token %}
       <input type="hidden" name="action" value="save_settings">
@@ -41,7 +41,7 @@
         <input type="number" name="duration_days" value="{{ settings.duration_days }}"
           style="padding:8px 12px;border:1.5px solid #dde1ea;border-radius:8px;font-size:13px;font-weight:700;width:100px">
       </div>
-      <button type="submit" style="padding:8px 20px;background:#0a66c2;color:#fff;border:none;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer">
+      <button type="submit" style="padding:8px 20px;background:#192338;color:#fff;border:none;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer">
         Save Settings
       </button>
     </form>
@@ -63,7 +63,7 @@
             ₹{{ pay.amount }} for {{ pay.duration_days }} days
           </div>
           <div style="font-size:12px;color:#666;margin-top:2px">
-            Transaction ID: <strong style="color:#0a66c2;font-family:monospace">{{ pay.transaction_id }}</strong>
+            Transaction ID: <strong style="color:#192338;font-family:monospace">{{ pay.transaction_id }}</strong>
           </div>
           <div style="font-size:11px;color:#aaa;margin-top:2px">Submitted: {{ pay.created_at|date:"d M Y, H:i" }}</div>
         </div>
@@ -99,7 +99,7 @@
   </div>
   {% else %}
   <div style="background:#fff;border:1.5px solid #e5e7eb;border-radius:14px;padding:20px">
-    <h3 style="font-size:15px;font-weight:900;color:#111;margin:0 0 16px"><i class="fas fa-list" style="color:#7c3aed"></i> All Flicks</h3>
+    <h3 style="font-size:15px;font-weight:900;color:#111;margin:0 0 16px"><i class="fas fa-list" style="color:#192338"></i> All Flicks</h3>
     <div style="display:grid;gap:14px">
       {% for flick in flicks %}
       <div style="border:1.5px solid #e5e7eb;border-radius:12px;padding:14px;display:flex;gap:14px;align-items:flex-start{% if flick.is_active_promoted %};border-color:#c4b5fd;background:#faf5ff{% endif %}">
@@ -111,7 +111,7 @@
           {% elif flick.video %}
             <i class="fas fa-play-circle" style="font-size:26px;color:#fff"></i>
           {% else %}
-            <i class="fas fa-bolt" style="font-size:26px;color:#7c3aed"></i>
+            <i class="fas fa-bolt" style="font-size:26px;color:#192338"></i>
           {% endif %}
         </div>
 
@@ -121,16 +121,16 @@
             {{ flick.user.get_full_name|default:flick.user.username }}
             <span style="font-size:11px;color:#888;font-weight:400">({{ flick.user.phone }})</span>
             {% if flick.is_active_promoted %}
-            <span style="background:#7c3aed;color:#fff;font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px;margin-left:6px">⭐ SPONSORED</span>
+            <span style="background:#192338;color:#fff;font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px;margin-left:6px">⭐ SPONSORED</span>
             {% elif flick.is_promoted %}
-            <span style="background:#0a66c2;color:#fff;font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px;margin-left:6px">⭐ {{ flick.advertise_plan|upper }}</span>
+            <span style="background:#192338;color:#fff;font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px;margin-left:6px">⭐ {{ flick.advertise_plan|upper }}</span>
             {% endif %}
           </div>
           {% if flick.title %}<div style="font-size:12px;font-weight:700;color:#333;margin-bottom:2px">{{ flick.title }}</div>{% endif %}
           {% if flick.caption %}<div style="font-size:11px;color:#666;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:380px">{{ flick.caption }}</div>{% endif %}
           <div style="font-size:11px;color:#aaa;margin-top:3px">
             {{ flick.get_moderation_status_display }} · {{ flick.created_at|date:"d M Y, H:i" }} &nbsp;·&nbsp; ❤️ {{ flick.like_count }} &nbsp;·&nbsp; 💬 {{ flick.comments.count }}
-            {% if flick.promoted_until %}&nbsp;·&nbsp; <span style="color:#7c3aed;font-weight:700">Promoted until {{ flick.promoted_until|date:"d M Y" }}</span>{% endif %}
+            {% if flick.promoted_until %}&nbsp;·&nbsp; <span style="color:#192338;font-weight:700">Promoted until {{ flick.promoted_until|date:"d M Y" }}</span>{% endif %}
           </div>
         </div>
 
@@ -146,7 +146,7 @@
               <option value="premium"  {% if flick.advertise_plan == 'premium'  %}selected{% endif %}>Premium</option>
               <option value="featured" {% if flick.advertise_plan == 'featured' %}selected{% endif %}>Featured</option>
             </select>
-            <button type="submit" style="padding:5px 10px;background:#0a66c2;color:#fff;border:none;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer">Set</button>
+            <button type="submit" style="padding:5px 10px;background:#192338;color:#fff;border:none;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer">Set</button>
           </form>
           <form method="POST" onsubmit="return confirm('Delete this flick?')">
             {% csrf_token %}

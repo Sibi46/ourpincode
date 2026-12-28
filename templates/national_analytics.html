@@ -34,22 +34,22 @@
 
 <div class="ap-two-col">
   <div class="ap-card">
-    <div class="ap-card-header"><h3><i class="fas fa-briefcase" style="color:#0a66c2"></i> Jobs by Collar Type</h3></div>
+    <div class="ap-card-header"><h3><i class="fas fa-briefcase" style="color:#192338"></i> Jobs by Collar Type</h3></div>
     <canvas id="collarChart" height="200"></canvas>
   </div>
   <div class="ap-card">
-    <div class="ap-card-header"><h3><i class="fas fa-bullhorn" style="color:#e65100"></i> Advertisers by Status</h3></div>
+    <div class="ap-card-header"><h3><i class="fas fa-bullhorn" style="color:#f2541b"></i> Advertisers by Status</h3></div>
     <canvas id="advChart" height="200"></canvas>
   </div>
 </div>
 
 <div class="ap-card">
-  <div class="ap-card-header"><h3><i class="fas fa-file-alt" style="color:#6a1b9a"></i> Applications by Status</h3></div>
+  <div class="ap-card-header"><h3><i class="fas fa-file-alt" style="color:#192338"></i> Applications by Status</h3></div>
   <canvas id="appChart" height="80"></canvas>
 </div>
 
 <div class="ap-card">
-  <div class="ap-card-header"><h3><i class="fas fa-flag" style="color:#0a66c2"></i> States by Districts</h3></div>
+  <div class="ap-card-header"><h3><i class="fas fa-flag" style="color:#192338"></i> States by Districts</h3></div>
   <div class="ap-table-wrap">
     <table class="ap-table">
       <thead><tr><th>#</th><th>State</th><th>Code</th><th>Districts</th><th>Status</th></tr></thead>
@@ -61,7 +61,7 @@
           <td><code style="background:#f0f0f0;padding:2px 8px;border-radius:5px">{{ s.code }}</code></td>
           <td>
             <div style="display:flex;align-items:center;gap:10px">
-              <div style="background:#e8f0fe;border-radius:4px;height:8px;width:{{ s.d_count }}0px;max-width:120px"></div>
+              <div style="background:#fff1e5;border-radius:4px;height:8px;width:{{ s.d_count }}0px;max-width:120px"></div>
               <strong>{{ s.d_count }}</strong>
             </div>
           </td>
@@ -78,7 +78,7 @@ new Chart(document.getElementById('collarChart'), {
   type: 'doughnut',
   data: {
     labels: ['White Collar', 'Blue Collar'],
-    datasets: [{ data: [{{ jobs_by_collar.white }}, {{ jobs_by_collar.blue }}], backgroundColor: ['#0a66c2','#e65100'], borderWidth: 0 }]
+    datasets: [{ data: [{{ jobs_by_collar.white }}, {{ jobs_by_collar.blue }}], backgroundColor: ['#192338','#f2541b'], borderWidth: 0 }]
   },
   options: { plugins: { legend: { position: 'bottom' } }, cutout: '65%' }
 });
@@ -86,7 +86,7 @@ new Chart(document.getElementById('advChart'), {
   type: 'doughnut',
   data: {
     labels: ['Pending','Approved','Rejected','Suspended'],
-    datasets: [{ data: [{{ advertisers_by_status.pending|default:0 }},{{ advertisers_by_status.approved|default:0 }},{{ advertisers_by_status.rejected|default:0 }},{{ advertisers_by_status.suspended|default:0 }}], backgroundColor: ['#f57f17','#2e7d32','#c62828','#6a1b9a'], borderWidth: 0 }]
+    datasets: [{ data: [{{ advertisers_by_status.pending|default:0 }},{{ advertisers_by_status.approved|default:0 }},{{ advertisers_by_status.rejected|default:0 }},{{ advertisers_by_status.suspended|default:0 }}], backgroundColor: ['#f57f17','#2e7d32','#c62828','#192338'], borderWidth: 0 }]
   },
   options: { plugins: { legend: { position: 'bottom' } }, cutout: '65%' }
 });
@@ -94,7 +94,7 @@ const appLabels = [{% for s in apps_by_status.keys %}'{{ s }}',{% endfor %}];
 const appData   = [{% for c in apps_by_status.values %}{{ c }},{% endfor %}];
 new Chart(document.getElementById('appChart'), {
   type: 'bar',
-  data: { labels: appLabels, datasets: [{ label: 'Applications', data: appData, backgroundColor: '#0a66c2', borderRadius: 6 }] },
+  data: { labels: appLabels, datasets: [{ label: 'Applications', data: appData, backgroundColor: '#192338', borderRadius: 6 }] },
   options: { plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, ticks: { precision: 0 } } } }
 });
 </script>

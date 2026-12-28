@@ -4,41 +4,41 @@
 
 {% block extra_css %}
 <style>
-.vr-hero{background:linear-gradient(135deg,#7c3aed,#4f46e5);color:#fff;padding:2.5rem 1rem;text-align:center}
+.vr-hero{background:linear-gradient(135deg,#192338,#192338);color:#fff;padding:2.5rem 1rem;text-align:center}
 .vr-hero h1{margin:0 0 .4rem;font-size:1.6rem;font-weight:900}
 .vr-hero p{margin:0;opacity:.85;font-size:.95rem}
 
 .vr-wrap{max-width:760px;margin:2rem auto;padding:0 1rem 3rem}
 
 .vr-card{background:#fff;border-radius:14px;box-shadow:0 2px 16px rgba(0,0,0,.08);overflow:hidden;margin-bottom:1.4rem}
-.vr-card-head{background:#f8f7ff;border-bottom:1px solid #ede9fe;padding:.75rem 1.2rem;display:flex;align-items:center;gap:.6rem}
-.vr-card-head h3{margin:0;font-size:.9rem;font-weight:800;color:#4f46e5}
-.vr-card-head i{color:#7c3aed;font-size:1rem}
+.vr-card-head{background:#f8f7ff;border-bottom:1px solid #fff1e5;padding:.75rem 1.2rem;display:flex;align-items:center;gap:.6rem}
+.vr-card-head h3{margin:0;font-size:.9rem;font-weight:800;color:#192338}
+.vr-card-head i{color:#192338;font-size:1rem}
 .vr-card-body{padding:1.2rem}
 
 .form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
 @media(max-width:580px){.form-row{grid-template-columns:1fr}}
 
 .form-group{margin-bottom:1rem}
-.form-group label{display:block;font-size:.8rem;font-weight:700;color:#374151;margin-bottom:.35rem}
+.form-group label{display:block;font-size:.8rem;font-weight:700;color:#192338;margin-bottom:.35rem}
 .form-group .required{color:#ef4444}
 .form-control{width:100%;padding:.5rem .75rem;border:1.5px solid #d1d5db;border-radius:8px;font-size:.88rem;color:#111;box-sizing:border-box;transition:border-color .15s}
-.form-control:focus{outline:none;border-color:#7c3aed;box-shadow:0 0 0 3px rgba(124,58,237,.12)}
+.form-control:focus{outline:none;border-color:#192338;box-shadow:0 0 0 3px rgba(124,58,237,.12)}
 textarea.form-control{resize:vertical}
 select.form-control{background:#fff}
 
 .file-hint{font-size:.72rem;color:#6b7280;margin-top:.25rem}
 .errorlist{list-style:none;padding:0;margin:.3rem 0 0;color:#dc2626;font-size:.78rem}
 
-.vr-submit{display:block;width:100%;padding:.8rem;background:#7c3aed;color:#fff;border:none;border-radius:10px;font-size:1rem;font-weight:800;cursor:pointer;transition:background .15s;margin-top:.5rem}
-.vr-submit:hover{background:#6d28d9}
+.vr-submit{display:block;width:100%;padding:.8rem;background:#192338;color:#fff;border:none;border-radius:10px;font-size:1rem;font-weight:800;cursor:pointer;transition:background .15s;margin-top:.5rem}
+.vr-submit:hover{background:#192338}
 
 .vr-login-note{text-align:center;font-size:.82rem;color:#6b7280;margin-top:1rem}
-.vr-login-note a{color:#7c3aed;font-weight:700}
+.vr-login-note a{color:#192338;font-weight:700}
 
 .badge-steps{display:flex;justify-content:center;gap:1.5rem;margin:1.5rem 0;flex-wrap:wrap}
 .step-badge{display:flex;align-items:center;gap:.4rem;font-size:.8rem;color:#6b7280}
-.step-badge .num{width:24px;height:24px;border-radius:50%;background:#7c3aed;color:#fff;display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:800;flex-shrink:0}
+.step-badge .num{width:24px;height:24px;border-radius:50%;background:#192338;color:#fff;display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:800;flex-shrink:0}
 .step-badge.done .num{background:#059669}
 </style>
 {% endblock %}
@@ -177,7 +177,7 @@ select.form-control{background:#fff}
       <div class="vr-card-head"><i class="fas fa-share-alt"></i><h3>Social Media <small style="font-weight:400;color:#6b7280">(Optional)</small></h3></div>
       <div class="vr-card-body">
         <div class="form-group">
-          <label><i class="fab fa-facebook" style="color:#1877f2"></i> Facebook</label>
+          <label><i class="fab fa-facebook" style="color:#192338"></i> Facebook</label>
           {{ form.facebook }}
         </div>
         <div class="form-group">
@@ -185,7 +185,7 @@ select.form-control{background:#fff}
           {{ form.instagram }}
         </div>
         <div class="form-group">
-          <label><i class="fab fa-twitter" style="color:#1da1f2"></i> Twitter / X</label>
+          <label><i class="fab fa-twitter" style="color:#192338"></i> Twitter / X</label>
           {{ form.twitter }}
         </div>
       </div>

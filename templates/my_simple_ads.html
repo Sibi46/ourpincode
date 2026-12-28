@@ -8,7 +8,7 @@
       <h1 style="font-size:22px;font-weight:900;color:#111;margin:0 0 4px"><i class="fas fa-bullhorn" style="color:#f3a000"></i> My Ads</h1>
       <p style="font-size:13px;color:#888;margin:0">{{ ads.count }} ad{{ ads.count|pluralize }} submitted</p>
     </div>
-    <a href="/ads/post/" style="display:inline-flex;align-items:center;gap:7px;padding:10px 22px;background:#0a66c2;color:#fff;border-radius:22px;font-size:13px;font-weight:700;text-decoration:none">
+    <a href="/ads/post/" style="display:inline-flex;align-items:center;gap:7px;padding:10px 22px;background:#192338;color:#fff;border-radius:22px;font-size:13px;font-weight:700;text-decoration:none">
       <i class="fas fa-plus"></i> Post New Ad
     </a>
   </div>
@@ -26,7 +26,7 @@
     <div style="font-size:48px;margin-bottom:12px">📢</div>
     <h4 style="font-size:16px;font-weight:700;color:#444;margin-bottom:8px">No ads posted yet</h4>
     <p style="font-size:13px;color:#888;margin-bottom:20px">Post your first ad — 1 month free after admin approval</p>
-    <a href="/ads/post/" style="display:inline-flex;align-items:center;gap:7px;padding:12px 28px;background:#0a66c2;color:#fff;border-radius:22px;font-size:14px;font-weight:700;text-decoration:none">
+    <a href="/ads/post/" style="display:inline-flex;align-items:center;gap:7px;padding:12px 28px;background:#192338;color:#fff;border-radius:22px;font-size:14px;font-weight:700;text-decoration:none">
       <i class="fas fa-plus"></i> Post an Ad
     </a>
   </div>
@@ -69,13 +69,13 @@
         </div>
         <div style="flex:1;padding:14px 16px">
           <div style="font-size:15px;font-weight:800;color:#111;margin-bottom:3px">{{ ad.company_name }}</div>
-          {% if ad.pincode %}<div style="font-size:11px;color:#0369a1;font-weight:700;margin-bottom:4px"><i class="fas fa-map-marker-alt"></i> {{ ad.pincode }}</div>{% endif %}
+          {% if ad.pincode %}<div style="font-size:11px;color:#192338;font-weight:700;margin-bottom:4px"><i class="fas fa-map-marker-alt"></i> {{ ad.pincode }}</div>{% endif %}
           <div style="font-size:12px;color:#666;line-height:1.5;margin-bottom:8px">{{ ad.description|truncatechars:100 }}</div>
 
           <!-- Stats row -->
           <div style="display:flex;flex-wrap:wrap;gap:10px">
             {% if ad.views %}
-            <span style="font-size:12px;background:#f0f9ff;color:#0369a1;padding:4px 10px;border-radius:20px;font-weight:700">
+            <span style="font-size:12px;background:#f0f9ff;color:#192338;padding:4px 10px;border-radius:20px;font-weight:700">
               <i class="fas fa-eye"></i> {{ ad.views }} views
             </span>
             {% endif %}
@@ -122,7 +122,7 @@
             <i class="fas fa-hourglass-half"></i> Renewal payment under review
           </span>
         {% else %}
-          <a href="/ads/{{ ad.pk }}/renew/" style="display:inline-flex;align-items:center;gap:6px;padding:8px 18px;background:#e65100;color:#fff;border-radius:20px;font-size:13px;font-weight:700;text-decoration:none">
+          <a href="/ads/{{ ad.pk }}/renew/" style="display:inline-flex;align-items:center;gap:6px;padding:8px 18px;background:#f2541b;color:#fff;border-radius:20px;font-size:13px;font-weight:700;text-decoration:none">
             <i class="fas fa-redo"></i> Renew — ₹{{ settings.renewal_price }}
           </a>
         {% endif %}

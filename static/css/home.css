@@ -25,7 +25,7 @@
   gap: 8px;
   font-size: 18px;
   font-weight: 800;
-  color: #0a66c2;
+  color: #192338;
   text-decoration: none;
   white-space: nowrap;
 }
@@ -50,11 +50,11 @@
   outline: none;
 }
 
-.nav-search input:focus { border-color: #0a66c2; }
+.nav-search input:focus { border-color: #192338; }
 
 .nav-search button {
   padding: 9px 16px;
-  background: #0a66c2;
+  background: #192338;
   color: #fff;
   border: none;
   border-radius: 0 8px 8px 0;
@@ -77,23 +77,23 @@
   transition: color .2s;
 }
 
-.nav-links a:hover { color: #0a66c2; }
+.nav-links a:hover { color: #192338; }
 
 .btn-signin {
-  border: 1.5px solid #0a66c2;
+  border: 1.5px solid #192338;
   border-radius: 8px;
   padding: 7px 16px;
-  color: #0a66c2 !important;
+  color: #192338 !important;
 }
 
 .btn-join {
-  background: #0a66c2;
+  background: #192338;
   border-radius: 8px;
   padding: 7px 16px;
   color: #fff !important;
 }
 
-.btn-join:hover { background: #004182; }
+.btn-join:hover { background: #192338; }
 
 .hamburger { display: none; cursor: pointer; font-size: 20px; color: #444; margin-left: auto; }
 
@@ -120,7 +120,7 @@
    HERO
 ══════════════════════════════════════════════════════ */
 .hero {
-  background: linear-gradient(135deg, #0a1628 0%, #0a3060 60%, #0a66c2 100%);
+  background: linear-gradient(135deg, #0a1628 0%, #192338 60%, #192338 100%);
   padding: 60px 20px 40px;
   display: flex;
   flex-direction: column;
@@ -205,7 +205,7 @@
 
 .stab.active {
   background: #fff;
-  color: #0a66c2;
+  color: #192338;
 }
 
 /* Search Panel */
@@ -246,7 +246,7 @@
 }
 
 .hs-btn {
-  background: #0a66c2;
+  background: #192338;
   color: #fff;
   border: none;
   border-radius: 10px;
@@ -261,8 +261,8 @@
   transition: background .2s;
 }
 
-.hs-btn:hover { background: #004182; }
-.hs-btn.orange { background: #e65100; }
+.hs-btn:hover { background: #192338; }
+.hs-btn.orange { background: #f2541b; }
 .hs-btn.orange:hover { background: #bf360c; }
 
 .hero-quicklinks {
@@ -322,10 +322,10 @@
   margin: 0 auto 10px;
 }
 
-.hsc-icon.blue   { background: #e8f0fe; color: #0a66c2; }
-.hsc-icon.orange { background: #fff3e0; color: #e65100; }
+.hsc-icon.blue   { background: #fff1e5; color: #192338; }
+.hsc-icon.orange { background: #fff3e0; color: #f2541b; }
 .hsc-icon.green  { background: #e6f4ea; color: #2e7d32; }
-.hsc-icon.purple { background: #f3e5f5; color: #6a1b9a; }
+.hsc-icon.purple { background: #f3e5f5; color: #192338; }
 
 .hsc-stat h3 {
   font-size: 26px;
@@ -341,7 +341,7 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  background: #0a66c2;
+  background: #192338;
   color: #fff;
   text-decoration: none;
   font-size: 15px;
@@ -351,7 +351,7 @@
   transition: background .2s;
 }
 
-.hsc-cta:hover { background: #004182; }
+.hsc-cta:hover { background: #192338; }
 
 /* ══════════════════════════════════════════════════════
    QUICK ACTIONS
@@ -389,10 +389,10 @@
   box-shadow: 0 8px 24px rgba(0,0,0,.12);
 }
 
-.qa-card.employer:hover  { border-color: #0a66c2; }
+.qa-card.employer:hover  { border-color: #192338; }
 .qa-card.seeker:hover    { border-color: #2e7d32; }
-.qa-card.advertiser:hover{ border-color: #e65100; }
-.qa-card.login:hover     { border-color: #6a1b9a; }
+.qa-card.advertiser:hover{ border-color: #f2541b; }
+.qa-card.login:hover     { border-color: #192338; }
 
 .qa-icon {
   width: 44px;
@@ -405,20 +405,20 @@
   flex-shrink: 0;
 }
 
-.qa-card.employer  .qa-icon { background: #e8f0fe; color: #0a66c2; }
+.qa-card.employer  .qa-icon { background: #fff1e5; color: #192338; }
 .qa-card.seeker    .qa-icon { background: #e6f4ea; color: #2e7d32; }
-.qa-card.advertiser.qa-icon { background: #fff3e0; color: #e65100; }
-.qa-card.login     .qa-icon { background: #f3e5f5; color: #6a1b9a; }
+.qa-card.advertiser.qa-icon { background: #fff3e0; color: #f2541b; }
+.qa-card.login     .qa-icon { background: #f3e5f5; color: #192338; }
 
-.qa-card.advertiser .qa-icon { background: #fff3e0; color: #e65100; }
-.qa-card.login      .qa-icon { background: #f3e5f5; color: #6a1b9a; }
+.qa-card.advertiser .qa-icon { background: #fff3e0; color: #f2541b; }
+.qa-card.login      .qa-icon { background: #f3e5f5; color: #192338; }
 
 .qa-text { flex: 1 }
 .qa-text h4 { font-size: 14px; font-weight: 700; color: #191919; margin-bottom: 2px; }
 .qa-text p  { font-size: 12px; color: #888; }
 
 .qa-arrow { font-size: 12px; color: #bbb; }
-.qa-card:hover .qa-arrow { color: #0a66c2; }
+.qa-card:hover .qa-arrow { color: #192338; }
 
 /* ══════════════════════════════════════════════════════
    GENERIC SECTION
@@ -453,7 +453,7 @@
 .hs-view-all {
   font-size: 14px;
   font-weight: 700;
-  color: #0a66c2;
+  color: #192338;
   text-decoration: none;
   white-space: nowrap;
   display: flex;
@@ -465,7 +465,7 @@
 
 .sponsored-tag {
   background: #fff3e0;
-  color: #e65100;
+  color: #f2541b;
   font-size: 12px;
   font-weight: 700;
   padding: 4px 12px;
@@ -499,7 +499,7 @@
 }
 
 .ad-banner-fallback {
-  background: linear-gradient(135deg, #1a237e, #0a66c2);
+  background: linear-gradient(135deg, #192338, #192338);
   padding: 24px;
   display: flex;
   align-items: center;
@@ -565,7 +565,7 @@
 }
 
 .job-card:hover {
-  border-color: #0a66c2;
+  border-color: #192338;
   box-shadow: 0 8px 24px rgba(10,102,194,.12);
   transform: translateY(-2px);
 }
@@ -580,8 +580,8 @@
 .company-logo {
   width: 44px;
   height: 44px;
-  background: #e8f0fe;
-  color: #0a66c2;
+  background: #fff1e5;
+  color: #192338;
   border-radius: 10px;
   display: flex;
   align-items: center;
@@ -589,7 +589,7 @@
   font-size: 18px;
 }
 
-.company-logo.blue-logo { background: #fff3e0; color: #e65100; }
+.company-logo.blue-logo { background: #fff3e0; color: #f2541b; }
 
 .job-badge {
   font-size: 11px;
@@ -598,8 +598,8 @@
   border-radius: 20px;
 }
 
-.white-badge { background: #e8f0fe; color: #0a66c2; }
-.blue-badge  { background: #fff3e0; color: #e65100; }
+.white-badge { background: #fff1e5; color: #192338; }
+.blue-badge  { background: #fff3e0; color: #f2541b; }
 
 .job-card h3 {
   font-size: 16px;
@@ -646,7 +646,7 @@
 .apply-btn {
   display: block;
   text-align: center;
-  background: #0a66c2;
+  background: #192338;
   color: #fff;
   text-decoration: none;
   font-size: 14px;
@@ -656,7 +656,7 @@
   transition: background .2s;
 }
 
-.apply-btn:hover { background: #004182; }
+.apply-btn:hover { background: #192338; }
 
 /* ══════════════════════════════════════════════════════
    FEATURED EMPLOYERS
@@ -681,7 +681,7 @@
 }
 
 .employer-card:hover {
-  border-color: #0a66c2;
+  border-color: #192338;
   box-shadow: 0 6px 20px rgba(10,102,194,.12);
   transform: translateY(-2px);
 }
@@ -695,7 +695,7 @@
   align-items: center;
   justify-content: center;
   font-size: 28px;
-  color: #0a66c2;
+  color: #192338;
   margin: 0 auto 12px;
 }
 
@@ -757,7 +757,7 @@
 .industry-card:hover {
   transform: translateY(-3px);
   box-shadow: 0 8px 24px rgba(0,0,0,.10);
-  border-color: #0a66c2;
+  border-color: #192338;
 }
 
 .industry-icon {
@@ -771,8 +771,8 @@
   margin: 0 auto 12px;
 }
 
-.industry-icon.white { background: #e8f0fe; color: #0a66c2; }
-.industry-icon.blue  { background: #fff3e0; color: #e65100; }
+.industry-icon.white { background: #fff1e5; color: #192338; }
+.industry-icon.blue  { background: #fff3e0; color: #f2541b; }
 
 .industry-card h4 {
   font-size: 14px;
@@ -788,8 +788,8 @@
   border-radius: 20px;
 }
 
-.tag-white { background: #e8f0fe; color: #0a66c2; }
-.tag-blue  { background: #fff3e0; color: #e65100; }
+.tag-white { background: #fff1e5; color: #192338; }
+.tag-blue  { background: #fff3e0; color: #f2541b; }
 
 /* ══════════════════════════════════════════════════════
    SPONSORED BANNER
@@ -809,7 +809,7 @@
 
 .advertise-cta-banner {
   background: linear-gradient(135deg, #fff3e0, #fff8e1);
-  border-color: #e65100;
+  border-color: #f2541b;
 }
 
 .sponsored-banner .ad-label {
@@ -825,7 +825,7 @@
 }
 
 .sponsored-banner-cta {
-  background: #0a66c2;
+  background: #192338;
   color: #fff;
   text-decoration: none;
   font-size: 14px;
@@ -840,8 +840,8 @@
   margin-left: auto;
 }
 
-.sponsored-banner-cta:hover { background: #004182; }
-.sponsored-banner-cta.orange { background: #e65100; }
+.sponsored-banner-cta:hover { background: #192338; }
+.sponsored-banner-cta.orange { background: #f2541b; }
 .sponsored-banner-cta.orange:hover { background: #bf360c; }
 
 /* ══════════════════════════════════════════════════════
@@ -894,15 +894,15 @@
 }
 
 .district-card:hover {
-  border-color: #0a66c2;
+  border-color: #192338;
   box-shadow: 0 4px 16px rgba(10,102,194,.10);
 }
 
 .district-icon {
   width: 36px;
   height: 36px;
-  background: #e8f0fe;
-  color: #0a66c2;
+  background: #fff1e5;
+  color: #192338;
   border-radius: 8px;
   display: flex;
   align-items: center;
@@ -916,7 +916,7 @@
 .district-info span { font-size: 12px; color: #888; }
 
 .district-count {
-  background: #0a66c2;
+  background: #192338;
   color: #fff;
   font-size: 13px;
   font-weight: 800;
@@ -954,7 +954,7 @@
 
 .pincode-code {
   background: #f0f4f8;
-  color: #0a66c2;
+  color: #192338;
   font-size: 13px;
   font-weight: 800;
   padding: 4px 10px;
@@ -1059,9 +1059,9 @@
   margin-top: 12px;
 }
 
-.blue-collar-story  { background: #fff3e0; color: #e65100; }
-.employer-story     { background: #e8f0fe; color: #0a66c2; }
-.white-collar-story { background: #f3e5f5; color: #6a1b9a; }
+.blue-collar-story  { background: #fff3e0; color: #f2541b; }
+.employer-story     { background: #fff1e5; color: #192338; }
+.white-collar-story { background: #f3e5f5; color: #192338; }
 
 .success-cta-btn {
   display: inline-flex;
@@ -1105,7 +1105,7 @@
 }
 
 .how-tab.active {
-  background: #0a66c2;
+  background: #192338;
   color: #fff;
 }
 
@@ -1131,8 +1131,8 @@
 .step-icon {
   width: 56px;
   height: 56px;
-  background: #e8f0fe;
-  color: #0a66c2;
+  background: #fff1e5;
+  color: #192338;
   border-radius: 14px;
   display: flex;
   align-items: center;
@@ -1165,7 +1165,7 @@
 }
 
 .sponsor-card:hover {
-  border-color: #0a66c2;
+  border-color: #192338;
   box-shadow: 0 4px 16px rgba(10,102,194,.10);
 }
 
@@ -1173,7 +1173,7 @@
   width: 56px;
   height: 56px;
   background: #f0f4ff;
-  color: #0a66c2;
+  color: #192338;
   border-radius: 12px;
   display: flex;
   align-items: center;
@@ -1189,7 +1189,7 @@
    MOBILE APP DOWNLOAD
 ══════════════════════════════════════════════════════ */
 .app-download-section {
-  background: linear-gradient(135deg, #0a1628, #0a3060);
+  background: linear-gradient(135deg, #0a1628, #192338);
   padding: 80px 20px;
   position: relative;
   overflow: hidden;
@@ -1360,7 +1360,7 @@
   text-decoration: none;
   transition: all .2s;
 }
-.social-links a:hover { background: #0a66c2; color: #fff; }
+.social-links a:hover { background: #192338; color: #fff; }
 
 .footer-links h4 {
   color: #fff;
@@ -1432,7 +1432,7 @@
 
 .ad-popup-cta {
   display: inline-block;
-  background: #0a66c2;
+  background: #192338;
   color: #fff;
   text-decoration: none;
   padding: 10px 22px;

@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>My Profile — OUR PINCODE Jobs</title>
 <link rel="stylesheet" href="/static/fontawesome/css/all.min.css">
-<link rel="stylesheet" href="/static/css/seeker_profile.css?v=2">
+<link rel="stylesheet" href="/static/css/seeker_profile.css?v=brand-2">
 {% include "includes/site_ui.html" %}
 {% include 'includes/brand_theme.html' %}
 </head>
@@ -53,7 +53,7 @@
       <div class="sp-completion-ring">
         <svg viewBox="0 0 40 40">
           <circle cx="20" cy="20" r="17" fill="none" stroke="#e5e7eb" stroke-width="4"/>
-          <circle cx="20" cy="20" r="17" fill="none" stroke="#2563eb" stroke-width="4"
+          <circle cx="20" cy="20" r="17" fill="none" stroke="#192338" stroke-width="4"
             stroke-dasharray="{{ completion_pct }} {{ completion_remaining }}"
             stroke-dashoffset="25" stroke-linecap="round"/>
         </svg>
@@ -281,7 +281,7 @@
           <input type="text" id="prefLocInput" placeholder="Enter PIN code or area name" maxlength="50" autocomplete="off"
             style="flex:1;padding:9px 12px;border:1.5px solid #dde1ea;border-radius:8px;font-size:13px;outline:none;font-family:inherit"
             oninput="prefLocPinCheck(this.value)" onkeydown="if(event.key==='Enter'){event.preventDefault();addPrefLoc();}">
-          <button type="button" onclick="addPrefLoc()" style="padding:9px 18px;background:#0a66c2;color:#fff;border:none;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap">Add</button>
+          <button type="button" onclick="addPrefLoc()" style="padding:9px 18px;background:#192338;color:#fff;border:none;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap">Add</button>
         </div>
         <div id="prefLocHint" style="font-size:12px;font-weight:600;min-height:16px;margin-top:4px;color:#2e7d32"></div>
         <div id="prefLocTags" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px"></div>
@@ -294,7 +294,7 @@
           <input type="text" id="prefPinInput" placeholder="Enter 6-digit PIN code" maxlength="6" inputmode="numeric" autocomplete="off"
             style="flex:1;padding:9px 12px;border:1.5px solid #dde1ea;border-radius:8px;font-size:13px;outline:none;font-family:inherit"
             oninput="prefPinLookup(this.value)" onkeydown="if(event.key==='Enter'){event.preventDefault();addPrefPin();}">
-          <button type="button" onclick="addPrefPin()" style="padding:9px 18px;background:#0a66c2;color:#fff;border:none;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap">Add</button>
+          <button type="button" onclick="addPrefPin()" style="padding:9px 18px;background:#192338;color:#fff;border:none;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap">Add</button>
         </div>
         <div id="prefPinHint" style="font-size:12px;font-weight:600;min-height:16px;margin-top:4px;color:#2e7d32"></div>
         <div id="prefPinTags" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px"></div>
@@ -859,7 +859,7 @@ function prefLocPinCheck(val) {
         hint.textContent = '📍 ' + label;
         document.getElementById('prefLocInput')._locLabel = label + ' (' + clean + ')';
       } else {
-        hint.style.color = '#e65100';
+        hint.style.color = '#f2541b';
         hint.textContent = '⚠️ PIN not found';
         document.getElementById('prefLocInput')._locLabel = null;
       }
@@ -890,8 +890,8 @@ function renderPrefLocTags() {
   box.innerHTML = '';
   prefLocList.forEach(function(v, i) {
     var tag = document.createElement('span');
-    tag.style.cssText = 'display:inline-flex;align-items:center;gap:6px;background:#e8f0fe;border:1.5px solid #0a66c2;color:#0a66c2;border-radius:20px;padding:5px 12px;font-size:12px;font-weight:700';
-    tag.innerHTML = '📍 ' + v + ' <button type="button" onclick="removePrefLoc(' + i + ')" style="background:none;border:none;cursor:pointer;color:#0a66c2;font-size:14px;line-height:1;padding:0">×</button>';
+    tag.style.cssText = 'display:inline-flex;align-items:center;gap:6px;background:#fff1e5;border:1.5px solid #192338;color:#192338;border-radius:20px;padding:5px 12px;font-size:12px;font-weight:700';
+    tag.innerHTML = '📍 ' + v + ' <button type="button" onclick="removePrefLoc(' + i + ')" style="background:none;border:none;cursor:pointer;color:#192338;font-size:14px;line-height:1;padding:0">×</button>';
     box.appendChild(tag);
   });
   document.getElementById('prefLocHidden').value = prefLocList.join(', ');
@@ -935,7 +935,7 @@ function prefPinLookup(val) {
         hint.textContent = '📍 ' + label;
         document.getElementById('prefPinInput')._pinLabel = label;
       } else {
-        hint.style.color = '#e65100';
+        hint.style.color = '#f2541b';
         hint.textContent = '⚠️ PIN not found';
         document.getElementById('prefPinInput')._pinLabel = null;
       }
@@ -969,15 +969,15 @@ function renderPrefPinTags() {
   box.innerHTML = '';
   Object.keys(prefPinData).forEach(function(pin) {
     var tag = document.createElement('span');
-    tag.style.cssText = 'display:inline-flex;align-items:center;gap:6px;background:#e8f0fe;border:1.5px solid #0a66c2;color:#0a66c2;border-radius:20px;padding:5px 12px;font-size:12px;font-weight:700';
-    tag.innerHTML = '📍 ' + prefPinData[pin] + ' <button type="button" onclick="removePrefPin(\'' + pin + '\')" style="background:none;border:none;cursor:pointer;color:#0a66c2;font-size:14px;line-height:1;padding:0">×</button>';
+    tag.style.cssText = 'display:inline-flex;align-items:center;gap:6px;background:#fff1e5;border:1.5px solid #192338;color:#192338;border-radius:20px;padding:5px 12px;font-size:12px;font-weight:700';
+    tag.innerHTML = '📍 ' + prefPinData[pin] + ' <button type="button" onclick="removePrefPin(\'' + pin + '\')" style="background:none;border:none;cursor:pointer;color:#192338;font-size:14px;line-height:1;padding:0">×</button>';
     box.appendChild(tag);
   });
   document.getElementById('prefPinHidden').value = Object.keys(prefPinData).join(', ');
 }
 </script>
-<script src="/static/js/ac_roles.js?v=1"></script>
-<script src="/static/js/pincode_lookup.js?v=2"></script>
+<script src="/static/js/ac_roles.js?v=brand-2"></script>
+<script src="/static/js/pincode_lookup.js?v=brand-2"></script>
 
 <!-- ══ BOTTOM NAV ══════════════════════════════════════════════════════ -->
 {% include "includes/navigation.html" %}
@@ -987,11 +987,11 @@ function renderPrefPinTags() {
 .bottom-nav-inner{display:flex;align-items:flex-end;justify-content:space-around;max-width:640px;margin:0 auto}
 .bn-item{display:flex;flex-direction:column;align-items:center;gap:3px;color:#888;text-decoration:none;font-size:10px;font-weight:600;flex:1;padding:6px 4px;position:relative}
 .bn-item i{font-size:19px}
-.bn-item.active{color:#0a66c2}
-.bn-item.active::after{content:'';position:absolute;top:-6px;width:18px;height:3px;background:#0a66c2;border-radius:0 0 3px 3px}
+.bn-item.active{color:#192338}
+.bn-item.active::after{content:'';position:absolute;top:-6px;width:18px;height:3px;background:#192338;border-radius:0 0 3px 3px}
 .bn-fab{margin-top:-22px}
-.bn-fab-icon{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,#0a66c2,#004182);color:#fff;display:flex;align-items:center;justify-content:center;font-size:19px;box-shadow:0 4px 14px rgba(10,102,194,.4);margin-bottom:3px}
-.bn-fab-flick{background:linear-gradient(135deg,#7c3aed,#0a66c2);box-shadow:0 4px 14px rgba(124,58,237,.4)}
+.bn-fab-icon{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,#192338,#192338);color:#fff;display:flex;align-items:center;justify-content:center;font-size:19px;box-shadow:0 4px 14px rgba(10,102,194,.4);margin-bottom:3px}
+.bn-fab-flick{background:linear-gradient(135deg,#192338,#192338);box-shadow:0 4px 14px rgba(124,58,237,.4)}
 body{padding-bottom:62px}
 </style>
 
@@ -1004,12 +1004,12 @@ body{padding-bottom:62px}
     </div>
     <div style="display:flex;align-items:center;gap:10px;margin-bottom:18px;padding:0 8px">
       <i class="fa-solid fa-magnifying-glass-minus" style="color:#aaa;font-size:13px"></i>
-      <input type="range" id="crop-zoom" min="0.5" max="3" step="0.01" value="1" style="flex:1;accent-color:#4f46e5">
+      <input type="range" id="crop-zoom" min="0.5" max="3" step="0.01" value="1" style="flex:1;accent-color:#192338">
       <i class="fa-solid fa-magnifying-glass-plus" style="color:#aaa;font-size:13px"></i>
     </div>
     <div style="display:flex;gap:10px">
       <button onclick="document.getElementById('crop-modal').style.display='none'" style="flex:1;padding:11px;border-radius:12px;border:1.5px solid #555;background:none;color:#ccc;font-weight:700;cursor:pointer;font-size:13px">Cancel</button>
-      <button onclick="_cropApply()" style="flex:1;padding:11px;border-radius:12px;border:none;background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;font-weight:800;cursor:pointer;font-size:13px">Use Photo</button>
+      <button onclick="_cropApply()" style="flex:1;padding:11px;border-radius:12px;border:none;background:linear-gradient(135deg,#192338,#192338);color:#fff;font-weight:800;cursor:pointer;font-size:13px">Use Photo</button>
     </div>
   </div>
 </div>

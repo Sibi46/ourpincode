@@ -7,7 +7,7 @@
 <title>{{ seo.title }}</title>
 {% include "includes/seo.html" %}
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-<link rel="stylesheet" href="/static/css/employer_dashboard.css?v=3">
+<link rel="stylesheet" href="/static/css/employer_dashboard.css?v=brand-2">
 <style>
 /* ── topbar ── */
 .dash-topbar{position:fixed;top:0;left:0;right:0;height:56px;background:#fff;border-bottom:1.5px solid #e5e7eb;display:flex;align-items:center;gap:12px;padding:0 16px;z-index:600}
@@ -15,10 +15,10 @@
 .dash-search-wrap{flex:1;max-width:420px;margin:0 auto}
 .dash-search-wrap form{display:flex;gap:6px}
 .dash-search-wrap input{flex:1;border:1.5px solid #e5e7eb;border-radius:10px;padding:7px 12px;font-size:13px;outline:none}
-.dash-search-wrap input:focus{border-color:#4f46e5}
-.dash-search-wrap button{background:#4f46e5;color:#fff;border:none;border-radius:10px;padding:7px 14px;font-size:13px;cursor:pointer}
+.dash-search-wrap input:focus{border-color:#192338}
+.dash-search-wrap button{background:#192338;color:#fff;border:none;border-radius:10px;padding:7px 14px;font-size:13px;cursor:pointer}
 .dash-topbar-right{display:flex;align-items:center;gap:10px;margin-left:auto}
-.dash-hamburger{display:none;background:none;border:none;font-size:20px;cursor:pointer;color:#374151;padding:4px 8px}
+.dash-hamburger{display:none;background:none;border:none;font-size:20px;cursor:pointer;color:#192338;padding:4px 8px}
 @media(max-width:768px){.dash-hamburger{display:flex;align-items:center;margin-left:auto}.dash-search-wrap{display:none}}
 
 /* ── layout ── */
@@ -32,65 +32,65 @@
 }
 .sb-section{padding:10px 16px 4px;font-size:10px;font-weight:800;color:#9ca3af;text-transform:uppercase;letter-spacing:.8px}
 .sb-filter-group{padding:8px 16px}
-.sb-filter-group label{display:block;font-size:13px;font-weight:600;color:#374151;margin-bottom:8px}
-.sb-radio{display:flex;align-items:center;gap:8px;font-size:13px;color:#374151;padding:6px 0;cursor:pointer}
-.sb-radio input{accent-color:#4f46e5}
-.sb-cat-item{display:flex;align-items:center;gap:8px;padding:7px 16px;font-size:13px;color:#374151;cursor:pointer;border-radius:0;text-decoration:none;transition:.15s}
-.sb-cat-item:hover{background:#f5f3ff;color:#4f46e5}
-.sb-cat-item.active{background:#ede9fe;color:#4f46e5;font-weight:700}
+.sb-filter-group label{display:block;font-size:13px;font-weight:600;color:#192338;margin-bottom:8px}
+.sb-radio{display:flex;align-items:center;gap:8px;font-size:13px;color:#192338;padding:6px 0;cursor:pointer}
+.sb-radio input{accent-color:#192338}
+.sb-cat-item{display:flex;align-items:center;gap:8px;padding:7px 16px;font-size:13px;color:#192338;cursor:pointer;border-radius:0;text-decoration:none;transition:.15s}
+.sb-cat-item:hover{background:#fff1e5;color:#192338}
+.sb-cat-item.active{background:#fff1e5;color:#192338;font-weight:700}
 .sb-pincode-wrap{padding:0 16px 12px}
 .sb-pincode-wrap input,.sb-pincode-wrap select{width:100%;border:1.5px solid #e5e7eb;border-radius:8px;padding:7px 10px;font-size:12px;margin-bottom:6px;outline:none;box-sizing:border-box}
-.sb-pincode-wrap input:focus,.sb-pincode-wrap select:focus{border-color:#4f46e5}
-.sb-apply-btn{display:block;width:100%;background:#4f46e5;color:#fff;border:none;border-radius:8px;padding:8px;font-size:13px;font-weight:700;cursor:pointer;text-align:center}
+.sb-pincode-wrap input:focus,.sb-pincode-wrap select:focus{border-color:#192338}
+.sb-apply-btn{display:block;width:100%;background:#192338;color:#fff;border:none;border-radius:8px;padding:8px;font-size:13px;font-weight:700;cursor:pointer;text-align:center}
 .sb-clear{display:block;text-align:center;font-size:12px;color:#6b7280;margin-top:6px;text-decoration:none}
-.sb-clear:hover{color:#4f46e5}
+.sb-clear:hover{color:#192338}
 
 /* ── main ── */
 .jb-main{flex:1;padding:20px;max-width:900px}
 .jb-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:8px}
 .jb-header h2{font-size:16px;font-weight:800;color:#111;margin:0}
 .collar-tag{display:inline-block;font-size:11px;font-weight:700;padding:3px 10px;border-radius:12px;margin-left:6px}
-.white-tag{background:#dbeafe;color:#1d4ed8}
+.white-tag{background:#dbeafe;color:#192338}
 .blue-tag{background:#fef3c7;color:#d97706}
 .sort-bar{display:flex;gap:6px;align-items:center;font-size:12px;color:#6b7280}
-.sort-bar a{color:#4f46e5;text-decoration:none;font-weight:600;padding:4px 8px;border-radius:6px;border:1px solid #e5e7eb;font-size:11px}
-.sort-bar a:hover{background:#f5f3ff}
+.sort-bar a{color:#192338;text-decoration:none;font-weight:600;padding:4px 8px;border-radius:6px;border:1px solid #e5e7eb;font-size:11px}
+.sort-bar a:hover{background:#fff1e5}
 
 /* ── sponsored strip ── */
 .sp-strip{display:flex;align-items:center;gap:10px;overflow-x:auto;padding:10px 0 12px;scrollbar-width:none;border-bottom:1px solid #eef0f6;margin-bottom:14px}
 .sp-strip::-webkit-scrollbar{display:none}
 .sp-label{font-size:11px;font-weight:700;color:#f3a000;white-space:nowrap;flex-shrink:0;background:#fff8e1;padding:4px 10px;border-radius:10px;border:1px solid #ffe082}
 .sp-item{display:flex;align-items:center;gap:8px;text-decoration:none;color:#111;border:1.5px solid #e5e7eb;border-radius:10px;padding:8px 12px;flex-shrink:0;transition:.2s;font-size:12px}
-.sp-item:hover{border-color:#4f46e5;background:#f5f3ff}
+.sp-item:hover{border-color:#192338;background:#fff1e5}
 .sp-item img{width:32px;height:32px;border-radius:6px;object-fit:cover}
 .sp-item strong{font-weight:700;font-size:12px;color:#111;display:block}
 .sp-item span{font-size:11px;color:#888}
 
 /* ── job card ── */
 .job-card{background:#fff;border:1.5px solid #e5e7eb;border-radius:14px;padding:14px 16px;margin-bottom:10px;transition:.2s;position:relative}
-.job-card:hover{border-color:#4f46e5;box-shadow:0 4px 18px rgba(79,70,229,.1)}
+.job-card:hover{border-color:#192338;box-shadow:0 4px 18px rgba(79,70,229,.1)}
 .job-card.urgent-card{border-color:#ef4444}
 .urgent-tag{position:absolute;top:12px;right:12px;background:#fef2f2;color:#ef4444;font-size:10px;font-weight:800;padding:3px 8px;border-radius:10px;border:1px solid #fecaca}
 .jc-top{display:flex;align-items:flex-start;gap:12px;margin-bottom:10px}
-.jc-logo{width:40px;height:40px;border-radius:10px;background:#ede9fe;display:flex;align-items:center;justify-content:center;font-size:18px;color:#4f46e5;flex-shrink:0}
+.jc-logo{width:40px;height:40px;border-radius:10px;background:#fff1e5;display:flex;align-items:center;justify-content:center;font-size:18px;color:#192338;flex-shrink:0}
 .jc-logo.blue-logo{background:#fef3c7;color:#d97706}
 .jc-info{flex:1}
 .jc-title{font-size:14px;font-weight:800;color:#111;text-decoration:none;display:block;margin-bottom:2px}
-.jc-title:hover{color:#4f46e5}
+.jc-title:hover{color:#192338}
 .jc-company{font-size:12px;color:#6b7280;margin:0}
 .jc-badge{font-size:10px;font-weight:700;padding:3px 9px;border-radius:12px;flex-shrink:0;margin-top:2px}
-.white-badge{background:#dbeafe;color:#1d4ed8}
+.white-badge{background:#dbeafe;color:#192338}
 .blue-badge{background:#fef3c7;color:#d97706}
 .jc-meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
 .jc-meta span{font-size:11px;color:#6b7280;display:flex;align-items:center;gap:4px}
 .jc-meta i{color:#9ca3af;width:12px}
 .jc-footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px}
 .jc-tags{display:flex;gap:6px;flex-wrap:wrap}
-.jc-tags span{font-size:10px;font-weight:600;color:#4f46e5;background:#ede9fe;padding:3px 8px;border-radius:8px}
+.jc-tags span{font-size:10px;font-weight:600;color:#192338;background:#fff1e5;padding:3px 8px;border-radius:8px}
 .jc-actions{display:flex;align-items:center;gap:8px}
 .jc-date{font-size:11px;color:#9ca3af}
-.jc-apply-btn{background:#4f46e5;color:#fff;padding:7px 16px;border-radius:8px;font-size:12px;font-weight:700;text-decoration:none;transition:.15s}
-.jc-apply-btn:hover{background:#3730a3}
+.jc-apply-btn{background:#192338;color:#fff;padding:7px 16px;border-radius:8px;font-size:12px;font-weight:700;text-decoration:none;transition:.15s}
+.jc-apply-btn:hover{background:#192338}
 
 /* ── inline ad ── */
 .jc-inline-ad{display:flex;align-items:center;gap:12px;text-decoration:none;color:#111;background:linear-gradient(135deg,#fff8e1,#fff3cd);border:1.5px solid #ffe082;border-radius:12px;padding:12px 14px;margin-bottom:10px;transition:.2s}
@@ -104,7 +104,7 @@
 /* ── no jobs ── */
 .no-jobs{text-align:center;padding:48px 24px;background:#fff;border-radius:14px;border:1.5px solid #e5e7eb}
 .no-jobs i{font-size:2.5rem;color:#d1d5db;margin-bottom:12px;display:block}
-.no-jobs h3{font-size:16px;color:#374151;margin:0 0 6px}
+.no-jobs h3{font-size:16px;color:#192338;margin:0 0 6px}
 .no-jobs p{font-size:13px;color:#9ca3af;margin:0 0 16px}
 
 /* ── overlay ── */
@@ -134,7 +134,7 @@
         </label>
         <label class="sb-radio">
           <input type="radio" name="collar" value="white" {% if collar == 'white' %}checked{% endif %} onchange="this.form.submit()">
-          <i class="fas fa-user-tie" style="color:#1d4ed8"></i> White Collar
+          <i class="fas fa-user-tie" style="color:#192338"></i> White Collar
         </label>
         <label class="sb-radio">
           <input type="radio" name="collar" value="blue" {% if collar == 'blue' %}checked{% endif %} onchange="this.form.submit()">
@@ -203,7 +203,7 @@
         <input type="text" name="q" value="{{ q }}" placeholder="Search jobs..." style="flex:1;border:1.5px solid #e5e7eb;border-radius:10px;padding:8px 12px;font-size:13px;outline:none">
         {% if pincode %}<input type="hidden" name="pincode" value="{{ pincode }}">{% endif %}
         {% if collar %}<input type="hidden" name="collar" value="{{ collar }}">{% endif %}
-        <button type="submit" style="background:#4f46e5;color:#fff;border:none;border-radius:10px;padding:8px 14px;font-size:13px;cursor:pointer"><i class="fas fa-search"></i></button>
+        <button type="submit" style="background:#192338;color:#fff;border:none;border-radius:10px;padding:8px 14px;font-size:13px;cursor:pointer"><i class="fas fa-search"></i></button>
       </div>
     </form>
 
@@ -253,7 +253,7 @@
       <div class="jc-meta">
         <span><i class="fas fa-map-marker-alt"></i> {{ job.location }}</span>
         <span><i class="fas fa-map-pin"></i> {{ job.pincode }}</span>
-        {% if nearby_pairs %}{% for pair_job,dist in nearby_pairs %}{% if pair_job.pk == job.pk %}<span style="color:#4f46e5;font-weight:600"><i class="fas fa-location-arrow"></i> {{ dist }} km away</span>{% endif %}{% endfor %}{% endif %}
+        {% if nearby_pairs %}{% for pair_job,dist in nearby_pairs %}{% if pair_job.pk == job.pk %}<span style="color:#192338;font-weight:600"><i class="fas fa-location-arrow"></i> {{ dist }} km away</span>{% endif %}{% endfor %}{% endif %}
         <span><i class="fas fa-clock"></i> {{ job.get_job_type_display }}</span>
         <span><i class="fas fa-rupee-sign"></i> {{ job.salary_display }}</span>
         {% if job.experience %}<span><i class="fas fa-graduation-cap"></i> {{ job.experience }}</span>{% endif %}
@@ -276,7 +276,7 @@
       <i class="fas fa-search"></i>
       <h3>No jobs found</h3>
       <p>Try changing your filters or search keywords</p>
-      <a href="/jobs/" style="background:#4f46e5;color:#fff;padding:9px 24px;border-radius:8px;font-size:13px;font-weight:700;text-decoration:none;display:inline-block">Clear Filters</a>
+      <a href="/jobs/" style="background:#192338;color:#fff;padding:9px 24px;border-radius:8px;font-size:13px;font-weight:700;text-decoration:none;display:inline-block">Clear Filters</a>
     </div>
     {% endif %}
 
@@ -308,8 +308,8 @@ if(window.innerWidth<=768){document.getElementById('mobile-search').style.displa
 .jl-botnav-inner{display:flex;align-items:flex-end;justify-content:space-around;max-width:640px;margin:0 auto}
 .jl-bn{display:flex;flex-direction:column;align-items:center;gap:3px;color:#888;text-decoration:none;font-size:10px;font-weight:600;flex:1;padding:6px 4px}
 .jl-bn i{font-size:19px}
-.jl-bn.active{color:#0a66c2}
-.jl-bn.active::after{content:'';display:block;width:18px;height:3px;background:#0a66c2;border-radius:0 0 3px 3px;position:absolute;top:-6px}
+.jl-bn.active{color:#192338}
+.jl-bn.active::after{content:'';display:block;width:18px;height:3px;background:#192338;border-radius:0 0 3px 3px;position:absolute;top:-6px}
 .jl-bn{position:relative}
 @media(max-width:768px){.jl-botnav{display:block}}
 </style>

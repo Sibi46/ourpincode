@@ -5,34 +5,34 @@
   nav.navbar{display:none!important}
   body{background:#fff7ed}
   #bsTopBar{position:sticky;top:0;z-index:200;background:#fff;border-bottom:1px solid #fed7aa;padding:10px 16px;display:flex;align-items:center;gap:10px}
-  #bsTopBar a.back{color:#374151;text-decoration:none;font-size:20px}
+  #bsTopBar a.back{color:#192338;text-decoration:none;font-size:20px}
   #bsTopBar h2{font-size:16px;font-weight:900;color:#111;margin:0;flex:1}
 
-  .bs-hero{background:linear-gradient(135deg,#ea580c,#f97316);padding:20px 16px;text-align:center;color:#fff}
+  .bs-hero{background:linear-gradient(135deg,#f2541b,#f2541b);padding:20px 16px;text-align:center;color:#fff}
   .bs-hero h1{font-size:20px;font-weight:900;margin:0 0 4px}
   .bs-hero p{font-size:12px;opacity:.85;margin:0}
 
   .bs-cats{display:flex;gap:8px;overflow-x:auto;padding:10px 16px;background:#fff;border-bottom:1px solid #ffedd5;scrollbar-width:none}
   .bs-cats::-webkit-scrollbar{display:none}
   .bs-cat{flex-shrink:0;padding:6px 12px;border-radius:20px;font-size:12px;font-weight:700;text-decoration:none;background:#ffedd5;color:#9a3412;border:1.5px solid transparent;white-space:nowrap}
-  .bs-cat.active{background:#fed7aa;color:#7c2d12;border-color:#fb923c}
+  .bs-cat.active{background:#fed7aa;color:#7c2d12;border-color:#f2541b}
 
-  .bs-fab{position:fixed;bottom:80px;right:16px;z-index:100;background:linear-gradient(135deg,#ea580c,#f97316);color:#fff;border:none;width:52px;height:52px;border-radius:50%;font-size:22px;cursor:pointer;box-shadow:0 4px 14px rgba(234,88,12,.4);display:flex;align-items:center;justify-content:center;text-decoration:none}
+  .bs-fab{position:fixed;bottom:80px;right:16px;z-index:100;background:linear-gradient(135deg,#f2541b,#f2541b);color:#fff;border:none;width:52px;height:52px;border-radius:50%;font-size:22px;cursor:pointer;box-shadow:0 4px 14px rgba(234,88,12,.4);display:flex;align-items:center;justify-content:center;text-decoration:none}
 
   .bs-feed{padding:14px 16px 100px;max-width:600px;margin:0 auto}
   .bs-card{background:#fff;border-radius:16px;border:1.5px solid #fed7aa;margin-bottom:14px;overflow:hidden;box-shadow:0 1px 4px rgba(234,88,12,.07)}
   .bs-card-img{width:100%;max-height:200px;object-fit:cover;display:block}
   .bs-card-body{padding:14px}
   .bs-top{display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap}
-  .bs-badge{font-size:10px;font-weight:800;padding:3px 10px;border-radius:8px;background:#ffedd5;color:#ea580c}
-  .bs-biz-name{font-size:12px;font-weight:800;color:#fff;background:linear-gradient(135deg,#ea580c,#f97316);padding:3px 10px;border-radius:8px;margin-left:auto}
+  .bs-badge{font-size:10px;font-weight:800;padding:3px 10px;border-radius:8px;background:#ffedd5;color:#f2541b}
+  .bs-biz-name{font-size:12px;font-weight:800;color:#fff;background:linear-gradient(135deg,#f2541b,#f2541b);padding:3px 10px;border-radius:8px;margin-left:auto}
   .bs-years{font-size:10px;color:#9a3412;background:#fff7ed;padding:3px 8px;border-radius:6px;font-weight:700}
   .bs-title{font-size:15px;font-weight:900;color:#111;margin-bottom:5px}
-  .bs-text{font-size:13px;color:#374151;line-height:1.65}
+  .bs-text{font-size:13px;color:#192338;line-height:1.65}
   .bs-meta{font-size:11px;color:#9ca3af;margin-top:6px}
   .bs-actions{display:flex;border-top:1px solid #fff7ed;margin-top:10px}
   .bs-action{flex:1;display:flex;align-items:center;justify-content:center;gap:5px;padding:10px 0;background:none;border:none;cursor:pointer;font-size:12px;font-weight:700;color:#6b7280;font-family:inherit;text-decoration:none}
-  .bs-action.liked{color:#ea580c}
+  .bs-action.liked{color:#f2541b}
   .bs-divider{width:1px;background:#ffedd5;height:36px;flex-shrink:0;align-self:center}
   .bs-empty{text-align:center;padding:3rem 1rem;color:#9ca3af}
 </style>
@@ -89,10 +89,10 @@
   {% else %}
   <div class="bs-empty">
     <div style="font-size:3rem;margin-bottom:8px">🏪</div>
-    <p style="font-weight:700;color:#374151;margin-bottom:4px">No stories yet</p>
+    <p style="font-weight:700;color:#192338;margin-bottom:4px">No stories yet</p>
     <p style="font-size:13px">Share your local business journey — inspire others!</p>
     {% if request.user.is_authenticated %}
-    <a href="/community/business-stories/post/" style="display:inline-block;margin-top:12px;background:#ea580c;color:#fff;padding:10px 24px;border-radius:24px;font-weight:800;font-size:13px;text-decoration:none">Share Your Story</a>
+    <a href="/community/business-stories/post/" style="display:inline-block;margin-top:12px;background:#f2541b;color:#fff;padding:10px 24px;border-radius:24px;font-weight:800;font-size:13px;text-decoration:none">Share Your Story</a>
     {% endif %}
   </div>
   {% endif %}

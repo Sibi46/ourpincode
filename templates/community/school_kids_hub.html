@@ -6,13 +6,13 @@
   body{background:#f0f4ff}
 
   #skTopBar{position:sticky;top:0;z-index:200;background:#fff;border-bottom:1px solid #dbeafe;padding:10px 16px;display:flex;align-items:center;gap:10px}
-  #skTopBar a.back{color:#374151;text-decoration:none;font-size:20px}
+  #skTopBar a.back{color:#192338;text-decoration:none;font-size:20px}
   #skTopBar h2{font-size:16px;font-weight:900;color:#111;margin:0;flex:1}
 
   .sk-tabs{display:flex;background:#fff;border-bottom:2px solid #dbeafe;position:sticky;top:49px;z-index:190}
   .sk-tab{flex:1;text-align:center;padding:12px 6px;font-size:13px;font-weight:800;color:#9ca3af;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;text-decoration:none}
-  .sk-tab.active-school{color:#0a66c2;border-color:#0a66c2}
-  .sk-tab.active-student{color:#7c3aed;border-color:#7c3aed}
+  .sk-tab.active-school{color:#192338;border-color:#192338}
+  .sk-tab.active-student{color:#192338;border-color:#192338}
   .sk-tab.active-kids{color:#f59e0b;border-color:#f59e0b}
 
   .sk-fab{position:fixed;bottom:80px;right:16px;z-index:100;width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.2);font-weight:900}
@@ -31,14 +31,14 @@
   .sk-card-img{width:100%;max-height:240px;object-fit:cover;display:block;margin-top:10px}
   .sk-card-body{padding:12px 14px}
   .sk-title{font-size:15px;font-weight:900;color:#111;margin-bottom:5px}
-  .sk-text{font-size:13px;color:#374151;line-height:1.6;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .sk-text{font-size:13px;color:#192338;line-height:1.6;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
   .sk-actions{display:flex;border-top:1px solid #f3f4f6;margin-top:10px}
   .sk-action{flex:1;display:flex;align-items:center;justify-content:center;gap:5px;padding:10px 0;background:none;border:none;cursor:pointer;font-size:12px;font-weight:700;color:#6b7280;font-family:inherit;text-decoration:none}
   .sk-divider{width:1px;background:#f3f4f6;height:32px;flex-shrink:0;align-self:center}
 
   /* school list */
   .sk-school-card{background:#fff;border-radius:14px;border:1.5px solid #dbeafe;padding:14px;margin-bottom:12px;display:flex;align-items:center;gap:12px;text-decoration:none;box-shadow:0 1px 3px rgba(10,102,194,.06)}
-  .sk-school-icon{width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,#0a66c2,#2563eb);display:flex;align-items:center;justify-content:center;font-size:1.5rem;flex-shrink:0}
+  .sk-school-icon{width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,#192338,#192338);display:flex;align-items:center;justify-content:center;font-size:1.5rem;flex-shrink:0}
   .sk-school-name{font-size:14px;font-weight:800;color:#111}
   .sk-school-sub{font-size:11px;color:#9ca3af;margin-top:2px}
 
@@ -60,7 +60,7 @@
   {% if not request.user.is_authenticated %}
   <a href="/community/school-corner/teacher/login/" style="background:#059669;color:#fff;border-radius:8px;padding:6px 12px;font-size:12px;font-weight:800;text-decoration:none">🎓 Teacher Login</a>
   {% else %}
-  <button onclick="openSheet()" style="background:#0a66c2;color:#fff;border:none;border-radius:8px;padding:6px 14px;font-size:12px;font-weight:800;cursor:pointer">+ Post</button>
+  <button onclick="openSheet()" style="background:#192338;color:#fff;border:none;border-radius:8px;padding:6px 14px;font-size:12px;font-weight:800;cursor:pointer">+ Post</button>
   {% endif %}
 </div>
 
@@ -72,7 +72,7 @@
 
 <!-- ── SCHOOL CORNER PANE ── -->
 <div class="sk-pane {% if tab == 'school' %}active{% endif %}" id="pane-school">
-  <a href="/community/school-corner/register/" style="display:flex;align-items:center;gap:10px;background:#fff;border-radius:14px;border:1.5px dashed #93c5fd;padding:12px 16px;margin-bottom:12px;text-decoration:none;color:#0a66c2;font-size:13px;font-weight:700">
+  <a href="/community/school-corner/register/" style="display:flex;align-items:center;gap:10px;background:#fff;border-radius:14px;border:1.5px dashed #93c5fd;padding:12px 16px;margin-bottom:12px;text-decoration:none;color:#192338;font-size:13px;font-weight:700">
     <span style="font-size:1.4rem">🏫</span> Register your school
   </a>
   {% if schools %}
@@ -88,8 +88,8 @@
   {% else %}
   <div class="sk-empty">
     <div style="font-size:2.5rem;margin-bottom:8px">🏫</div>
-    <p style="font-weight:700;color:#374151;margin-bottom:4px">No schools registered yet</p>
-    <a href="/community/school-corner/register/" style="display:inline-block;margin-top:10px;background:#0a66c2;color:#fff;padding:8px 20px;border-radius:20px;font-weight:800;font-size:13px;text-decoration:none">Register School</a>
+    <p style="font-weight:700;color:#192338;margin-bottom:4px">No schools registered yet</p>
+    <a href="/community/school-corner/register/" style="display:inline-block;margin-top:10px;background:#192338;color:#fff;padding:8px 20px;border-radius:20px;font-weight:800;font-size:13px;text-decoration:none">Register School</a>
   </div>
   {% endif %}
 </div>
@@ -98,14 +98,14 @@
 <div class="sk-pane {% if tab == 'student' %}active{% endif %}" id="pane-student">
   {% if ss_stories %}
   {% for story in ss_stories %}
-  <div class="sk-card" style="border:1.5px solid #ede9fe">
+  <div class="sk-card" style="border:1.5px solid #fff1e5">
     <div class="sk-card-head">
-      <div class="sk-avatar" style="background:linear-gradient(135deg,#7c3aed,#9333ea)">{{ story.user.get_full_name|first|upper|default:story.user.username|first|upper }}</div>
+      <div class="sk-avatar" style="background:linear-gradient(135deg,#192338,#192338)">{{ story.user.get_full_name|first|upper|default:story.user.username|first|upper }}</div>
       <div class="sk-user-info">
         <div class="sk-username">{{ story.user.get_full_name|default:story.user.username }}</div>
         <div class="sk-meta">{{ story.created_at|timesince }} ago{% if story.pincode %} · 📍 {{ story.pincode }}{% endif %}</div>
       </div>
-      <span class="sk-badge" style="background:#f5f3ff;color:#7c3aed" data-sscat="{{ story.category }}">{{ story.get_category_display }}</span>
+      <span class="sk-badge" style="background:#fff1e5;color:#192338" data-sscat="{{ story.category }}">{{ story.get_category_display }}</span>
     </div>
     {% if story.image %}<img class="sk-card-img" src="{{ story.image.url }}" alt="{{ story.title }}">{% endif %}
     <div class="sk-card-body">
@@ -113,7 +113,7 @@
       <div class="sk-text">{{ story.story }}</div>
     </div>
     <div class="sk-actions">
-      <button class="sk-action {% if story.pk in ss_liked %}liked{% endif %}" style="{% if story.pk in ss_liked %}color:#7c3aed{% endif %}" onclick="likeSS({{ story.pk }},this)">
+      <button class="sk-action {% if story.pk in ss_liked %}liked{% endif %}" style="{% if story.pk in ss_liked %}color:#192338{% endif %}" onclick="likeSS({{ story.pk }},this)">
         {% if story.pk in ss_liked %}💜{% else %}🤍{% endif %} <span id="ssl-{{ story.pk }}">{{ story.like_count }}</span>
       </button>
       <div class="sk-divider"></div>
@@ -126,8 +126,8 @@
   {% else %}
   <div class="sk-empty">
     <div style="font-size:2.5rem;margin-bottom:8px">🎓</div>
-    <p style="font-weight:700;color:#374151;margin-bottom:4px">No success stories yet</p>
-    {% if request.user.is_authenticated %}<a href="/community/student-success/post/" style="display:inline-block;margin-top:10px;background:#7c3aed;color:#fff;padding:8px 20px;border-radius:20px;font-weight:800;font-size:13px;text-decoration:none">Share Achievement</a>{% endif %}
+    <p style="font-weight:700;color:#192338;margin-bottom:4px">No success stories yet</p>
+    {% if request.user.is_authenticated %}<a href="/community/student-success/post/" style="display:inline-block;margin-top:10px;background:#192338;color:#fff;padding:8px 20px;border-radius:20px;font-weight:800;font-size:13px;text-decoration:none">Share Achievement</a>{% endif %}
   </div>
   {% endif %}
 </div>
@@ -164,7 +164,7 @@
   {% else %}
   <div class="sk-empty">
     <div style="font-size:2.5rem;margin-bottom:8px">🧒</div>
-    <p style="font-weight:700;color:#374151;margin-bottom:4px">No kids posts yet</p>
+    <p style="font-weight:700;color:#192338;margin-bottom:4px">No kids posts yet</p>
     {% if request.user.is_authenticated %}<a href="/community/kids-corner/post/" style="display:inline-block;margin-top:10px;background:#f59e0b;color:#fff;padding:8px 20px;border-radius:20px;font-weight:800;font-size:13px;text-decoration:none">Post Now</a>{% endif %}
   </div>
   {% endif %}
@@ -176,8 +176,8 @@
 <div class="sk-sheet" id="skSheet">
   <h3>What do you want to post?</h3>
   <div class="sk-sheet-opts">
-    <a href="/community/school-corner/register/" class="sk-sheet-opt" style="background:#eff6ff;color:#0a66c2;border-color:#bfdbfe"><span>🏫</span>Register School</a>
-    <a href="/community/student-success/post/" class="sk-sheet-opt" style="background:#f5f3ff;color:#7c3aed;border-color:#ddd6fe"><span>🎓</span>Student Win</a>
+    <a href="/community/school-corner/register/" class="sk-sheet-opt" style="background:#fff1e5;color:#192338;border-color:#bfdbfe"><span>🏫</span>Register School</a>
+    <a href="/community/student-success/post/" class="sk-sheet-opt" style="background:#fff1e5;color:#192338;border-color:#ddd6fe"><span>🎓</span>Student Win</a>
     <a href="/community/kids-corner/post/" class="sk-sheet-opt" style="background:#fffbeb;color:#d97706;border-color:#fde68a"><span>🧒</span>Kids Story</a>
   </div>
 </div>

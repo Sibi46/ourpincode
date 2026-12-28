@@ -39,7 +39,7 @@
       button.type = 'button';
       button.setAttribute('aria-label', 'Show password');
       button.setAttribute('aria-pressed', 'false');
-      button.style.cssText = 'position:absolute;right:4px;top:50%;transform:translateY(-50%);width:40px;height:40px;border:0;background:transparent;color:#475569;cursor:pointer;display:grid;place-items:center';
+      button.style.cssText = 'position:absolute;right:4px;top:50%;transform:translateY(-50%);width:40px;height:40px;border:0;background:transparent;color:#192338;cursor:pointer;display:grid;place-items:center';
       button.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>';
       button.addEventListener('click', () => {
         const visible = field.type === 'password';

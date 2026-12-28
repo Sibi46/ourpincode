@@ -1,5 +1,5 @@
 <div class="mm-card">
-  <div class="mm-card-top" style="{% if m.current_role_key == 'president' %}background:linear-gradient(135deg,#b45309,#f59e0b){% elif m.current_role_key == 'vice_president' %}background:linear-gradient(135deg,#1d4ed8,#6366f1){% elif m.current_role_key %}background:linear-gradient(135deg,#059669,#0d9488){% else %}background:linear-gradient(135deg,#4f46e5,#7c3aed){% endif %}">
+  <div class="mm-card-top" style="{% if m.current_role_key == 'president' %}background:linear-gradient(135deg,#b45309,#f59e0b){% elif m.current_role_key == 'vice_president' %}background:linear-gradient(135deg,#192338,#192338){% elif m.current_role_key %}background:linear-gradient(135deg,#059669,#0d9488){% else %}background:linear-gradient(135deg,#192338,#192338){% endif %}">
     <div class="mm-avatar">
       {% with p=m.user.seeker %}{% if p and p.photo %}<img src="{{ p.photo.url }}">{% else %}{{ m.user.get_full_name|default:m.user.username|first|upper }}{% endif %}{% endwith %}
     </div>
@@ -28,7 +28,7 @@
       <input type="hidden" name="member_id" value="{{ m.pk }}">
       <input type="hidden" name="action" value="assign_role">
       <input type="hidden" name="status_filter" value="approved">
-      <select name="role" class="role-sel" onchange="toggleCustomRole(this)" style="flex:1;font-size:11px;padding:4px 6px;border-radius:8px;border:1.5px solid #e2e8f0;color:#374151;background:#fff;min-width:0">
+      <select name="role" class="role-sel" onchange="toggleCustomRole(this)" style="flex:1;font-size:11px;padding:4px 6px;border-radius:8px;border:1.5px solid #e2e8f0;color:#192338;background:#fff;min-width:0">
         <option value="">— Role —</option>
         {% if 'president' not in taken_roles or m.current_role_key == 'president' %}<option value="president" {% if m.current_role_key == 'president' %}selected{% endif %}>President</option>{% endif %}
         {% if 'vice_president' not in taken_roles or m.current_role_key == 'vice_president' %}<option value="vice_president" {% if m.current_role_key == 'vice_president' %}selected{% endif %}>Vice President</option>{% endif %}
@@ -40,9 +40,9 @@
         <option value="member" {% if m.current_role_key == 'member' %}selected{% endif %}>Member</option>
       </select>
       <input type="text" name="custom_role" placeholder="Role name…" class="custom-role-input"
-        style="{% if m.current_role_key == 'other' %}display:block{% else %}display:none{% endif %};font-size:11px;padding:4px 6px;border-radius:8px;border:1.5px solid #c7d2fe;color:#374151;width:100%;margin-top:4px"
+        style="{% if m.current_role_key == 'other' %}display:block{% else %}display:none{% endif %};font-size:11px;padding:4px 6px;border-radius:8px;border:1.5px solid #c7d2fe;color:#192338;width:100%;margin-top:4px"
         value="{% if m.current_role_key == 'other' %}{{ m.current_role }}{% endif %}">
-      <button type="submit" class="pbtn pbtn-sm" style="background:#4f46e5;color:#fff;font-size:11px;padding:4px 10px"
+      <button type="submit" class="pbtn pbtn-sm" style="background:#192338;color:#fff;font-size:11px;padding:4px 10px"
         onclick="var s=this.form.role,c=this.form.custom_role;if(!s.value){alert('Select a role');return false}if(s.value==='other'&&!c.value.trim()){alert('Type role name');return false}">Assign</button>
     </form>
     {% endif %}

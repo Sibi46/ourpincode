@@ -40,7 +40,7 @@
         {% if c.logo %}
           <img src="{{ c.logo.url }}" alt="{{ c.name }}" class="comm-card-logo">
         {% else %}
-          <div class="comm-card-logo-wrap" style="background:{{ c.name|length|divisibleby:5|yesno:'linear-gradient(135deg,#6366f1,#8b5cf6),linear-gradient(135deg,#0ea5e9,#6366f1)' }}">
+          <div class="comm-card-logo-wrap" style="background:{{ c.name|length|divisibleby:5|yesno:'linear-gradient(135deg,#192338,#192338),linear-gradient(135deg,#192338,#192338)' }}">
             <span class="logo-initials">{{ c.name|slice:":2"|upper }}</span>
             <span class="logo-dot"></span>
           </div>
@@ -51,8 +51,8 @@
         <div class="comm-card-name">{{ c.name }}</div>
         <div class="comm-card-purpose">{{ c.purpose }}</div>
         <div class="comm-card-meta">
-          <span><i class="fas fa-users" style="color:#1d4ed8"></i> {{ c.member_count }} members</span>
-          <span><i class="fas fa-map-marker-alt" style="color:#f97316"></i> {{ c.pincode }}</span>
+          <span><i class="fas fa-users" style="color:#192338"></i> {{ c.member_count }} members</span>
+          <span><i class="fas fa-map-marker-alt" style="color:#f2541b"></i> {{ c.pincode }}</span>
           {% if c.is_verified %}<span class="pbadge pbadge-green">✓ Verified</span>{% endif %}
           {% if c.category %}<span class="pbadge pbadge-blue">{{ c.category.icon }} {{ c.category.name }}</span>{% endif %}
         </div>

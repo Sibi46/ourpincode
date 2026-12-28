@@ -4,13 +4,13 @@
 <style>
   nav.navbar{display:none!important}
   body{background:#f0f4ff}
-  #sdTopBar{position:sticky;top:0;z-index:200;background:#0a66c2;padding:10px 16px;display:flex;align-items:center;gap:10px}
+  #sdTopBar{position:sticky;top:0;z-index:200;background:#192338;padding:10px 16px;display:flex;align-items:center;gap:10px}
   #sdTopBar a.back{color:rgba(255,255,255,.7);text-decoration:none;font-size:20px}
   #sdTopBar h2{font-size:15px;font-weight:900;color:#fff;margin:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   #sdTopBar a.view{font-size:12px;font-weight:700;color:rgba(255,255,255,.85);background:rgba(255,255,255,.15);padding:6px 12px;border-radius:8px;text-decoration:none}
 
   .sd-wrap{padding:14px 16px 100px;max-width:600px;margin:0 auto}
-  .sd-school-banner{background:linear-gradient(135deg,#0a66c2,#2563eb);border-radius:16px;padding:16px;color:#fff;margin-bottom:14px;display:flex;align-items:center;gap:12px}
+  .sd-school-banner{background:linear-gradient(135deg,#192338,#192338);border-radius:16px;padding:16px;color:#fff;margin-bottom:14px;display:flex;align-items:center;gap:12px}
   .sd-school-logo{width:56px;height:56px;border-radius:12px;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-size:1.8rem;flex-shrink:0;overflow:hidden}
   .sd-school-logo img{width:100%;height:100%;object-fit:cover}
   .sd-school-name{font-size:17px;font-weight:900}
@@ -20,23 +20,23 @@
   /* stats */
   .sd-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:14px}
   .sd-stat{background:#fff;border-radius:14px;padding:14px;text-align:center;border:1.5px solid #dbeafe}
-  .sd-stat-num{font-size:22px;font-weight:900;color:#0a66c2}
+  .sd-stat-num{font-size:22px;font-weight:900;color:#192338}
   .sd-stat-label{font-size:11px;color:#6b7280;margin-top:2px}
 
   /* section */
   .sd-section{background:#fff;border-radius:16px;border:1.5px solid #dbeafe;overflow:hidden;margin-bottom:14px}
-  .sd-section-head{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid #eff6ff}
-  .sd-section-title{font-size:13px;font-weight:900;color:#0a66c2;text-transform:uppercase;letter-spacing:.06em}
-  .sd-section-action{font-size:12px;font-weight:700;color:#0a66c2;background:#eff6ff;padding:6px 14px;border-radius:8px;text-decoration:none;border:none;cursor:pointer;font-family:inherit}
+  .sd-section-head{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid #fff1e5}
+  .sd-section-title{font-size:13px;font-weight:900;color:#192338;text-transform:uppercase;letter-spacing:.06em}
+  .sd-section-action{font-size:12px;font-weight:700;color:#192338;background:#fff1e5;padding:6px 14px;border-radius:8px;text-decoration:none;border:none;cursor:pointer;font-family:inherit}
 
   /* admin list */
   .sd-admin-item{display:flex;align-items:center;gap:10px;padding:12px 16px;border-top:1px solid #f0f4ff}
-  .sd-admin-avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#0a66c2,#2563eb);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:15px;flex-shrink:0}
+  .sd-admin-avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#192338,#192338);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:15px;flex-shrink:0}
   .sd-admin-name{font-size:13px;font-weight:800;color:#111}
   .sd-admin-sub{font-size:11px;color:#9ca3af}
   .sd-admin-role{font-size:10px;font-weight:800;padding:2px 8px;border-radius:6px;flex-shrink:0}
   .sd-role-owner{background:#fef3c7;color:#92400e}
-  .sd-role-admin{background:#dbeafe;color:#1e40af}
+  .sd-role-admin{background:#dbeafe;color:#192338}
   .sd-remove-btn{margin-left:auto;background:#fee2e2;color:#dc2626;border:none;padding:5px 10px;border-radius:8px;font-size:11px;font-weight:700;cursor:pointer;font-family:inherit;flex-shrink:0}
 
   /* add admin form */
@@ -44,13 +44,13 @@
   .sd-add-form.open{display:block}
   .sd-add-row{display:flex;gap:8px}
   .sd-add-input{flex:1;padding:10px 14px;border:1.5px solid #bfdbfe;border-radius:10px;font-size:13px;font-family:inherit;outline:none;background:#fff}
-  .sd-add-input:focus{border-color:#0a66c2}
-  .sd-add-btn{padding:10px 16px;background:#0a66c2;color:#fff;border:none;border-radius:10px;font-size:13px;font-weight:800;cursor:pointer;font-family:inherit}
+  .sd-add-input:focus{border-color:#192338}
+  .sd-add-btn{padding:10px 16px;background:#192338;color:#fff;border:none;border-radius:10px;font-size:13px;font-weight:800;cursor:pointer;font-family:inherit}
   .sd-error{background:#fee2e2;color:#991b1b;font-size:12px;padding:8px 12px;border-radius:8px;margin-top:8px}
 
   /* post list */
   .sd-post-item{display:flex;gap:10px;padding:12px 16px;border-top:1px solid #f0f4ff;align-items:flex-start}
-  .sd-post-thumb{width:54px;height:54px;border-radius:10px;object-fit:cover;flex-shrink:0;background:#eff6ff;display:flex;align-items:center;justify-content:center;font-size:1.4rem;overflow:hidden}
+  .sd-post-thumb{width:54px;height:54px;border-radius:10px;object-fit:cover;flex-shrink:0;background:#fff1e5;display:flex;align-items:center;justify-content:center;font-size:1.4rem;overflow:hidden}
   .sd-post-thumb img{width:100%;height:100%;object-fit:cover}
   .sd-post-info{flex:1;min-width:0}
   .sd-post-title{font-size:13px;font-weight:800;color:#111;margin-bottom:2px}
@@ -58,7 +58,7 @@
   .sd-post-delete{margin-left:auto;background:#fee2e2;color:#dc2626;border:none;padding:5px 10px;border-radius:8px;font-size:11px;font-weight:700;cursor:pointer;font-family:inherit;flex-shrink:0}
 
   /* new post button */
-  .sd-new-post-btn{display:flex;align-items:center;justify-content:center;gap:8px;padding:14px;background:linear-gradient(135deg,#0a66c2,#2563eb);color:#fff;border-radius:14px;text-decoration:none;font-size:14px;font-weight:800;margin-bottom:14px}
+  .sd-new-post-btn{display:flex;align-items:center;justify-content:center;gap:8px;padding:14px;background:linear-gradient(135deg,#192338,#192338);color:#fff;border-radius:14px;text-decoration:none;font-size:14px;font-weight:800;margin-bottom:14px}
 </style>
 
 <div id="sdTopBar">
@@ -104,7 +104,7 @@
     <div style="background:#fff;border-radius:10px;padding:12px;font-size:13px;display:flex;flex-direction:column;gap:6px">
       <div>👤 <strong>Name:</strong> {{ teacher_added.name }}</div>
       <div>📱 <strong>Login Phone:</strong> {{ teacher_added.phone }}</div>
-      <div>🔑 <strong>Password:</strong> <span style="font-size:18px;font-weight:900;letter-spacing:4px;color:#0a66c2">{{ teacher_added.password }}</span></div>
+      <div>🔑 <strong>Password:</strong> <span style="font-size:18px;font-weight:900;letter-spacing:4px;color:#192338">{{ teacher_added.password }}</span></div>
     </div>
     <div style="font-size:11px;color:#065f46;margin-top:8px">⚠️ Save this password now — it won't be shown again.</div>
   </div>

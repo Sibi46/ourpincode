@@ -13,12 +13,12 @@
   .meal-section{background:#fff;border:1px solid #e2e8f0;border-radius:14px;overflow:hidden}
   .meal-header{background:#f0fdf4;border-bottom:1px solid #bbf7d0;padding:.85rem 1.1rem;display:flex;align-items:center;justify-content:space-between}
   .meal-header .meal-title{font-weight:700;color:#15803d;font-size:1rem}
-  .meal-header .meal-cal{font-size:.82rem;color:#64748b}
+  .meal-header .meal-cal{font-size:.82rem;color:#192338}
   .meal-entries{padding:.75rem 1.1rem}
   .entry-row{display:flex;justify-content:space-between;align-items:center;padding:.45rem 0;border-bottom:1px solid #f1f5f9;font-size:.9rem}
   .entry-row:last-child{border:0}
   .entry-name{color:#1e293b;font-weight:500}
-  .entry-meta{color:#64748b;font-size:.8rem}
+  .entry-meta{color:#192338;font-size:.8rem}
   .add-entry-form{padding:.75rem 1.1rem;background:#fafafa;border-top:1px solid #f1f5f9}
   .add-entry-form .form-row{display:flex;gap:.5rem;flex-wrap:wrap}
   .add-entry-form input[type=text],.add-entry-form input[type=number]{border:1px solid #e2e8f0;border-radius:8px;padding:.45rem .7rem;font-size:.85rem;outline:none}
@@ -28,11 +28,11 @@
   .add-entry-form .cal{flex:1;min-width:70px}
   .add-entry-form button{background:#16a34a;color:#fff;border:0;border-radius:8px;padding:.45rem .9rem;cursor:pointer;font-size:.85rem;font-weight:600}
   .water-section{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:1.25rem}
-  .water-section h3{color:#0369a1;margin:0 0 .75rem;font-size:1rem}
+  .water-section h3{color:#192338;margin:0 0 .75rem;font-size:1rem}
   .water-glasses{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.75rem}
   .glass{font-size:1.6rem;cursor:pointer;opacity:.25;transition:.15s;border:0;background:none;padding:0}
   .glass.filled{opacity:1}
-  .water-count{font-size:1rem;font-weight:700;color:#0369a1}
+  .water-count{font-size:1rem;font-weight:700;color:#192338}
   .notes-section{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:1.25rem}
   .notes-section h3{color:#16a34a;margin:0 0 .75rem;font-size:1rem}
   .notes-section textarea{width:100%;border:1px solid #e2e8f0;border-radius:8px;padding:.65rem;font-size:.9rem;resize:vertical;outline:none;box-sizing:border-box}
@@ -41,7 +41,7 @@
   .recent-dates{background:#f8fafc;border-top:1px solid #e2e8f0;padding:1rem}
   .recent-dates h4{color:#16a34a;margin:0 0 .75rem;font-size:.9rem}
   .recent-list{display:flex;flex-wrap:wrap;gap:.5rem}
-  .recent-list a{background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:.35rem .75rem;font-size:.82rem;text-decoration:none;color:#475569}
+  .recent-list a{background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:.35rem .75rem;font-size:.82rem;text-decoration:none;color:#192338}
   .recent-list a:hover,.recent-list a.today{border-color:#16a34a;color:#16a34a}
 </style>
 
@@ -114,7 +114,7 @@
     </div>
     <div>
       <span class="water-count" id="waterCount">{{ diary.water_glasses|default:0 }}</span>
-      <span style="color:#64748b;font-size:.85rem"> / 12 glasses</span>
+      <span style="color:#192338;font-size:.85rem"> / 12 glasses</span>
     </div>
     <form method="post" action="/health/diary/save/" id="waterForm">
       {% csrf_token %}

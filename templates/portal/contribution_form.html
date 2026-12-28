@@ -4,7 +4,7 @@
 {% block content %}
 <div style="max-width:600px;margin:0 auto;padding-bottom:80px">
 
-  <div style="background:linear-gradient(135deg,#1d4ed8,#7c3aed);border-radius:20px;padding:24px 20px;color:#fff;margin-bottom:16px">
+  <div style="background:linear-gradient(135deg,#192338,#192338);border-radius:20px;padding:24px 20px;color:#fff;margin-bottom:16px">
     <div style="font-size:20px;font-weight:900">Submit a Contribution</div>
     <div style="font-size:13px;opacity:.8;margin-top:4px">{{ community.name }}</div>
   </div>
@@ -14,7 +14,7 @@
       {% csrf_token %}
 
       <div style="margin-bottom:14px">
-        <label style="font-size:13px;font-weight:700;color:#374151;display:block;margin-bottom:6px">Contribution Type *</label>
+        <label style="font-size:13px;font-weight:700;color:#192338;display:block;margin-bottom:6px">Contribution Type *</label>
         <select name="contribution_type" id="contribType" required
           style="width:100%;padding:10px 12px;border:1.5px solid #e5e7eb;border-radius:10px;font-size:13px;background:#f8fafc">
           <option value="">— Select Type —</option>
@@ -25,24 +25,24 @@
       </div>
 
       <div id="amountRow" style="display:none;margin-bottom:14px">
-        <label style="font-size:13px;font-weight:700;color:#374151;display:block;margin-bottom:6px">Amount (₹)</label>
+        <label style="font-size:13px;font-weight:700;color:#192338;display:block;margin-bottom:6px">Amount (₹)</label>
         <input type="number" name="amount" step="0.01" min="0"
           style="width:100%;padding:10px 12px;border:1.5px solid #e5e7eb;border-radius:10px;font-size:13px;background:#f8fafc;box-sizing:border-box">
         <div style="margin-top:6px">
-          <label style="font-size:13px;font-weight:700;color:#374151;display:block;margin-bottom:4px">Transaction Reference</label>
+          <label style="font-size:13px;font-weight:700;color:#192338;display:block;margin-bottom:4px">Transaction Reference</label>
           <input type="text" name="transaction_ref" placeholder="UPI ref / receipt number"
             style="width:100%;padding:10px 12px;border:1.5px solid #e5e7eb;border-radius:10px;font-size:13px;background:#f8fafc;box-sizing:border-box">
         </div>
       </div>
 
       <div style="margin-bottom:14px">
-        <label style="font-size:13px;font-weight:700;color:#374151;display:block;margin-bottom:6px">Description *</label>
+        <label style="font-size:13px;font-weight:700;color:#192338;display:block;margin-bottom:6px">Description *</label>
         <textarea name="description" rows="3" required placeholder="Describe what you contributed…"
           style="width:100%;padding:10px 12px;border:1.5px solid #e5e7eb;border-radius:10px;font-size:13px;resize:none;box-sizing:border-box"></textarea>
       </div>
 
       <div style="margin-bottom:14px">
-        <label style="font-size:13px;font-weight:700;color:#374151;display:block;margin-bottom:6px">Estimated Value (₹) <span style="font-weight:400;color:#94a3b8">optional</span></label>
+        <label style="font-size:13px;font-weight:700;color:#192338;display:block;margin-bottom:6px">Estimated Value (₹) <span style="font-weight:400;color:#94a3b8">optional</span></label>
         <input type="number" name="estimated_value" id="estValueInput" step="0.01" min="0"
           style="width:100%;padding:10px 12px;border:1.5px solid #e5e7eb;border-radius:10px;font-size:13px;background:#f8fafc;box-sizing:border-box"
           oninput="updateEstPoints(this.value)">
@@ -62,7 +62,7 @@ function updateEstPoints(val){
 </script>
 
       <div style="margin-bottom:14px">
-        <label style="font-size:13px;font-weight:700;color:#374151;display:block;margin-bottom:6px">Link to Event <span style="font-weight:400;color:#94a3b8">optional</span></label>
+        <label style="font-size:13px;font-weight:700;color:#192338;display:block;margin-bottom:6px">Link to Event <span style="font-weight:400;color:#94a3b8">optional</span></label>
         <select name="event" style="width:100%;padding:10px 12px;border:1.5px solid #e5e7eb;border-radius:10px;font-size:13px;background:#f8fafc">
           <option value="">— None —</option>
           {% for e in events %}
@@ -72,7 +72,7 @@ function updateEstPoints(val){
       </div>
 
       <div style="margin-bottom:14px">
-        <label style="font-size:13px;font-weight:700;color:#374151;display:block;margin-bottom:6px">Link to Activity <span style="font-weight:400;color:#94a3b8">optional</span></label>
+        <label style="font-size:13px;font-weight:700;color:#192338;display:block;margin-bottom:6px">Link to Activity <span style="font-weight:400;color:#94a3b8">optional</span></label>
         <select name="activity" style="width:100%;padding:10px 12px;border:1.5px solid #e5e7eb;border-radius:10px;font-size:13px;background:#f8fafc">
           <option value="">— None —</option>
           {% for a in activities %}
@@ -82,7 +82,7 @@ function updateEstPoints(val){
       </div>
 
       <div style="margin-bottom:20px">
-        <label style="font-size:13px;font-weight:700;color:#374151;display:block;margin-bottom:6px">Link to Cause <span style="font-weight:400;color:#94a3b8">optional</span></label>
+        <label style="font-size:13px;font-weight:700;color:#192338;display:block;margin-bottom:6px">Link to Cause <span style="font-weight:400;color:#94a3b8">optional</span></label>
         <select name="cause" style="width:100%;padding:10px 12px;border:1.5px solid #e5e7eb;border-radius:10px;font-size:13px;background:#f8fafc">
           <option value="">— None —</option>
           {% for c in causes %}
@@ -91,7 +91,7 @@ function updateEstPoints(val){
         </select>
       </div>
 
-      <button type="submit" style="width:100%;background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;border:none;padding:13px;border-radius:12px;font-size:14px;font-weight:800;cursor:pointer">
+      <button type="submit" style="width:100%;background:linear-gradient(135deg,#192338,#192338);color:#fff;border:none;padding:13px;border-radius:12px;font-size:14px;font-weight:800;cursor:pointer">
         Submit Contribution
       </button>
     </form>

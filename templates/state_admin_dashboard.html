@@ -4,7 +4,7 @@
 {% block content %}
 
 <div class="ap-breadcrumb"><i class="fas fa-map"></i> State Admin — {{ state.name|default:"Unassigned" }}</div>
-<div class="ap-page-title"><i class="fas fa-map" style="color:#0a66c2"></i> {{ state.name|default:"State" }} Dashboard</div>
+<div class="ap-page-title"><i class="fas fa-map" style="color:#192338"></i> {{ state.name|default:"State" }} Dashboard</div>
 <div class="ap-page-subtitle">Manage districts, verify employers, and monitor state activity</div>
 
 {% if not state %}
@@ -42,7 +42,7 @@
   <div class="ap-card-header"><h3><i class="fas fa-bolt" style="color:#f3a000"></i> Quick Actions</h3></div>
   <div class="ap-quick-grid">
     <a href="/state-admin/district-admins/create/" class="ap-quick-card">
-      <i class="fas fa-user-plus" style="color:#0a66c2"></i>
+      <i class="fas fa-user-plus" style="color:#192338"></i>
       <span>Add District Admin</span>
     </a>
     <a href="/state-admin/employers/" class="ap-quick-card">
@@ -50,11 +50,11 @@
       <span>Verify Employers</span>
     </a>
     <a href="/state-admin/reports/" class="ap-quick-card">
-      <i class="fas fa-chart-bar" style="color:#e65100"></i>
+      <i class="fas fa-chart-bar" style="color:#f2541b"></i>
       <span>Reports</span>
     </a>
     <a href="/admin-panel/advertisers/" class="ap-quick-card">
-      <i class="fas fa-bullhorn" style="color:#6a1b9a"></i>
+      <i class="fas fa-bullhorn" style="color:#192338"></i>
       <span>Advertisers</span>
     </a>
   </div>
@@ -65,7 +65,7 @@
   <!-- Districts -->
   <div class="ap-card">
     <div class="ap-card-header">
-      <h3><i class="fas fa-map-marker-alt" style="color:#0a66c2"></i> Districts</h3>
+      <h3><i class="fas fa-map-marker-alt" style="color:#192338"></i> Districts</h3>
     </div>
     {% if districts %}
     <table class="ap-table">

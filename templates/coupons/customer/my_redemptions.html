@@ -4,8 +4,8 @@
 <style>
 .opc-cp{max-width:520px;margin:0 auto;padding:16px}
 .nav-row{display:flex;gap:8px;margin-bottom:20px;overflow-x:auto}
-.nav-row a{padding:8px 14px;border-radius:20px;font-size:12px;font-weight:700;color:#64748b;text-decoration:none;white-space:nowrap;background:#f1f5f9}
-.nav-row a.active{background:#ede9fe;color:#4f46e5}
+.nav-row a{padding:8px 14px;border-radius:20px;font-size:12px;font-weight:700;color:#192338;text-decoration:none;white-space:nowrap;background:#f1f5f9}
+.nav-row a.active{background:#fff1e5;color:#192338}
 </style>
 {% endblock %}
 {% block content %}
@@ -22,7 +22,7 @@
     <div style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px">
       <div>
         <div style="font-size:15px;font-weight:800">{{ r.reward.name }}</div>
-        <div style="font-size:12px;color:#64748b">{{ r.reward.business_name }}</div>
+        <div style="font-size:12px;color:#192338">{{ r.reward.business_name }}</div>
       </div>
       {% if r.status == 'redeemed' %}<span style="background:#d1fae5;color:#059669;padding:3px 12px;border-radius:20px;font-size:12px;font-weight:700">✓ Redeemed</span>
       {% elif r.status == 'pending' %}<span style="background:#fef3c7;color:#d97706;padding:3px 12px;border-radius:20px;font-size:12px;font-weight:700">⏳ Pending</span>
@@ -36,7 +36,7 @@
   </div>
   {% empty %}
   <div style="text-align:center;padding:40px 20px;color:#94a3b8;font-size:14px">
-    No redemptions yet. <a href="/coupons/rewards/" style="color:#4f46e5;font-weight:700">Browse rewards →</a>
+    No redemptions yet. <a href="/coupons/rewards/" style="color:#192338;font-weight:700">Browse rewards →</a>
   </div>
   {% endfor %}
 </div>

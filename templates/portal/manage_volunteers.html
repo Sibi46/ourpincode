@@ -11,7 +11,7 @@
   </div>
 
   <div class="stat-grid" style="margin-bottom:16px">
-    <div class="stat-card"><div class="stat-num" style="color:#f97316">{{ pending_count }}</div><div class="stat-label">Pending</div></div>
+    <div class="stat-card"><div class="stat-num" style="color:#f2541b">{{ pending_count }}</div><div class="stat-label">Pending</div></div>
     <div class="stat-card"><div class="stat-num" style="color:#059669">{{ approved_count }}</div><div class="stat-label">Approved</div></div>
   </div>
 
@@ -31,10 +31,10 @@
           {% for vr in vrs %}
           <tr>
             <td><div style="font-size:13px;font-weight:700;color:#0f172a">{{ vr.name }}</div></td>
-            <td style="font-size:12px;color:#64748b">{{ vr.mobile }}<br>{{ vr.email }}</td>
-            <td style="font-size:12px;color:#374151">{{ vr.volunteer_interest }}</td>
-            <td style="font-size:12px;color:#64748b">{{ vr.availability }}</td>
-            <td style="font-size:11px;color:#64748b">{% if vr.event %}{{ vr.event.name }}{% else %}General{% endif %}</td>
+            <td style="font-size:12px;color:#192338">{{ vr.mobile }}<br>{{ vr.email }}</td>
+            <td style="font-size:12px;color:#192338">{{ vr.volunteer_interest }}</td>
+            <td style="font-size:12px;color:#192338">{{ vr.availability }}</td>
+            <td style="font-size:11px;color:#192338">{% if vr.event %}{{ vr.event.name }}{% else %}General{% endif %}</td>
             <td><span class="pbadge {% if vr.status == 'approved' %}pbadge-green{% elif vr.status == 'pending' %}pbadge-orange{% else %}pbadge-red{% endif %}">{{ vr.get_status_display }}</span></td>
             <td>
               <form method="post" style="display:flex;gap:4px">

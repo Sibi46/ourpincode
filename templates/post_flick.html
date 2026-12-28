@@ -6,7 +6,7 @@
 .flick-consent{display:flex!important;flex-direction:row!important;align-items:flex-start!important;direction:ltr;text-align:left;gap:12px}
 .flick-consent>input[type=checkbox]{order:0!important;flex:0 0 20px!important;width:20px!important;height:20px!important;margin:2px 0 0!important}
 .flick-consent>span{order:1!important;min-width:0;overflow-wrap:anywhere}
-.flick-message{background:#edf4ff;border-left:4px solid #2563a6;color:#194c80}
+.flick-message{background:#edf4ff;border-left:4px solid #192338;color:#192338}
 .flick-message-success{background:#e7f7ed;border-left-color:#15803d;color:#166534}
 .flick-message-warning{background:#fff6df;border-left-color:#b77908;color:#805200}
 .flick-message-error{background:#fce4ec;border-left-color:#c62828;color:#a51b25}
@@ -55,7 +55,7 @@
           <!-- Video upload -->
           <div id="video-box" onclick="document.getElementById('video-input').click()"
             style="border:2px dashed #e0e0e0;border-radius:12px;padding:24px 12px;text-align:center;cursor:pointer;transition:.2s"
-            onmouseover="this.style.borderColor='#0a66c2'" onmouseout="if(!videoSelected)this.style.borderColor='#e0e0e0'">
+            onmouseover="this.style.borderColor='#192338'" onmouseout="if(!videoSelected)this.style.borderColor='#e0e0e0'">
             <div style="font-size:28px;margin-bottom:6px">🎬</div>
             <div style="font-size:12px;font-weight:700;color:#555">Upload Video</div>
             <div style="font-size:11px;color:#aaa;margin-top:3px">MP4, MOV up to 50MB</div>
@@ -65,7 +65,7 @@
           <!-- Image upload -->
           <div id="image-box" onclick="document.getElementById('image-input').click()"
             style="border:2px dashed #e0e0e0;border-radius:12px;padding:24px 12px;text-align:center;cursor:pointer;transition:.2s"
-            onmouseover="this.style.borderColor='#0a66c2'" onmouseout="if(!imageSelected)this.style.borderColor='#e0e0e0'">
+            onmouseover="this.style.borderColor='#192338'" onmouseout="if(!imageSelected)this.style.borderColor='#e0e0e0'">
             <div style="font-size:28px;margin-bottom:6px">🖼️</div>
             <div style="font-size:12px;font-weight:700;color:#555">Upload Image</div>
             <div style="font-size:11px;color:#aaa;margin-top:3px">JPG, PNG, GIF</div>
@@ -86,7 +86,7 @@
 
       <button type="button" id="postFlickBtn"
         onclick="openFlickAgreement()"
-        style="width:100%;padding:14px;background:linear-gradient(135deg,#0a66c2,#004182);color:#fff;border:none;border-radius:10px;font-size:16px;font-weight:700;cursor:pointer;transition:.3s">
+        style="width:100%;padding:14px;background:linear-gradient(135deg,#192338,#192338);color:#fff;border:none;border-radius:10px;font-size:16px;font-weight:700;cursor:pointer;transition:.3s">
         {% if hunt_visit %}Upload Flick &amp; see next clue{% else %}Submit for Admin Approval{% endif %}
       </button>
     </form>
@@ -122,7 +122,7 @@ function previewVideo(input) {
     input.value = ''; return;
   }
   videoSelected = true;
-  document.getElementById('video-box').style.borderColor = '#0a66c2';
+  document.getElementById('video-box').style.borderColor = '#192338';
   const url = URL.createObjectURL(file);
   document.getElementById('video-prev-el').src = url;
   document.getElementById('video-preview').style.display = 'block';
@@ -136,7 +136,7 @@ function clearVideo() {
 function previewImage(input) {
   if (!input.files[0]) return;
   imageSelected = true;
-  document.getElementById('image-box').style.borderColor = '#0a66c2';
+  document.getElementById('image-box').style.borderColor = '#192338';
   const reader = new FileReader();
   reader.onload = e => { document.getElementById('image-prev-el').src = e.target.result; };
   reader.readAsDataURL(input.files[0]);
@@ -218,24 +218,24 @@ function doPostFlick() {
   <div style="background:#fff;border-radius:20px;padding:24px;max-width:380px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.3)">
     <div style="font-size:22px;text-align:center;margin-bottom:6px">📋</div>
     <div style="font-size:16px;font-weight:800;color:#0f172a;text-align:center;margin-bottom:4px">Content Agreement</div>
-    <div style="font-size:13px;color:#64748b;text-align:center;margin-bottom:20px">Your confirmations do not publish this Flick. An admin must review and approve it.</div>
+    <div style="font-size:13px;color:#192338;text-align:center;margin-bottom:20px">Your confirmations do not publish this Flick. An admin must review and approve it.</div>
 
     <label class="flick-consent" style="display:flex;align-items:flex-start;gap:12px;padding:12px;background:#fef2f2;border-radius:12px;margin-bottom:10px;cursor:pointer">
       <input type="checkbox" id="fc1" style="width:20px;height:20px;flex-shrink:0;margin-top:1px;accent-color:#ef4444">
-      <span style="font-size:13px;color:#374151;font-weight:600">🚫 This video contains <strong>no abusive</strong> or violent content</span>
+      <span style="font-size:13px;color:#192338;font-weight:600">🚫 This video contains <strong>no abusive</strong> or violent content</span>
     </label>
     <label class="flick-consent" style="display:flex;align-items:flex-start;gap:12px;padding:12px;background:#fefce8;border-radius:12px;margin-bottom:10px;cursor:pointer">
       <input type="checkbox" id="fc2" style="width:20px;height:20px;flex-shrink:0;margin-top:1px;accent-color:#f59e0b">
-      <span style="font-size:13px;color:#374151;font-weight:600">🏛️ This video contains <strong>no political</strong> content or propaganda</span>
+      <span style="font-size:13px;color:#192338;font-weight:600">🏛️ This video contains <strong>no political</strong> content or propaganda</span>
     </label>
     <label class="flick-consent" style="display:flex;align-items:flex-start;gap:12px;padding:12px;background:#fdf4ff;border-radius:12px;margin-bottom:20px;cursor:pointer">
-      <input type="checkbox" id="fc3" style="width:20px;height:20px;flex-shrink:0;margin-top:1px;accent-color:#a855f7">
-      <span style="font-size:13px;color:#374151;font-weight:600">🔞 This video contains <strong>no sexual</strong> or adult content</span>
+      <input type="checkbox" id="fc3" style="width:20px;height:20px;flex-shrink:0;margin-top:1px;accent-color:#192338">
+      <span style="font-size:13px;color:#192338;font-weight:600">🔞 This video contains <strong>no sexual</strong> or adult content</span>
     </label>
 
     <div style="display:flex;gap:10px">
-      <button type="button" onclick="closeFlickModal()" style="flex:1;background:#f1f5f9;color:#64748b;border:none;border-radius:12px;padding:12px;font-size:14px;font-weight:700;cursor:pointer">Cancel</button>
-      <button type="button" id="flickAgreeBtn" onclick="doPostFlick()" style="flex:2;background:#0a66c2;color:#fff;border:none;border-radius:12px;padding:12px;font-size:14px;font-weight:700;cursor:pointer;opacity:.4" disabled>I Agree & Submit for Review</button>
+      <button type="button" onclick="closeFlickModal()" style="flex:1;background:#f1f5f9;color:#192338;border:none;border-radius:12px;padding:12px;font-size:14px;font-weight:700;cursor:pointer">Cancel</button>
+      <button type="button" id="flickAgreeBtn" onclick="doPostFlick()" style="flex:2;background:#192338;color:#fff;border:none;border-radius:12px;padding:12px;font-size:14px;font-weight:700;cursor:pointer;opacity:.4" disabled>I Agree & Submit for Review</button>
     </div>
   </div>
 </div>

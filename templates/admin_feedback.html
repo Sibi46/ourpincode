@@ -5,10 +5,10 @@
 
   <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px">
     <div>
-      <h1 style="font-size:24px;font-weight:900;color:#111;margin:0 0 4px"><i class="fas fa-comment-dots" style="color:#0a66c2"></i> User Feedback</h1>
+      <h1 style="font-size:24px;font-weight:900;color:#111;margin:0 0 4px"><i class="fas fa-comment-dots" style="color:#192338"></i> User Feedback</h1>
       <p style="font-size:13px;color:#888;margin:0">Complaints and feedback submitted by users</p>
     </div>
-    <a href="/super-admin/" style="font-size:13px;color:#0a66c2;text-decoration:none"><i class="fas fa-arrow-left"></i> Back to Dashboard</a>
+    <a href="/super-admin/" style="font-size:13px;color:#192338;text-decoration:none"><i class="fas fa-arrow-left"></i> Back to Dashboard</a>
   </div>
 
   {% if messages %}
@@ -21,7 +21,7 @@
 
   <!-- Stats -->
   <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:20px">
-    <a href="?" style="flex:1;min-width:120px;padding:14px 18px;background:#fff;border:1.5px solid {% if not status_filter %}#0a66c2{% else %}#e5e7eb{% endif %};border-radius:12px;text-decoration:none;text-align:center">
+    <a href="?" style="flex:1;min-width:120px;padding:14px 18px;background:#fff;border:1.5px solid {% if not status_filter %}#192338{% else %}#e5e7eb{% endif %};border-radius:12px;text-decoration:none;text-align:center">
       <div style="font-size:20px;font-weight:900;color:#111">{{ open_count }}</div>
       <div style="font-size:12px;color:#888;margin-top:2px">Open</div>
     </a>
@@ -99,7 +99,7 @@
           <input type="text" name="resolution" value="{{ c.resolution }}" placeholder="Add a note..."
             style="width:100%;padding:7px 10px;border:1.5px solid #dde1ea;border-radius:8px;font-size:12px;box-sizing:border-box">
         </div>
-        <button type="submit" style="padding:7px 16px;background:#0a66c2;color:#fff;border:none;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap">
+        <button type="submit" style="padding:7px 16px;background:#192338;color:#fff;border:none;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap">
           Update
         </button>
       </form>

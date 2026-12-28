@@ -42,29 +42,29 @@
   <div class="ap-card-header"><h3><i class="fas fa-bolt" style="color:#f3a000"></i> Quick Actions</h3></div>
   <div class="ap-quick-grid">
     <a href="/district-admin/employers/" class="ap-quick-card">
-      <i class="fas fa-building" style="color:#0a66c2"></i>
+      <i class="fas fa-building" style="color:#192338"></i>
       <span>Approve Employers
-        {% if pending_employers %}<br><small style="color:#e65100">{{ pending_employers }} pending</small>{% endif %}
+        {% if pending_employers %}<br><small style="color:#f2541b">{{ pending_employers }} pending</small>{% endif %}
       </span>
     </a>
     <a href="/admin-panel/advertisers/?status=pending" class="ap-quick-card">
       <i class="fas fa-bullhorn" style="color:#2e7d32"></i>
       <span>Approve Advertisers
-        {% if pending_ads %}<br><small style="color:#e65100">{{ pending_ads }} pending</small>{% endif %}
+        {% if pending_ads %}<br><small style="color:#f2541b">{{ pending_ads }} pending</small>{% endif %}
       </span>
     </a>
     <a href="/district-admin/jobs/" class="ap-quick-card">
-      <i class="fas fa-briefcase" style="color:#e65100"></i>
+      <i class="fas fa-briefcase" style="color:#f2541b"></i>
       <span>Moderate Jobs</span>
     </a>
     <a href="/district-admin/complaints/" class="ap-quick-card">
       <i class="fas fa-exclamation-circle" style="color:#c62828"></i>
       <span>Complaints
-        {% if open_complaints %}<br><small style="color:#e65100">{{ open_complaints }} open</small>{% endif %}
+        {% if open_complaints %}<br><small style="color:#f2541b">{{ open_complaints }} open</small>{% endif %}
       </span>
     </a>
     <a href="/district-admin/reports/" class="ap-quick-card">
-      <i class="fas fa-chart-bar" style="color:#6a1b9a"></i>
+      <i class="fas fa-chart-bar" style="color:#192338"></i>
       <span>Reports</span>
     </a>
     <a href="/admin-panel/ads/" class="ap-quick-card">
@@ -79,14 +79,14 @@
   <!-- Recent Jobs to Moderate -->
   <div class="ap-card">
     <div class="ap-card-header">
-      <h3><i class="fas fa-briefcase" style="color:#e65100"></i> Recent Jobs</h3>
+      <h3><i class="fas fa-briefcase" style="color:#f2541b"></i> Recent Jobs</h3>
       <a href="/district-admin/jobs/" class="ap-btn ap-btn-gray">View All</a>
     </div>
     {% for job in recent_jobs %}
     <div style="padding:10px 0;border-bottom:1px solid #f5f5f5;display:flex;align-items:center;gap:12px">
-      <div style="width:38px;height:38px;border-radius:9px;background:{% if job.collar_type == 'white' %}#e8f0fe{% else %}#fff3e0{% endif %};
+      <div style="width:38px;height:38px;border-radius:9px;background:{% if job.collar_type == 'white' %}#fff1e5{% else %}#fff3e0{% endif %};
         display:flex;align-items:center;justify-content:center;flex-shrink:0;
-        color:{% if job.collar_type == 'white' %}#0a66c2{% else %}#e65100{% endif %}">
+        color:{% if job.collar_type == 'white' %}#192338{% else %}#f2541b{% endif %}">
         <i class="fas {% if job.collar_type == 'white' %}fa-user-tie{% else %}fa-wrench{% endif %}"></i>
       </div>
       <div style="flex:1;min-width:0">

@@ -160,17 +160,17 @@
         <div style="font-size:13px;font-weight:800;color:#0f172a;margin-bottom:14px">⚙️ Attendee Settings</div>
         <div style="display:flex;flex-direction:column;gap:12px">
           <label style="display:flex;align-items:center;gap:12px;cursor:pointer;padding:12px;background:#f8faff;border:1.5px solid #e0e7ff;border-radius:12px">
-            <input type="checkbox" name="require_profile_photo" id="req_photo" style="width:18px;height:18px;accent-color:#4f46e5">
+            <input type="checkbox" name="require_profile_photo" id="req_photo" style="width:18px;height:18px;accent-color:#192338">
             <div>
               <div style="font-size:13px;font-weight:700;color:#0f172a">📸 Require Profile Photo</div>
-              <div style="font-size:11px;color:#64748b">Users must have a profile photo to RSVP</div>
+              <div style="font-size:11px;color:#192338">Users must have a profile photo to RSVP</div>
             </div>
           </label>
           <label style="display:flex;align-items:center;gap:12px;cursor:pointer;padding:12px;background:#f0fdf4;border:1.5px solid #bbf7d0;border-radius:12px">
             <input type="checkbox" name="collect_contact" id="col_contact" style="width:18px;height:18px;accent-color:#059669">
             <div>
               <div style="font-size:13px;font-weight:700;color:#0f172a">📞 Collect Email &amp; Phone</div>
-              <div style="font-size:11px;color:#64748b">Ask users for their email and phone number when they RSVP</div>
+              <div style="font-size:11px;color:#192338">Ask users for their email and phone number when they RSVP</div>
             </div>
           </label>
         </div>
@@ -203,12 +203,12 @@
     <canvas id="banner-canvas" width="320" height="180" style="display:block;border-radius:10px;cursor:grab;touch-action:none;margin:0 auto 12px;max-width:100%"></canvas>
     <div style="display:flex;align-items:center;gap:8px;margin-bottom:14px;padding:0 4px">
       <i class="fas fa-search-minus" style="color:#888;font-size:12px"></i>
-      <input type="range" id="banner-zoom" min="1" max="4" step="0.01" value="1" style="flex:1;accent-color:#4f46e5">
+      <input type="range" id="banner-zoom" min="1" max="4" step="0.01" value="1" style="flex:1;accent-color:#192338">
       <i class="fas fa-search-plus" style="color:#888;font-size:12px"></i>
     </div>
     <div style="display:flex;gap:10px">
       <button type="button" onclick="document.getElementById('banner-crop-modal').style.display='none'" style="flex:1;padding:10px;border-radius:10px;border:1.5px solid #555;background:none;color:#ccc;font-weight:700;cursor:pointer;font-size:13px">Cancel</button>
-      <button type="button" onclick="_bcApply()" style="flex:1;padding:10px;border-radius:10px;border:none;background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;font-weight:800;cursor:pointer;font-size:13px">Use Banner</button>
+      <button type="button" onclick="_bcApply()" style="flex:1;padding:10px;border-radius:10px;border:none;background:linear-gradient(135deg,#192338,#192338);color:#fff;font-weight:800;cursor:pointer;font-size:13px">Use Banner</button>
     </div>
   </div>
 </div>
@@ -241,7 +241,7 @@ function addQuestion(){
   div.style.cssText='background:#f8faff;border:1.5px solid #c7d2fe;border-radius:14px;padding:14px';
   div.innerHTML=`
     <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
-      <span style="font-size:12px;font-weight:800;color:#4f46e5;background:#ede9fe;border-radius:20px;padding:2px 10px">Q${idx+1}</span>
+      <span style="font-size:12px;font-weight:800;color:#192338;background:#fff1e5;border-radius:20px;padding:2px 10px">Q${idx+1}</span>
       <button type="button" onclick="removeQuestion(${idx})" style="margin-left:auto;background:none;border:none;color:#ef4444;font-size:12px;font-weight:700;cursor:pointer">✕ Remove</button>
     </div>
     <input type="text" name="rsvp_questions[]" class="pform-input" placeholder="Type your question… e.g. What is your T-shirt size?">`;
@@ -324,5 +324,5 @@ document.addEventListener('DOMContentLoaded',function(){
   });
 });
 </script>
-<script src="/static/js/form-validation.js?v=3" defer></script><script src="/static/js/report-controls.js?v=1" defer></script>
+<script src="/static/js/form-validation.js?v=3" defer></script><script src="/static/js/report-controls.js?v=brand-2" defer></script>
 {% endblock %}

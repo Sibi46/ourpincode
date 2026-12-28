@@ -12,7 +12,7 @@
           <div style="font-size:13px;font-weight:{% if not n.is_read %}700{% else %}600{% endif %};color:#0f172a">{{ n.message }}</div>
           <div style="font-size:11px;color:#94a3b8;margin-top:3px">{{ n.created_at|timesince }} ago</div>
         </div>
-        {% if not n.is_read %}<div style="width:8px;height:8px;border-radius:50%;background:#1d4ed8;margin-top:6px;flex-shrink:0"></div>{% endif %}
+        {% if not n.is_read %}<div style="width:8px;height:8px;border-radius:50%;background:#192338;margin-top:6px;flex-shrink:0"></div>{% endif %}
       </div>
     </a>
     {% empty %}

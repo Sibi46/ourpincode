@@ -3,7 +3,7 @@
 {% block content %}
 <div style="max-width:480px;margin:32px auto;padding:0 16px">
 
-  <a href="/flicks/" style="display:inline-flex;align-items:center;gap:6px;font-size:13px;color:#0a66c2;text-decoration:none;margin-bottom:20px">
+  <a href="/flicks/" style="display:inline-flex;align-items:center;gap:6px;font-size:13px;color:#192338;text-decoration:none;margin-bottom:20px">
     <i class="fas fa-arrow-left"></i> Back to Flicks
   </a>
 
@@ -23,7 +23,7 @@
         {% elif flick.video %}
           <i class="fas fa-play-circle" style="font-size:22px;color:#fff"></i>
         {% else %}
-          <i class="fas fa-bolt" style="font-size:22px;color:#7c3aed"></i>
+          <i class="fas fa-bolt" style="font-size:22px;color:#192338"></i>
         {% endif %}
       </div>
       <div style="flex:1;min-width:0">
@@ -34,8 +34,8 @@
     </div>
 
     <!-- Plan card -->
-    <div style="background:linear-gradient(135deg,#f5f3ff,#ede9fe);border:2px solid #c4b5fd;border-radius:12px;padding:16px;text-align:center;margin-bottom:20px">
-      <div style="font-size:13px;font-weight:700;color:#7c3aed;margin-bottom:4px">ADVERTISE PLAN</div>
+    <div style="background:linear-gradient(135deg,#fff1e5,#fff1e5);border:2px solid #c4b5fd;border-radius:12px;padding:16px;text-align:center;margin-bottom:20px">
+      <div style="font-size:13px;font-weight:700;color:#192338;margin-bottom:4px">ADVERTISE PLAN</div>
       <div style="font-size:32px;font-weight:900;color:#111">₹{{ settings.price }}</div>
       <div style="font-size:13px;color:#666;margin-top:2px">for {{ settings.duration_days }} days</div>
       <div style="margin-top:10px;font-size:12px;color:#555;line-height:1.7">
@@ -64,10 +64,10 @@
         <div style="margin-top:12px;background:#fff;border:1.5px solid #bbf7d0;border-radius:8px;padding:10px;display:flex;align-items:center;justify-content:space-between">
           <div>
             <div style="font-size:10px;color:#888;margin-bottom:2px">UPI ID</div>
-            <div style="font-size:16px;font-weight:900;color:#0a66c2;letter-spacing:0.5px" id="upi-id">{{ settings.upi_id }}</div>
+            <div style="font-size:16px;font-weight:900;color:#192338;letter-spacing:0.5px" id="upi-id">{{ settings.upi_id }}</div>
           </div>
           <button onclick="navigator.clipboard.writeText('{{ settings.upi_id }}');this.textContent='Copied!';setTimeout(()=>this.textContent='Copy',2000)"
-            style="padding:6px 14px;background:#0a66c2;color:#fff;border:none;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer">
+            style="padding:6px 14px;background:#192338;color:#fff;border:none;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer">
             Copy
           </button>
         </div>
@@ -90,11 +90,11 @@
         <input type="text" name="transaction_id" placeholder="e.g. 407812345678"
           required
           style="width:100%;padding:12px 14px;border:1.5px solid #dde1ea;border-radius:10px;font-size:14px;box-sizing:border-box;outline:none"
-          onfocus="this.style.borderColor='#0a66c2'" onblur="this.style.borderColor='#dde1ea'">
+          onfocus="this.style.borderColor='#192338'" onblur="this.style.borderColor='#dde1ea'">
         <div style="font-size:11px;color:#888;margin-top:4px">Enter the 12-digit transaction ID from your UPI app after payment</div>
       </div>
       <button type="submit"
-        style="width:100%;padding:14px;background:linear-gradient(135deg,#7c3aed,#0a66c2);color:#fff;border:none;border-radius:10px;font-size:15px;font-weight:800;cursor:pointer;letter-spacing:0.3px">
+        style="width:100%;padding:14px;background:linear-gradient(135deg,#192338,#192338);color:#fff;border:none;border-radius:10px;font-size:15px;font-weight:800;cursor:pointer;letter-spacing:0.3px">
         <i class="fas fa-bolt"></i> Submit Payment — ₹{{ settings.price }}
       </button>
     </form>

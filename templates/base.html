@@ -7,7 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     {% include "includes/seo.html" %}
     <title>{% if seo.indexable %}{{ seo.title }}{% else %}{% block title %}OUR PINCODE{% endblock %}{% endif %}</title>
-    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=5">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=brand-2">
     <link rel="stylesheet" href="/static/fontawesome/css/all.min.css">
     {% block extra_css %}{% endblock %}
 
@@ -51,12 +51,12 @@
 .toast-success{border-left-color:#16a34a}
 .toast-error{border-left-color:#dc2626}
 .toast-warning{border-left-color:#d97706}
-.toast-info{border-left-color:#0a66c2}
+.toast-info{border-left-color:#192338}
 .toast-icon{font-size:20px;flex-shrink:0;margin-top:1px}
 .toast-success .toast-icon{color:#16a34a}
 .toast-error   .toast-icon{color:#dc2626}
 .toast-warning .toast-icon{color:#d97706}
-.toast-info    .toast-icon{color:#0a66c2}
+.toast-info    .toast-icon{color:#192338}
 .toast-body{flex:1;min-width:0}
 .toast{touch-action:pan-y}
 .toast-title{font-size:13px;font-weight:800;color:#111;margin-bottom:3px}
@@ -67,13 +67,13 @@
 .toast-success .toast-progress{color:#16a34a}
 .toast-error   .toast-progress{color:#dc2626}
 .toast-warning .toast-progress{color:#d97706}
-.toast-info    .toast-progress{color:#0a66c2}
+.toast-info    .toast-progress{color:#192338}
 @keyframes toastBar{from{width:100%}to{width:0%}}
 @media(max-width:500px){.toast{min-width:0;max-width:calc(100vw - 32px)}}
 </style>
 <style>
 .nav-bell-badge{position:absolute;top:2px;right:2px;background:#ef4444;color:#fff;font-size:10px;font-weight:800;width:17px;height:17px;border-radius:50%;display:flex;align-items:center;justify-content:center;line-height:1}
-.nav-bell-btn:hover i{color:#0a66c2}
+.nav-bell-btn:hover i{color:#192338}
 .bn-offer-burst{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;background:#ef4444;color:#fff;font-size:6px;font-weight:900;clip-path:polygon(50% 0%,54% 7%,61% 2%,63% 10%,71% 6%,71% 14%,79% 12%,77% 20%,86% 20%,82% 27%,91% 29%,85% 35%,93% 39%,86% 44%,93% 50%,86% 56%,93% 61%,85% 65%,91% 71%,82% 73%,86% 80%,77% 80%,79% 88%,71% 86%,71% 94%,63% 90%,61% 98%,54% 93%,50% 100%,46% 93%,39% 98%,37% 90%,29% 94%,29% 86%,21% 88%,23% 80%,14% 80%,18% 73%,9% 71%,15% 65%,7% 61%,14% 56%,7% 50%,14% 44%,7% 39%,15% 35%,9% 29%,18% 27%,14% 20%,23% 20%,21% 12%,29% 14%,29% 6%,37% 10%,39% 2%,46% 7%);line-height:1}
 </style>
 <script>
@@ -157,12 +157,12 @@ document.addEventListener('click',function(){
 .site-ad-slide.active{display:flex}
 .site-ad-slide img{height:48px;width:80px;object-fit:cover;border-radius:6px;flex-shrink:0}
 .site-ad-info{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}
-.site-ad-label{background:#0a66c2;color:#fff;font-size:10px;font-weight:700;padding:2px 7px;border-radius:10px;flex-shrink:0;text-transform:uppercase;letter-spacing:.4px}
+.site-ad-label{background:#192338;color:#fff;font-size:10px;font-weight:700;padding:2px 7px;border-radius:10px;flex-shrink:0;text-transform:uppercase;letter-spacing:.4px}
 .site-ad-title{font-size:13px;font-weight:700;color:#111;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:320px}
 .site-ad-biz{font-size:11px;color:#666;white-space:nowrap}
 .site-ad-close{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:none;color:#888;font-size:16px;cursor:pointer;padding:6px;line-height:1}
 .site-ad-close:hover{color:#111}
-.site-ad-prev,.site-ad-next{display:none;position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.85);border:1px solid #dde4f0;color:#0a66c2;width:28px;height:28px;border-radius:50%;font-size:12px;cursor:pointer;align-items:center;justify-content:center}
+.site-ad-prev,.site-ad-next{display:none;position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.85);border:1px solid #dde4f0;color:#192338;width:28px;height:28px;border-radius:50%;font-size:12px;cursor:pointer;align-items:center;justify-content:center}
 {% if ads_by_type.homepage_banner|length > 1 %}.site-ad-prev,.site-ad-next{display:flex}{% endif %}
 .site-ad-prev{left:4px}.site-ad-next{right:36px}
 @media(max-width:600px){.site-ad-title{max-width:160px}.site-ad-biz{display:none}}
@@ -182,7 +182,7 @@ document.addEventListener('click',function(){
 </script>
 {% endif %}
 
-{% if request.marketing_agent %}<p style="padding:16px;background:#eef2ff">Managing this shop as {{ request.marketing_agent.username }} · <a href="{% url 'marketing_workspace' %}">Shop tools</a> · <a href="{% url 'marketing_dashboard' %}">Switch shop</a></p>{% endif %}
+{% if request.marketing_agent %}<p style="padding:16px;background:#fff1e5">Managing this shop as {{ request.marketing_agent.username }} · <a href="{% url 'marketing_workspace' %}">Shop tools</a> · <a href="{% url 'marketing_dashboard' %}">Switch shop</a></p>{% endif %}
 {% block content %}{% endblock %}
 
 {% if ads_by_type.sidebar or ads_by_type.dashboard_banner %}
@@ -209,7 +209,7 @@ document.addEventListener('click',function(){
 .site-ad-footer-inner::-webkit-scrollbar{display:none}
 .site-ad-footer-label{font-size:11px;font-weight:700;color:#aaa;text-transform:uppercase;letter-spacing:.5px;white-space:nowrap;flex-shrink:0}
 .site-ad-footer-item{display:flex;align-items:center;gap:7px;text-decoration:none;color:#444;font-size:12px;font-weight:600;white-space:nowrap;padding:6px 12px;border:1px solid #e5e7eb;border-radius:20px;flex-shrink:0;transition:.2s}
-.site-ad-footer-item:hover{border-color:#0a66c2;color:#0a66c2;background:#f0f6ff}
+.site-ad-footer-item:hover{border-color:#192338;color:#192338;background:#f0f6ff}
 .site-ad-footer-item img{width:24px;height:24px;border-radius:50%;object-fit:cover}
 </style>
 {% endif %}
@@ -393,7 +393,7 @@ document.addEventListener('click',function(){
 
     {% elif request.user.is_authenticated %}
       <div class="admin-login-prompt">
-        <i class="fas fa-shield-alt" style="font-size:44px;color:#0a66c2;margin-bottom:12px;display:block"></i>
+        <i class="fas fa-shield-alt" style="font-size:44px;color:#192338;margin-bottom:12px;display:block"></i>
         <h3>Admin Login</h3>
         <p style="margin-bottom:20px">Enter your admin phone number and password</p>
         <form method="POST" action="/admin-panel/login/" style="text-align:left">
@@ -408,7 +408,7 @@ document.addEventListener('click',function(){
             <input type="password" name="password" placeholder="Enter admin password"
               style="width:100%;padding:11px 14px;border:1.5px solid #ddd;border-radius:8px;font-size:14px;outline:none" required>
           </div>
-          <button type="submit" style="width:100%;padding:12px;background:#0a66c2;color:#fff;border:none;border-radius:8px;font-size:15px;font-weight:700;cursor:pointer">
+          <button type="submit" style="width:100%;padding:12px;background:#192338;color:#fff;border:none;border-radius:8px;font-size:15px;font-weight:700;cursor:pointer">
             <i class="fas fa-sign-in-alt"></i> Login to Admin Panel
           </button>
         </form>
@@ -416,7 +416,7 @@ document.addEventListener('click',function(){
       </div>
     {% else %}
       <div class="admin-login-prompt">
-        <i class="fas fa-shield-alt" style="font-size:44px;color:#0a66c2;margin-bottom:12px;display:block"></i>
+        <i class="fas fa-shield-alt" style="font-size:44px;color:#192338;margin-bottom:12px;display:block"></i>
         <h3>Admin Login</h3>
         <p style="margin-bottom:20px">Enter your phone number and password</p>
         {% if messages %}
@@ -440,7 +440,7 @@ document.addEventListener('click',function(){
             <input type="password" name="password" placeholder="Enter your password"
               style="width:100%;padding:11px 14px;border:1.5px solid #ddd;border-radius:8px;font-size:14px;outline:none" required>
           </div>
-          <button type="submit" style="width:100%;padding:12px;background:#0a66c2;color:#fff;border:none;border-radius:8px;font-size:15px;font-weight:700;cursor:pointer">
+          <button type="submit" style="width:100%;padding:12px;background:#192338;color:#fff;border:none;border-radius:8px;font-size:15px;font-weight:700;cursor:pointer">
             <i class="fas fa-sign-in-alt"></i> Login to Admin Panel
           </button>
         </form>
@@ -458,7 +458,7 @@ document.addEventListener('click',function(){
 .admin-modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.65);z-index:9999;align-items:center;justify-content:center;padding:16px}
 .admin-modal-overlay.open{display:flex}
 .admin-modal-box{background:#fff;border-radius:16px;width:100%;max-width:900px;max-height:90vh;overflow-y:auto;box-shadow:0 24px 64px rgba(0,0,0,0.3)}
-.admin-modal-header{display:flex;align-items:flex-start;justify-content:space-between;padding:24px 28px 16px;border-radius:16px 16px 0 0;background:linear-gradient(135deg,#0a66c2,#004182);color:white}
+.admin-modal-header{display:flex;align-items:flex-start;justify-content:space-between;padding:24px 28px 16px;border-radius:16px 16px 0 0;background:linear-gradient(135deg,#192338,#192338);color:white}
 .admin-modal-header h2{margin:0 0 4px;font-size:20px}
 .admin-modal-header p{margin:0;font-size:13px;opacity:.8}
 .admin-modal-close{background:rgba(255,255,255,0.2);border:none;color:white;width:36px;height:36px;border-radius:50%;font-size:16px;cursor:pointer;flex-shrink:0}
@@ -466,20 +466,20 @@ document.addEventListener('click',function(){
 .admin-role-info{display:flex;align-items:center;gap:12px;padding:14px 28px;background:#f8faff;border-bottom:1px solid #eef0f6;font-size:14px;color:#555;flex-wrap:wrap}
 .admin-role-badge{padding:4px 12px;border-radius:20px;font-size:12px;font-weight:700}
 .admin-role-badge.super{background:#fff8e1;color:#f57f17;border:1px solid #ffe082}
-.admin-role-badge.state{background:#e3f2fd;color:#0d47a1;border:1px solid #90caf9}
+.admin-role-badge.state{background:#fff1e5;color:#192338;border:1px solid #90caf9}
 .admin-role-badge.district{background:#e8f5e9;color:#1b5e20;border:1px solid #a5d6a7}
 .admin-logout-link{margin-left:auto;color:#ef4444;font-size:12px;text-decoration:none}
 .admin-features-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px;padding:20px 28px 24px}
 .admin-feature-group{background:#f9fafb;border:1px solid #eef0f4;border-radius:12px;padding:14px}
 .afg-title{font-size:11px;font-weight:700;color:#6b7280;text-transform:uppercase;letter-spacing:.6px;margin-bottom:10px;display:flex;align-items:center;gap:6px}
-.afc{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;text-decoration:none;color:#374151;font-size:13px;font-weight:500;transition:all .15s;margin-bottom:2px}
-.afc:hover{background:#e8f0fe;color:#0a66c2}
-.afc i{width:16px;text-align:center;color:#0a66c2;flex-shrink:0}
+.afc{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;text-decoration:none;color:#192338;font-size:13px;font-weight:500;transition:all .15s;margin-bottom:2px}
+.afc:hover{background:#fff1e5;color:#192338}
+.afc i{width:16px;text-align:center;color:#192338;flex-shrink:0}
 .admin-login-prompt{padding:48px 28px;text-align:center}
 .admin-login-prompt h3{font-size:22px;color:#111;margin:0 0 8px}
 .admin-login-prompt p{color:#555;font-size:14px;margin:0}
-.admin-go-btn{display:inline-block;background:#0a66c2;color:white;padding:12px 28px;border-radius:8px;text-decoration:none;font-weight:600;font-size:14px}
-.admin-go-btn:hover{background:#004182}
+.admin-go-btn{display:inline-block;background:#192338;color:white;padding:12px 28px;border-radius:8px;text-decoration:none;font-weight:600;font-size:14px}
+.admin-go-btn:hover{background:#192338}
 @media(max-width:600px){.admin-features-grid{grid-template-columns:1fr 1fr;padding:14px;gap:10px}.admin-modal-header{padding:16px}}
 </style>
 <script>
@@ -502,15 +502,15 @@ if(document.addEventListener)document.addEventListener('keydown',function(e){if(
 .bottom-nav-inner{display:flex;align-items:flex-end;justify-content:space-around;max-width:640px;margin:0 auto}
 .bn-item{display:flex;flex-direction:column;align-items:center;gap:3px;color:#888;text-decoration:none;font-size:10px;font-weight:600;flex:1;padding:6px 4px;position:relative}
 .bn-item i{font-size:19px}
-.bn-item.active{color:#0a66c2}
-.bn-item.active::after{content:'';position:absolute;top:-6px;width:18px;height:3px;background:#0a66c2;border-radius:0 0 3px 3px}
+.bn-item.active{color:#192338}
+.bn-item.active::after{content:'';position:absolute;top:-6px;width:18px;height:3px;background:#192338;border-radius:0 0 3px 3px}
 .bn-fab{margin-top:0}.bottom-nav-inner{align-items:center}.bn-fab-icon{max-width:100%}
-.bn-fab-icon{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,#0a66c2,#004182);color:#fff;display:flex;align-items:center;justify-content:center;font-size:19px;box-shadow:0 4px 14px rgba(10,102,194,.4);margin-bottom:3px}
-.bn-fab-flick{background:linear-gradient(135deg,#7c3aed,#0a66c2);box-shadow:0 4px 14px rgba(124,58,237,.4)}
-.bn-fab span{color:#0a66c2;font-weight:700}
-.bn-fab-active span{color:#7c3aed}
+.bn-fab-icon{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,#192338,#192338);color:#fff;display:flex;align-items:center;justify-content:center;font-size:19px;box-shadow:0 4px 14px rgba(10,102,194,.4);margin-bottom:3px}
+.bn-fab-flick{background:linear-gradient(135deg,#192338,#192338);box-shadow:0 4px 14px rgba(124,58,237,.4)}
+.bn-fab span{color:#192338;font-weight:700}
+.bn-fab-active span{color:#192338}
 .bn-fab-active .bn-fab-flick{box-shadow:0 4px 18px rgba(124,58,237,.6)}
-.bn-plus-btn{position:fixed;right:16px;bottom:calc(90px + env(safe-area-inset-bottom));width:44px;height:44px;background:linear-gradient(135deg,#0a66c2,#004182);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:20px;text-decoration:none;box-shadow:0 4px 16px rgba(10,102,194,.45);z-index:1100}
+.bn-plus-btn{position:fixed;right:16px;bottom:calc(90px + env(safe-area-inset-bottom));width:44px;height:44px;background:linear-gradient(135deg,#192338,#192338);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:20px;text-decoration:none;box-shadow:0 4px 16px rgba(10,102,194,.45);z-index:1100}
 body{padding-bottom:100px}.bottom-nav{padding-bottom:calc(4px + env(safe-area-inset-bottom))}@media(min-width:769px){body{padding-bottom:76px}}
 </style>
 
@@ -518,15 +518,15 @@ body{padding-bottom:100px}.bottom-nav{padding-bottom:calc(4px + env(safe-area-in
 /* Profile avatar dropdown */
 .nav-avatar-wrap{position:relative}
 .nav-avatar-btn{background:none;border:none;cursor:pointer;display:flex;align-items:center;gap:4px;color:#555;padding:5px 8px;border-radius:20px;transition:background .15s}
-.nav-avatar-btn:hover{background:#f3f4f6;color:#0a66c2}
+.nav-avatar-btn:hover{background:#f3f4f6;color:#192338}
 .nav-avatar-btn .fa-user-circle{font-size:22px}
 .nav-chevron{font-size:.6rem;transition:transform .2s}
 .nav-avatar-btn.open .nav-chevron{transform:rotate(180deg)}
 .nav-profile-drop{display:none;position:absolute;right:0;top:calc(100% + 6px);background:#fff;border-radius:12px;box-shadow:0 8px 32px rgba(0,0,0,.13);border:1px solid #eee;min-width:170px;z-index:1001;padding:5px 0;animation:dropIn .15s ease}
 @keyframes dropIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
 .nav-profile-drop.open{display:block}
-.nav-profile-drop a{display:flex;align-items:center;gap:9px;padding:9px 16px;color:#374151;text-decoration:none;font-size:13.5px;font-weight:500;transition:background .12s}
-.nav-profile-drop a:hover{background:#f3f4f6;color:#0a66c2}
+.nav-profile-drop a{display:flex;align-items:center;gap:9px;padding:9px 16px;color:#192338;text-decoration:none;font-size:13.5px;font-weight:500;transition:background .12s}
+.nav-profile-drop a:hover{background:#f3f4f6;color:#192338}
 .nav-profile-drop a i{width:14px;text-align:center;flex-shrink:0}
 .npd-divider{height:1px;background:#f0f0f0;margin:4px 0}
 </style>
@@ -586,7 +586,7 @@ document.addEventListener('DOMContentLoaded', function(){
     <div style="position:relative">
       <img src="{{ ad.image.url }}" alt="{{ ad.title }}" style="width:100%;max-height:220px;object-fit:cover;display:block">
       <button onclick="closeAdPopup()" style="position:absolute;top:10px;right:10px;background:rgba(0,0,0,.5);color:#fff;border:none;width:30px;height:30px;border-radius:50%;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center">&#x2715;</button>
-      <span style="position:absolute;top:10px;left:10px;background:#0a66c2;color:#fff;font-size:10px;font-weight:700;padding:3px 8px;border-radius:8px;text-transform:uppercase;letter-spacing:.5px">Sponsored</span>
+      <span style="position:absolute;top:10px;left:10px;background:#192338;color:#fff;font-size:10px;font-weight:700;padding:3px 8px;border-radius:8px;text-transform:uppercase;letter-spacing:.5px">Sponsored</span>
     </div>
     <div style="padding:18px 20px 20px">
       <h3 style="font-size:16px;font-weight:800;color:#111;margin-bottom:5px">{{ ad.title }}</h3>
@@ -594,7 +594,7 @@ document.addEventListener('DOMContentLoaded', function(){
       {% if ad.content %}<p style="font-size:13px;color:#555;margin-bottom:14px;line-height:1.6">{{ ad.content }}</p>{% endif %}
       <div style="display:flex;gap:10px">
         {% if ad.link_url %}
-        <a href="{{ ad.link_url }}" target="_blank" onclick="fetch('/ads/click/{{ ad.pk }}/')" style="flex:1;text-align:center;padding:10px;background:#0a66c2;color:#fff;border-radius:8px;font-weight:700;font-size:14px;text-decoration:none">Visit Now</a>
+        <a href="{{ ad.link_url }}" target="_blank" onclick="fetch('/ads/click/{{ ad.pk }}/')" style="flex:1;text-align:center;padding:10px;background:#192338;color:#fff;border-radius:8px;font-weight:700;font-size:14px;text-decoration:none">Visit Now</a>
         {% endif %}
         <button onclick="closeAdPopup()" style="padding:10px 18px;background:#f3f4f6;color:#444;border:none;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer">Close</button>
       </div>
@@ -654,7 +654,7 @@ document.addEventListener('DOMContentLoaded',function(){
     if(!hint){
       hint = document.createElement('div');
       hint.className = 'pin-hint';
-      hint.style.cssText = 'font-size:12px;color:#4f46e5;font-weight:600;margin-top:4px;min-height:16px;transition:opacity .2s';
+      hint.style.cssText = 'font-size:12px;color:#192338;font-weight:600;margin-top:4px;min-height:16px;transition:opacity .2s';
       input.parentNode.appendChild(hint);
     }
     return hint;
@@ -700,7 +700,7 @@ document.addEventListener('DOMContentLoaded',function(){
         lookupPin(val, function(result){
           if(result){
             hint.textContent = result.label;
-            hint.style.color = '#4f46e5';
+            hint.style.color = '#192338';
             fillNearbyFields(inp, result);
           } else {
             hint.textContent = '⚠ Pincode not found';
@@ -845,10 +845,10 @@ document.addEventListener('DOMContentLoaded',function(){
 {% if request.resolver_match.url_name != 'quiz_play' and '/quiz/pincodeday/' not in request.path and '/quiz/promotion-admin/' not in request.path %}{% include "includes/quiz_popup.html" %}{% endif %}
 
 <!-- ── PAGE LOADING INDICATOR ── -->
-<div id="opc-bar" style="position:fixed;top:0;left:0;width:0%;height:3px;background:linear-gradient(90deg,#1d4ed8,#f97316,#059669);z-index:99999;transition:width .25s ease,opacity .3s ease;opacity:0;pointer-events:none"></div>
+<div id="opc-bar" style="position:fixed;top:0;left:0;width:0%;height:3px;background:linear-gradient(90deg,#192338,#f2541b,#059669);z-index:99999;transition:width .25s ease,opacity .3s ease;opacity:0;pointer-events:none"></div>
 <div id="opc-loader" role="status" aria-live="polite" aria-hidden="true" style="display:none;position:fixed;inset:0;background:rgba(255,255,255,.82);backdrop-filter:blur(3px);z-index:99998;align-items:center;justify-content:center;flex-direction:column;gap:14px">
-  <div style="width:44px;height:44px;border-radius:50%;border:4px solid #e5e7eb;border-top-color:#1d4ed8;animation:opc-spin .7s linear infinite"></div>
-  <div style="font-size:13px;font-weight:700;color:#374151;font-family:'Poppins','Segoe UI',sans-serif">Loading…</div>
+  <div style="width:44px;height:44px;border-radius:50%;border:4px solid #e5e7eb;border-top-color:#192338;animation:opc-spin .7s linear infinite"></div>
+  <div style="font-size:13px;font-weight:700;color:#192338;font-family:'Poppins','Segoe UI',sans-serif">Loading…</div>
 </div>
 <style>
 @keyframes opc-spin{to{transform:rotate(360deg)}}

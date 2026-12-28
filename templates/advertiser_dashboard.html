@@ -11,18 +11,18 @@
 .mya-stat i{font-size:22px;margin-bottom:8px;display:block}
 .mya-stat h3{font-size:26px;font-weight:900;margin-bottom:2px}
 .mya-stat p{font-size:11px;color:#888;font-weight:600;text-transform:uppercase;letter-spacing:.4px}
-.mya-stat.blue i,.mya-stat.blue h3{color:#0a66c2}
+.mya-stat.blue i,.mya-stat.blue h3{color:#192338}
 .mya-stat.green i,.mya-stat.green h3{color:#2e7d32}
-.mya-stat.purple i,.mya-stat.purple h3{color:#7c3aed}
-.mya-stat.orange i,.mya-stat.orange h3{color:#e65100}
+.mya-stat.purple i,.mya-stat.purple h3{color:#192338}
+.mya-stat.orange i,.mya-stat.orange h3{color:#f2541b}
 .mya-pill{display:inline-flex;align-items:center;gap:5px;padding:4px 12px;border-radius:20px;font-size:12px;font-weight:700}
 .p-active{background:#e8f5e9;color:#2e7d32}
 .p-pending_review{background:#fff8e1;color:#f57f17}
-.p-pending_payment{background:#fff3e0;color:#e65100}
+.p-pending_payment{background:#fff3e0;color:#f2541b}
 .p-expired{background:#fce4ec;color:#c62828}
 .p-rejected{background:#fce4ec;color:#c62828}
 .p-draft{background:#f5f5f5;color:#666}
-.p-paused{background:#e3f2fd;color:#1565c0}
+.p-paused{background:#fff1e5;color:#192338}
 .mya-kpi{flex:1;text-align:center;padding:14px 8px;border-right:1px solid #f0f0f0}
 .mya-kpi:last-child{border-right:none}
 .mya-kpi .n{font-size:22px;font-weight:900;color:#111}
@@ -52,7 +52,7 @@
         <i class="fab fa-whatsapp"></i> {% ui "Chat Admin" %}
       </a>
       {% if adv.status == 'approved' %}
-      <a href="/ads/post/" style="display:inline-flex;align-items:center;gap:7px;padding:11px 22px;background:#0a66c2;color:#fff;border-radius:22px;font-size:13px;font-weight:700;text-decoration:none">
+      <a href="/ads/post/" style="display:inline-flex;align-items:center;gap:7px;padding:11px 22px;background:#192338;color:#fff;border-radius:22px;font-size:13px;font-weight:700;text-decoration:none">
         <i class="fas fa-plus"></i> {% ui "Post Ad" %}
       </a>
       {% endif %}
@@ -73,7 +73,7 @@
     <i class="fas fa-check-circle" style="font-size:22px;color:#2e7d32;flex-shrink:0;margin-top:1px"></i>
     <div style="flex:1;min-width:200px">
       <div style="font-size:14px;font-weight:800;color:#1b5e20;margin-bottom:4px">{% ui "Your banner is LIVE on the home page!" %}</div>
-      <div style="font-size:12px;color:#2e7d32;margin-bottom:10px">{% ui "Your ad is currently rotating in the home page slider at" %} <a href="{{ SITE_URL }}" target="_blank" style="color:#0a66c2;font-weight:700">{{ SITE_NAME }}</a></div>
+      <div style="font-size:12px;color:#2e7d32;margin-bottom:10px">{% ui "Your ad is currently rotating in the home page slider at" %} <a href="{{ SITE_URL }}" target="_blank" style="color:#192338;font-weight:700">{{ SITE_NAME }}</a></div>
       <img src="{{ adv.banner_image.url }}" alt="Your banner" style="max-width:280px;width:100%;height:80px;object-fit:cover;border-radius:8px;border:1px solid #c8e6c9;display:block">
     </div>
     <a href="{{ SITE_URL }}" target="_blank" style="display:inline-flex;align-items:center;gap:6px;background:#2e7d32;color:#fff;padding:10px 18px;border-radius:20px;font-size:12px;font-weight:700;text-decoration:none;flex-shrink:0">
@@ -93,16 +93,16 @@
         <div style="font-size:12px;color:#388e3c">{% ui "Admin approved — your first month is completely free" %}</div>
       </div>
       <div style="background:#f8faff;border:1.5px solid #c8ddf8;border-radius:14px;padding:14px;margin-bottom:20px;text-align:left">
-        <div style="font-size:12px;font-weight:800;color:#0a66c2;margin-bottom:8px">{% ui "Continue after free month:" %}</div>
+        <div style="font-size:12px;font-weight:800;color:#192338;margin-bottom:8px">{% ui "Continue after free month:" %}</div>
         <div style="font-size:13px;font-weight:700;color:#111;margin-bottom:4px">{% ui "Valid till 2026" %}</div>
         <div style="font-size:12px;color:#666;margin-bottom:8px">{% ui "2 months plan" %}</div>
         <div style="display:flex;align-items:center;gap:8px">
           <span style="font-size:12px;color:#999;text-decoration:line-through">₹1,000</span>
-          <span style="background:#e65100;color:#fff;font-size:10px;font-weight:800;padding:2px 7px;border-radius:10px">{% ui "40% OFF" %}</span>
-          <span style="font-size:18px;font-weight:900;color:#e65100">{% ui "₹600 only" %}</span>
+          <span style="background:#f2541b;color:#fff;font-size:10px;font-weight:800;padding:2px 7px;border-radius:10px">{% ui "40% OFF" %}</span>
+          <span style="font-size:18px;font-weight:900;color:#f2541b">{% ui "₹600 only" %}</span>
         </div>
         <a href="https://wa.me/919876543210?text=I+want+to+continue+my+ad+plan+after+free+month" target="_blank"
-           style="display:block;margin-top:12px;padding:10px;background:#0a66c2;color:#fff;border-radius:10px;font-size:13px;font-weight:700;text-decoration:none;text-align:center">
+           style="display:block;margin-top:12px;padding:10px;background:#192338;color:#fff;border-radius:10px;font-size:13px;font-weight:700;text-decoration:none;text-align:center">
           <i class="fab fa-whatsapp"></i> {% ui "Submit Screenshot to Admin" %}
         </a>
       </div>
@@ -154,7 +154,7 @@
 
   <!-- Ad list -->
   <div style="font-size:16px;font-weight:800;color:#111;margin-bottom:14px;display:flex;align-items:center;gap:8px">
-    <i class="fas fa-list" style="color:#0a66c2"></i> {% ui "My Ads" %}
+    <i class="fas fa-list" style="color:#192338"></i> {% ui "My Ads" %}
   </div>
 
   {% if ads %}
@@ -194,11 +194,11 @@
         </div>
         <div class="mya-ad-copy" style="flex:1;padding:14px 16px">
           <div style="font-size:15px;font-weight:800;color:#111;margin-bottom:4px">{{ ad.company_name }}</div>
-          {% if ad.pincode %}<div style="font-size:11px;color:#0369a1;font-weight:700;margin-bottom:4px"><i class="fas fa-map-marker-alt"></i> {{ ad.pincode }}</div>{% endif %}
+          {% if ad.pincode %}<div style="font-size:11px;color:#192338;font-weight:700;margin-bottom:4px"><i class="fas fa-map-marker-alt"></i> {{ ad.pincode }}</div>{% endif %}
           <div style="font-size:12px;color:#666;line-height:1.5;margin-bottom:8px">{{ ad.description|truncatechars:100 }}</div>
           <div style="display:flex;flex-wrap:wrap;gap:10px">
-            <span style="font-size:12px;background:#f0f9ff;color:#0369a1;padding:4px 10px;border-radius:20px;font-weight:700"><i class="fas fa-eye"></i> {{ ad.views }} {% ui "views" %}</span>
-            <span style="font-size:12px;background:#fdf4ff;color:#7c3aed;padding:4px 10px;border-radius:20px;font-weight:700"><i class="fas fa-mouse-pointer"></i> {{ ad.clicks }} {% ui "clicks" %}</span>
+            <span style="font-size:12px;background:#f0f9ff;color:#192338;padding:4px 10px;border-radius:20px;font-weight:700"><i class="fas fa-eye"></i> {{ ad.views }} {% ui "views" %}</span>
+            <span style="font-size:12px;background:#fdf4ff;color:#192338;padding:4px 10px;border-radius:20px;font-weight:700"><i class="fas fa-mouse-pointer"></i> {{ ad.clicks }} {% ui "clicks" %}</span>
             {% if ad.website %}<a href="{{ ad.website }}" target="_blank" style="font-size:12px;background:#f0fdf4;color:#15803d;padding:4px 10px;border-radius:20px;font-weight:700;text-decoration:none"><i class="fas fa-external-link-alt"></i> {% ui "Visit Website" %}</a>{% endif %}
             <span style="font-size:12px;color:#aaa"><i class="fas fa-clock"></i> {% ui "Submitted" %} {{ ad.created_at|date:"d M Y" }}</span>
           </div>
@@ -225,8 +225,8 @@
       </div>
       <!-- UPI renewal info for live ads -->
       <div style="padding:14px 18px;border-top:1px solid #e5e7eb;background:#f8faff">
-        <div style="font-size:12px;color:#374151;margin-bottom:12px">
-          <i class="fas fa-gift" style="color:#7c3aed"></i>
+        <div style="font-size:12px;color:#192338;margin-bottom:12px">
+          <i class="fas fa-gift" style="color:#192338"></i>
           <strong>{% ui "1st month free" %}</strong> {% ui "(admin approved gift) — Valid till" %} {{ ad.expires_at|date:"d M Y" }}{% ui ". To continue, pay" %} <strong>₹{{ settings.renewal_price }}</strong> {% ui "via UPI before expiry." %}
         </div>
 
@@ -237,13 +237,13 @@
               <div style="font-size:10px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:.4px;margin-bottom:2px">{% ui "Pay to UPI ID" %}</div>
               <div style="font-size:15px;font-weight:900;color:#111" id="upiL_{{ ad.pk }}">{{ settings.upi_id }}</div>
             </div>
-            <button onclick="copyUPI('upiL_{{ ad.pk }}', this)" style="padding:6px 14px;background:#0a66c2;color:#fff;border:none;border-radius:20px;font-size:12px;font-weight:700;cursor:pointer">
+            <button onclick="copyUPI('upiL_{{ ad.pk }}', this)" style="padding:6px 14px;background:#192338;color:#fff;border:none;border-radius:20px;font-size:12px;font-weight:700;cursor:pointer">
               <i class="fas fa-copy"></i> {% ui "Copy" %}
             </button>
           </div>
           <div style="display:flex;gap:20px">
-            <div><div style="font-size:10px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:.4px">{% ui "Amount" %}</div><div style="font-size:16px;font-weight:900;color:#e65100">₹{{ settings.renewal_price }}</div></div>
-            <div><div style="font-size:10px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:.4px">{% ui "Duration" %}</div><div style="font-size:16px;font-weight:900;color:#0a66c2">{{ settings.renewal_days }} {% ui "days" %}</div></div>
+            <div><div style="font-size:10px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:.4px">{% ui "Amount" %}</div><div style="font-size:16px;font-weight:900;color:#f2541b">₹{{ settings.renewal_price }}</div></div>
+            <div><div style="font-size:10px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:.4px">{% ui "Duration" %}</div><div style="font-size:16px;font-weight:900;color:#192338">{{ settings.renewal_days }} {% ui "days" %}</div></div>
           </div>
         </div>
 
@@ -253,19 +253,19 @@
           <i class="fas fa-hourglass-half"></i> {% ui "Payment screenshot submitted — admin is reviewing." %}
         </div>
         {% else %}
-        <div style="font-size:12px;font-weight:700;color:#374151;margin-bottom:8px"><i class="fas fa-upload" style="color:#7c3aed"></i> {% ui "Already paid? Upload your payment screenshot:" %}</div>
+        <div style="font-size:12px;font-weight:700;color:#192338;margin-bottom:8px"><i class="fas fa-upload" style="color:#192338"></i> {% ui "Already paid? Upload your payment screenshot:" %}</div>
         <form method="POST" action="/ads/{{ ad.pk }}/renew/" enctype="multipart/form-data">
           {% csrf_token %}
           <div style="margin-bottom:8px">
             <input type="text" name="transaction_id" required placeholder="UPI Transaction ID"
               style="width:100%;padding:9px 12px;border:1.5px solid #dde1ea;border-radius:10px;font-size:13px;box-sizing:border-box;font-family:inherit;outline:none"
-              onfocus="this.style.borderColor='#0a66c2'" onblur="this.style.borderColor='#dde1ea'">
+              onfocus="this.style.borderColor='#192338'" onblur="this.style.borderColor='#dde1ea'">
           </div>
           <div style="margin-bottom:10px">
             <input type="file" name="screenshot" accept="image/*" required
               style="width:100%;font-size:12px;padding:8px 10px;border:1.5px dashed #c9d6e8;border-radius:10px;background:#fff;box-sizing:border-box;cursor:pointer">
           </div>
-          <button type="submit" style="width:100%;padding:11px;background:#7c3aed;color:#fff;border:none;border-radius:12px;font-size:13px;font-weight:800;cursor:pointer">
+          <button type="submit" style="width:100%;padding:11px;background:#192338;color:#fff;border:none;border-radius:12px;font-size:13px;font-weight:800;cursor:pointer">
             <i class="fas fa-paper-plane"></i> {% ui "Submit Screenshot to Admin" %}
           </button>
         </form>
@@ -289,18 +289,18 @@
               <div style="font-size:10px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:.4px;margin-bottom:2px">{% ui "UPI ID" %}</div>
               <div style="font-size:15px;font-weight:900;color:#111" id="upi_{{ ad.pk }}">{{ settings.upi_id }}</div>
             </div>
-            <button onclick="copyUPI('upi_{{ ad.pk }}', this)" style="padding:7px 16px;background:#0a66c2;color:#fff;border:none;border-radius:20px;font-size:12px;font-weight:700;cursor:pointer">
+            <button onclick="copyUPI('upi_{{ ad.pk }}', this)" style="padding:7px 16px;background:#192338;color:#fff;border:none;border-radius:20px;font-size:12px;font-weight:700;cursor:pointer">
               <i class="fas fa-copy"></i> {% ui "Copy" %}
             </button>
           </div>
           <div style="display:flex;gap:20px;flex-wrap:wrap">
             <div>
               <div style="font-size:10px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:.4px">{% ui "Amount" %}</div>
-              <div style="font-size:18px;font-weight:900;color:#e65100">₹{{ settings.renewal_price }}</div>
+              <div style="font-size:18px;font-weight:900;color:#f2541b">₹{{ settings.renewal_price }}</div>
             </div>
             <div>
               <div style="font-size:10px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:.4px">{% ui "Duration" %}</div>
-              <div style="font-size:18px;font-weight:900;color:#0a66c2">{{ settings.renewal_days }} {% ui "days" %}</div>
+              <div style="font-size:18px;font-weight:900;color:#192338">{{ settings.renewal_days }} {% ui "days" %}</div>
             </div>
           </div>
         </div>
@@ -309,17 +309,17 @@
         <form method="POST" action="/ads/{{ ad.pk }}/renew/" enctype="multipart/form-data">
           {% csrf_token %}
           <div style="margin-bottom:10px">
-            <label style="display:block;font-size:12px;font-weight:700;color:#374151;margin-bottom:5px">{% ui "UPI Transaction ID" %} <span style="color:#ef4444">*</span></label>
+            <label style="display:block;font-size:12px;font-weight:700;color:#192338;margin-bottom:5px">{% ui "UPI Transaction ID" %} <span style="color:#ef4444">*</span></label>
             <input type="text" name="transaction_id" required placeholder="e.g. 426819204738"
               style="width:100%;padding:10px 12px;border:1.5px solid #dde1ea;border-radius:10px;font-size:13px;box-sizing:border-box;font-family:inherit;outline:none"
-              onfocus="this.style.borderColor='#0a66c2'" onblur="this.style.borderColor='#dde1ea'">
+              onfocus="this.style.borderColor='#192338'" onblur="this.style.borderColor='#dde1ea'">
           </div>
           <div style="margin-bottom:12px">
-            <label style="display:block;font-size:12px;font-weight:700;color:#374151;margin-bottom:5px">{% ui "Payment Screenshot" %} <span style="color:#ef4444">*</span></label>
+            <label style="display:block;font-size:12px;font-weight:700;color:#192338;margin-bottom:5px">{% ui "Payment Screenshot" %} <span style="color:#ef4444">*</span></label>
             <input type="file" name="screenshot" accept="image/*" required
               style="width:100%;font-size:12px;padding:8px 10px;border:1.5px dashed #c9d6e8;border-radius:10px;background:#f8faff;box-sizing:border-box;cursor:pointer">
           </div>
-          <button type="submit" style="width:100%;padding:12px;background:#e65100;color:#fff;border:none;border-radius:12px;font-size:14px;font-weight:800;cursor:pointer">
+          <button type="submit" style="width:100%;padding:12px;background:#f2541b;color:#fff;border:none;border-radius:12px;font-size:14px;font-weight:800;cursor:pointer">
             <i class="fas fa-paper-plane"></i> {% ui "Submit Renewal Request" %}
           </button>
         </form>
@@ -342,7 +342,7 @@
     <i class="fas fa-bullhorn" style="font-size:48px;color:#e5e7eb;display:block;margin-bottom:14px"></i>
     <h4 style="font-size:16px;font-weight:700;color:#444;margin-bottom:8px">{% ui "Ready to reach customers?" %}</h4>
     <p style="font-size:13px;color:#888;margin-bottom:20px">{% ui "🎁 1st month FREE after admin approval" %}</p>
-    <a href="/ads/post/" style="display:inline-flex;align-items:center;gap:7px;padding:12px 28px;background:#0a66c2;color:#fff;border-radius:22px;font-size:14px;font-weight:700;text-decoration:none">
+    <a href="/ads/post/" style="display:inline-flex;align-items:center;gap:7px;padding:12px 28px;background:#192338;color:#fff;border-radius:22px;font-size:14px;font-weight:700;text-decoration:none">
       <i class="fas fa-plus"></i> {% ui "Post Ad" %}
     </a>
   </div>
@@ -351,7 +351,7 @@
   <!-- Business details -->
   <div style="background:#fff;border:1.5px solid #e5e7eb;border-radius:16px;padding:20px 22px;margin-top:24px">
     <div style="font-size:15px;font-weight:800;color:#111;margin-bottom:14px;display:flex;align-items:center;gap:8px">
-      <i class="fas fa-building" style="color:#0a66c2"></i> {% ui "Business Details" %}
+      <i class="fas fa-building" style="color:#192338"></i> {% ui "Business Details" %}
     </div>
     <div class="mya-plan-grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px">
       <div><div style="font-size:11px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:.4px;margin-bottom:3px">{% ui "Business Name" %}</div><div style="font-size:13px;font-weight:600;color:#222">{{ adv.business_name }}</div></div>
@@ -359,7 +359,7 @@
       <div><div style="font-size:11px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:.4px;margin-bottom:3px">{% ui "Phone" %}</div><div style="font-size:13px;font-weight:600;color:#222">{{ adv.phone }}</div></div>
       <div><div style="font-size:11px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:.4px;margin-bottom:3px">{% ui "Email" %}</div><div style="font-size:13px;font-weight:600;color:#222">{{ adv.email|default:"—" }}</div></div>
       <div><div style="font-size:11px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:.4px;margin-bottom:3px">{% ui "GST" %}</div><div style="font-size:13px;font-weight:600;color:#222">{{ adv.gst|default:"—" }}</div></div>
-      <div><div style="font-size:11px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:.4px;margin-bottom:3px">{% ui "Website" %}</div><div style="font-size:13px;font-weight:600;color:#222">{% if adv.website %}<a href="{{ adv.website }}" target="_blank" style="color:#0a66c2">{{ adv.website|truncatechars:28 }}</a>{% else %}—{% endif %}</div></div>
+      <div><div style="font-size:11px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:.4px;margin-bottom:3px">{% ui "Website" %}</div><div style="font-size:13px;font-weight:600;color:#222">{% if adv.website %}<a href="{{ adv.website }}" target="_blank" style="color:#192338">{{ adv.website|truncatechars:28 }}</a>{% else %}—{% endif %}</div></div>
       <div style="grid-column:1/-1"><div style="font-size:11px;font-weight:700;color:#888;text-transform:uppercase;letter-spacing:.4px;margin-bottom:3px">{% ui "Address" %}</div><div style="font-size:13px;font-weight:600;color:#222">{{ adv.address }}</div></div>
     </div>
   </div>
@@ -374,7 +374,7 @@ function copyUPI(id, btn) {
     btn.style.background = '#16a34a';
     setTimeout(function() {
       btn.innerHTML = '<i class="fas fa-copy"></i> Copy';
-      btn.style.background = '#0a66c2';
+      btn.style.background = '#192338';
     }, 2000);
   });
 }

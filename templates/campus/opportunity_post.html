@@ -46,7 +46,7 @@
           <div class="cp-field" style="display:flex;align-items:center;gap:10px;padding-top:24px">
             <input type="hidden" name="no_arrears_required" value="0">
             <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:14px;font-weight:600;color:#0F172A">
-              <input type="checkbox" name="no_arrears_required" value="1" {% if opp.no_arrears_required %}checked{% endif %} style="width:18px;height:18px;accent-color:#4F46E5">
+              <input type="checkbox" name="no_arrears_required" value="1" {% if opp.no_arrears_required %}checked{% endif %} style="width:18px;height:18px;accent-color:#192338">
               No Active Arrears Required
             </label>
           </div>
@@ -68,7 +68,7 @@
             <input name="location_pincode" class="cp-input" type="text" inputmode="numeric" maxlength="6" pattern="[0-9]{6}"
               value="{{ opp.target_pincodes.first.pincode|default:'' }}"
               placeholder="e.g. 604408" oninput="this.value=this.value.replace(/\D/g,'').slice(0,6);fetchPincodeLocation(this.value)">
-            <div id="pincode-loc-info" style="font-size:11px;color:#4F46E5;margin-top:4px;min-height:14px"></div>
+            <div id="pincode-loc-info" style="font-size:11px;color:#192338;margin-top:4px;min-height:14px"></div>
           </div>
         </div>
         <div class="cp-field"><label class="cp-label">Work Mode</label>
@@ -86,7 +86,7 @@
     <div class="cp-card">
       <div class="cp-card-head"><div class="cp-card-title">🏫 Select Colleges</div></div>
       <div style="padding:16px">
-        <div style="font-size:12px;color:#64748B;margin-bottom:12px">Placement Officers of selected colleges will be notified when you publish.</div>
+        <div style="font-size:12px;color:#192338;margin-bottom:12px">Placement Officers of selected colleges will be notified when you publish.</div>
         {% if institutions %}
         <input id="collegeSearch" type="text" class="cp-input" placeholder="🔍 Search college name..." style="margin-bottom:12px" oninput="filterColleges(this.value)">
         <div id="collegeList" style="display:flex;flex-direction:column;gap:8px;max-height:360px;overflow-y:auto">
@@ -115,7 +115,7 @@
         <div class="cp-card-title">📄 Required Documents</div>
       </div>
       <div style="padding:12px 16px 4px">
-        <div style="font-size:12px;color:#64748B;margin-bottom:14px">List the documents students must upload when applying.</div>
+        <div style="font-size:12px;color:#192338;margin-bottom:14px">List the documents students must upload when applying.</div>
         <div id="docList" style="display:flex;flex-direction:column;gap:10px">
           {% if opp %}{% for d in opp.required_documents.all %}
           <div class="gf-doc-card">
@@ -206,7 +206,7 @@
         <button type="button" class="cp-btn" onclick="addQuestionRow()" style="font-size:12px;padding:6px 14px">+ Add Question</button>
       </div>
       <div style="padding:16px">
-        <div style="font-size:12px;color:#64748B;margin-bottom:12px">Questions students must answer when applying.</div>
+        <div style="font-size:12px;color:#192338;margin-bottom:12px">Questions students must answer when applying.</div>
         <div id="questionList" style="display:flex;flex-direction:column;gap:12px">
           {% if opp %}{% for q in opp.questions.all %}
           <div class="q-row" style="border:1px solid #E2E8F0;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px">
@@ -218,7 +218,7 @@
                 <option value="textarea" {% if q.question_type == 'textarea' %}selected{% endif %}>Long Text</option>
               </select>
               <label style="display:flex;align-items:center;gap:6px;font-size:13px">
-                <input type="checkbox" name="q_required" value="{{ forloop.counter0 }}" {% if q.is_required %}checked{% endif %} style="accent-color:#4F46E5"> Required
+                <input type="checkbox" name="q_required" value="{{ forloop.counter0 }}" {% if q.is_required %}checked{% endif %} style="accent-color:#192338"> Required
               </label>
               <button type="button" onclick="this.closest('.q-row').remove()" style="background:none;border:none;color:#EF4444;font-size:18px;cursor:pointer;margin-left:auto">&times;</button>
             </div>
@@ -232,7 +232,7 @@
                 <option value="text">Short Text</option>
                 <option value="textarea">Long Text</option>
               </select>
-              <label style="display:flex;align-items:center;gap:6px;font-size:13px"><input type="checkbox" name="q_required" value="0" checked style="accent-color:#4F46E5"> Required</label>
+              <label style="display:flex;align-items:center;gap:6px;font-size:13px"><input type="checkbox" name="q_required" value="0" checked style="accent-color:#192338"> Required</label>
               <button type="button" onclick="this.closest('.q-row').remove()" style="background:none;border:none;color:#EF4444;font-size:18px;cursor:pointer;margin-left:auto">&times;</button>
             </div>
           </div>
@@ -270,37 +270,37 @@
 <style>
 .col-check-row{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1.5px solid #E0E7FF;border-radius:14px;cursor:pointer;background:#fff;transition:all .15s;position:relative}
 .col-check-row input[type=checkbox]{position:absolute;opacity:0;width:0;height:0}
-.col-check-row:hover{border-color:#6366F1;background:#F5F3FF}
-.col-check-row:has(input:checked){border-color:#4F46E5;background:#EEF2FF}
+.col-check-row:hover{border-color:#192338;background:#fff1e5}
+.col-check-row:has(input:checked){border-color:#192338;background:#fff1e5}
 .col-check-info{flex:1}
 .col-check-name{font-size:14px;font-weight:700;color:#0F172A}
-.col-check-row:has(input:checked) .col-check-name{color:#4F46E5}
-.col-check-meta{font-size:11px;color:#64748B;margin-top:2px}
+.col-check-row:has(input:checked) .col-check-name{color:#192338}
+.col-check-meta{font-size:11px;color:#192338;margin-top:2px}
 .col-check-tick{width:24px;height:24px;border-radius:50%;border:2px solid #CBD5E1;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:transparent;flex-shrink:0;transition:all .15s}
-.col-check-row:has(input:checked) .col-check-tick{background:#4F46E5;border-color:#4F46E5;color:#fff}
+.col-check-row:has(input:checked) .col-check-tick{background:#192338;border-color:#192338;color:#fff}
 /* Google-Form doc cards */
 .gf-doc-card{display:flex;align-items:flex-start;gap:10px;background:#fff;border:1.5px solid #E0E7FF;border-radius:14px;padding:14px 14px;transition:border-color .15s,box-shadow .15s}
-.gf-doc-card:hover{border-color:#818CF8;box-shadow:0 2px 10px rgba(79,70,229,.08)}
+.gf-doc-card:hover{border-color:#192338;box-shadow:0 2px 10px rgba(79,70,229,.08)}
 .gf-doc-icon{font-size:1.3rem;margin-top:2px;flex-shrink:0}
 .gf-doc-left{display:flex;gap:10px;align-items:flex-start;flex:1;min-width:0}
 .gf-doc-fields{display:flex;flex-direction:column;gap:6px;flex:1;min-width:0}
 .gf-doc-title{border:none;border-bottom:1.5px solid #CBD5E1;border-radius:0;background:transparent;font-size:14px;font-weight:600;color:#0F172A;padding:4px 0;outline:none;width:100%}
-.gf-doc-title:focus{border-bottom-color:#4F46E5}
-.gf-doc-hint{border:none;border-bottom:1px dashed #CBD5E1;background:transparent;font-size:12px;color:#64748B;padding:3px 0;outline:none;width:100%}
-.gf-doc-hint:focus{border-bottom-color:#4F46E5}
+.gf-doc-title:focus{border-bottom-color:#192338}
+.gf-doc-hint{border:none;border-bottom:1px dashed #CBD5E1;background:transparent;font-size:12px;color:#192338;padding:3px 0;outline:none;width:100%}
+.gf-doc-hint:focus{border-bottom-color:#192338}
 .gf-doc-right{display:flex;align-items:center;gap:10px;flex-shrink:0}
 .gf-toggle-wrap{display:flex;align-items:center;gap:6px;cursor:pointer;user-select:none}
 .gf-toggle-input{position:absolute;opacity:0;width:0;height:0}
 .gf-toggle{width:36px;height:20px;background:#CBD5E1;border-radius:10px;position:relative;transition:background .2s;flex-shrink:0}
 .gf-toggle::after{content:'';position:absolute;top:3px;left:3px;width:14px;height:14px;background:#fff;border-radius:50%;transition:transform .2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
-.gf-toggle-input:checked + .gf-toggle{background:#4F46E5}
+.gf-toggle-input:checked + .gf-toggle{background:#192338}
 .gf-toggle-input:checked + .gf-toggle::after{transform:translateX(16px)}
-.gf-toggle-label{font-size:12px;font-weight:600;color:#64748B;white-space:nowrap}
-.gf-toggle-input:checked ~ .gf-toggle-label{color:#4F46E5}
+.gf-toggle-label{font-size:12px;font-weight:600;color:#192338;white-space:nowrap}
+.gf-toggle-input:checked ~ .gf-toggle-label{color:#192338}
 .gf-del-btn{background:none;border:none;font-size:1rem;cursor:pointer;opacity:.5;padding:4px;border-radius:6px;transition:opacity .15s,background .15s}
 .gf-del-btn:hover{opacity:1;background:#FEF2F2}
-.gf-add-btn{display:inline-flex;align-items:center;gap:8px;background:#F5F3FF;color:#4F46E5;border:1.5px dashed #A5B4FC;border-radius:10px;padding:9px 18px;font-size:13px;font-weight:700;cursor:pointer;transition:all .15s;width:100%;justify-content:center}
-.gf-add-btn:hover{background:#EEF2FF;border-color:#6366F1}
+.gf-add-btn{display:inline-flex;align-items:center;gap:8px;background:#fff1e5;color:#192338;border:1.5px dashed #A5B4FC;border-radius:10px;padding:9px 18px;font-size:13px;font-weight:700;cursor:pointer;transition:all .15s;width:100%;justify-content:center}
+.gf-add-btn:hover{background:#fff1e5;border-color:#192338}
 .gf-add-icon{font-size:1.1rem;font-weight:800;line-height:1}
 </style>
 <script>
@@ -337,7 +337,7 @@ function addQuestionRow(){
   d.innerHTML = '<input type="text" name="q_text" class="cp-input" placeholder="Question text">'
     +'<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">'
     +'<select name="q_type" class="cp-input" style="max-width:160px"><option value="yesno">Yes / No</option><option value="text">Short Text</option><option value="textarea">Long Text</option></select>'
-    +'<label style="display:flex;align-items:center;gap:6px;font-size:13px"><input type="checkbox" name="q_required" value="'+idx+'" checked style="accent-color:#4F46E5"> Required</label>'
+    +'<label style="display:flex;align-items:center;gap:6px;font-size:13px"><input type="checkbox" name="q_required" value="'+idx+'" checked style="accent-color:#192338"> Required</label>'
     +'<button type="button" onclick="this.closest(\'.q-row\').remove()" style="background:none;border:none;color:#EF4444;font-size:18px;cursor:pointer;margin-left:auto">&times;</button>'
     +'</div>';
   document.getElementById('questionList').appendChild(d);

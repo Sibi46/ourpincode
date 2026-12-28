@@ -2,28 +2,28 @@
 {% block title %}{{ activity.name }}{% endblock %}
 {% block content %}
 <div class="pcontent">
-  <div style="margin-bottom:14px"><a href="/portal/c/{{ activity.community.page_id }}/" style="font-size:12px;color:#1d4ed8;font-weight:700">← {{ activity.community.name }}</a></div>
+  <div style="margin-bottom:14px"><a href="/portal/c/{{ activity.community.page_id }}/" style="font-size:12px;color:#192338;font-weight:700">← {{ activity.community.name }}</a></div>
 
   <div class="pgrid">
     <div>
       <div class="pcard" style="margin-bottom:14px">
         <div class="pcard-body">
           <h1 style="font-size:20px;font-weight:900;color:#0f172a;margin-bottom:8px">{{ activity.name }}</h1>
-          <div style="display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:#64748b;margin-bottom:14px">
-            <span><i class="fas fa-calendar" style="color:#1d4ed8"></i> {{ activity.date|date:"d F Y" }}</span>
-            {% if activity.location %}<span><i class="fas fa-map-marker-alt" style="color:#f97316"></i> {{ activity.location }}</span>{% endif %}
+          <div style="display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:#192338;margin-bottom:14px">
+            <span><i class="fas fa-calendar" style="color:#192338"></i> {{ activity.date|date:"d F Y" }}</span>
+            {% if activity.location %}<span><i class="fas fa-map-marker-alt" style="color:#f2541b"></i> {{ activity.location }}</span>{% endif %}
             {% if activity.cause %}<span><i class="fas fa-heart" style="color:#ef4444"></i> {{ activity.cause.name }}</span>{% endif %}
           </div>
-          <p style="font-size:14px;color:#374151;line-height:1.7;margin-bottom:14px">{{ activity.description }}</p>
+          <p style="font-size:14px;color:#192338;line-height:1.7;margin-bottom:14px">{{ activity.description }}</p>
 
           <div class="p2col" style="gap:12px;margin-bottom:14px">
-            <div style="background:#eff6ff;border-radius:10px;padding:14px;text-align:center">
-              <div style="font-size:28px;font-weight:900;color:#1d4ed8">{{ activity.participant_count }}</div>
-              <div style="font-size:11px;color:#64748b;font-weight:600">Participants</div>
+            <div style="background:#fff1e5;border-radius:10px;padding:14px;text-align:center">
+              <div style="font-size:28px;font-weight:900;color:#192338">{{ activity.participant_count }}</div>
+              <div style="font-size:11px;color:#192338;font-weight:600">Participants</div>
             </div>
             <div style="background:#f0fdf4;border-radius:10px;padding:14px;text-align:center">
               <div style="font-size:28px;font-weight:900;color:#059669">{{ activity.volunteer_count }}</div>
-              <div style="font-size:11px;color:#64748b;font-weight:600">Volunteers</div>
+              <div style="font-size:11px;color:#192338;font-weight:600">Volunteers</div>
             </div>
           </div>
 
@@ -55,10 +55,10 @@
         <div class="pcard-head"><div class="pcard-title">Community</div></div>
         <div class="pcard-body">
           <a href="/portal/c/{{ activity.community.page_id }}/" style="display:flex;align-items:center;gap:10px;text-decoration:none">
-            <div style="width:40px;height:40px;border-radius:10px;background:#eff6ff;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:900;color:#1d4ed8">{{ activity.community.name|first }}</div>
+            <div style="width:40px;height:40px;border-radius:10px;background:#fff1e5;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:900;color:#192338">{{ activity.community.name|first }}</div>
             <div>
               <div style="font-size:13px;font-weight:800;color:#0f172a">{{ activity.community.name }}</div>
-              <div style="font-size:11px;color:#1d4ed8;font-family:monospace">{{ activity.community.page_id }}</div>
+              <div style="font-size:11px;color:#192338;font-family:monospace">{{ activity.community.page_id }}</div>
             </div>
           </a>
         </div>

@@ -1,7 +1,7 @@
 ﻿{% extends 'base.html' %}
 {% load static %}
 {% block title %}Chat with {{ other.get_full_name|default:other.username }} - OUR PINCODE{% endblock %}
-{% block extra_css %}<link rel="stylesheet" href="{% static 'css/chat.css' %}">{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/chat.css' %}?v=brand-2">{% endblock %}
 
 {% block content %}
 <div class="chat-layout">
@@ -9,7 +9,7 @@
   <!-- Left: conversation list sidebar -->
   <div class="chat-list-panel slim">
     <div class="chat-panel-header">
-      <a href="/chat/" style="color:#0a66c2;text-decoration:none;font-size:13px">
+      <a href="/chat/" style="color:#192338;text-decoration:none;font-size:13px">
         <i class="fas fa-arrow-left"></i> All chats
       </a>
     </div>

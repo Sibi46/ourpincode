@@ -1,13 +1,13 @@
 ﻿{% extends "admin_base.html" %}
 {% block title %}Manage Industries{% endblock %}
 {% block content %}
-<div class="ap-page-title"><i class="fas fa-industry" style="color:#e65100"></i> Manage Industries</div>
+<div class="ap-page-title"><i class="fas fa-industry" style="color:#f2541b"></i> Manage Industries</div>
 <div class="ap-page-subtitle">Configure which industries appear in job postings</div>
 
 <div class="ap-two-col">
   <div class="ap-card">
     <div class="ap-inline-form">
-      <h4><i class="fas fa-plus" style="color:#e65100"></i> Add Industry</h4>
+      <h4><i class="fas fa-plus" style="color:#f2541b"></i> Add Industry</h4>
       <form method="POST">
         {% csrf_token %}
         <input type="hidden" name="action" value="add">
@@ -41,10 +41,10 @@
       <tbody>
         {% for ind in industries %}
         <tr>
-          <td><i class="{{ ind.icon }}" style="font-size:18px;color:#e65100"></i></td>
+          <td><i class="{{ ind.icon }}" style="font-size:18px;color:#f2541b"></i></td>
           <td><strong>{{ ind.name }}</strong></td>
-          <td><span style="font-size:11px;color:{% if ind.collar == 'white' %}#0a66c2{% elif ind.collar == 'blue' %}#e65100{% else %}#6a1b9a{% endif %}">{{ ind.get_collar_display }}</span></td>
-          <td><a href="/super-admin/job-roles/{{ ind.pk }}/" style="color:#0a66c2;font-size:12px">{{ ind.role_count }} roles</a></td>
+          <td><span style="font-size:11px;color:{% if ind.collar == 'white' %}#192338{% elif ind.collar == 'blue' %}#f2541b{% else %}#192338{% endif %}">{{ ind.get_collar_display }}</span></td>
+          <td><a href="/super-admin/job-roles/{{ ind.pk }}/" style="color:#192338;font-size:12px">{{ ind.role_count }} roles</a></td>
           <td><span class="status-pill {% if ind.is_active %}pill-active{% else %}pill-inactive{% endif %}">{{ ind.is_active|yesno:"Active,Hidden" }}</span></td>
           <td>
             <form method="POST" style="display:inline">{% csrf_token %}

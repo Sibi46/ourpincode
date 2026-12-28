@@ -3,7 +3,7 @@
 
 {% block content %}
 <div class="ap-breadcrumb"><i class="fas fa-home"></i> Admin Panel › <a href="/admin-panel/users/">Users</a></div>
-<div class="ap-page-title"><i class="fas fa-users" style="color:#0a66c2"></i> All Users</div>
+<div class="ap-page-title"><i class="fas fa-users" style="color:#192338"></i> All Users</div>
 <div class="ap-page-subtitle">View all registered users — employers and job seekers</div>
 {% if pending_account_files %}<div class="ap-card" style="padding:16px;margin-bottom:16px"><p>{{ pending_account_files }} uploaded files from deleted accounts are waiting for cleanup.</p><form method="post" action="{% url 'super_admin_retry_delete_files' %}">{% csrf_token %}<button type="submit">Retry file cleanup</button></form></div>{% endif %}
 
@@ -24,7 +24,7 @@
     <h3>{{ jobseeker_count }}</h3>
     <p>Job Seekers</p>
   </div>
-  <div class="ap-stat" style="cursor:pointer;background:linear-gradient(135deg,#6d28d9,#7c3aed)" onclick="location.href='?type=admin'">
+  <div class="ap-stat" style="cursor:pointer;background:linear-gradient(135deg,#192338,#192338)" onclick="location.href='?type=admin'">
     <div class="ap-stat-icon"><i class="fas fa-shield-alt"></i></div>
     <h3 style="color:#fff">{{ admin_count }}</h3>
     <p style="color:#e9d5ff">Admins</p>
@@ -42,17 +42,17 @@
       <option value="jobseeker" {% if utype == 'jobseeker' %}selected{% endif %}>Job Seekers</option>
       <option value="admin" {% if utype == 'admin' %}selected{% endif %}>Admins</option>
     </select>
-    <button type="submit" style="padding:9px 20px;background:#0a66c2;color:#fff;border:none;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer"><i class="fas fa-search"></i> Search</button>
+    <button type="submit" style="padding:9px 20px;background:#192338;color:#fff;border:none;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer"><i class="fas fa-search"></i> Search</button>
     {% if search or utype %}<a href="/admin-panel/users/" style="padding:9px 16px;background:#f3f4f6;color:#555;border-radius:8px;font-size:13px;font-weight:600;text-decoration:none">Clear</a>{% endif %}
   </form>
 </div>
 
 <!-- Tab Pills -->
 <div style="display:flex;gap:8px;margin-bottom:16px">
-  <a href="?{% if search %}q={{ search }}&{% endif %}type=" style="padding:7px 18px;border-radius:20px;font-size:13px;font-weight:700;text-decoration:none;{% if not utype %}background:#0a66c2;color:#fff{% else %}background:#f3f4f6;color:#555{% endif %}">All ({{ total_count }})</a>
-  <a href="?{% if search %}q={{ search }}&{% endif %}type=employer" style="padding:7px 18px;border-radius:20px;font-size:13px;font-weight:700;text-decoration:none;{% if utype == 'employer' %}background:#0a66c2;color:#fff{% else %}background:#f3f4f6;color:#555{% endif %}"><i class="fas fa-briefcase"></i> Employers ({{ employer_count }})</a>
+  <a href="?{% if search %}q={{ search }}&{% endif %}type=" style="padding:7px 18px;border-radius:20px;font-size:13px;font-weight:700;text-decoration:none;{% if not utype %}background:#192338;color:#fff{% else %}background:#f3f4f6;color:#555{% endif %}">All ({{ total_count }})</a>
+  <a href="?{% if search %}q={{ search }}&{% endif %}type=employer" style="padding:7px 18px;border-radius:20px;font-size:13px;font-weight:700;text-decoration:none;{% if utype == 'employer' %}background:#192338;color:#fff{% else %}background:#f3f4f6;color:#555{% endif %}"><i class="fas fa-briefcase"></i> Employers ({{ employer_count }})</a>
   <a href="?{% if search %}q={{ search }}&{% endif %}type=jobseeker" style="padding:7px 18px;border-radius:20px;font-size:13px;font-weight:700;text-decoration:none;{% if utype == 'jobseeker' %}background:#f3a000;color:#fff{% else %}background:#f3f4f6;color:#555{% endif %}"><i class="fas fa-search"></i> Job Seekers ({{ jobseeker_count }})</a>
-  <a href="?{% if search %}q={{ search }}&{% endif %}type=admin" style="padding:7px 18px;border-radius:20px;font-size:13px;font-weight:700;text-decoration:none;{% if utype == 'admin' %}background:#6d28d9;color:#fff{% else %}background:#f3f4f6;color:#555{% endif %}"><i class="fas fa-shield-alt"></i> Admins ({{ admin_count }})</a>
+  <a href="?{% if search %}q={{ search }}&{% endif %}type=admin" style="padding:7px 18px;border-radius:20px;font-size:13px;font-weight:700;text-decoration:none;{% if utype == 'admin' %}background:#192338;color:#fff{% else %}background:#f3f4f6;color:#555{% endif %}"><i class="fas fa-shield-alt"></i> Admins ({{ admin_count }})</a>
 </div>
 
 <!-- Users Table -->
@@ -84,11 +84,11 @@
           </td>
           <td style="padding:12px 14px">
             {% if u.admin_role %}
-              <span style="background:#ede9fe;color:#6d28d9;padding:3px 10px;border-radius:12px;font-size:11px;font-weight:700">
+              <span style="background:#fff1e5;color:#192338;padding:3px 10px;border-radius:12px;font-size:11px;font-weight:700">
                 <i class="fas fa-shield-alt"></i> {{ u.get_admin_role_display }}
               </span>
             {% elif u.user_type in u.EMPLOYER_TYPES %}
-              <span style="background:#dbeafe;color:#1d4ed8;padding:3px 10px;border-radius:12px;font-size:11px;font-weight:700">
+              <span style="background:#dbeafe;color:#192338;padding:3px 10px;border-radius:12px;font-size:11px;font-weight:700">
                 <i class="fas fa-briefcase"></i> {{ u.get_user_type_display }}
               </span>
             {% else %}
@@ -97,13 +97,13 @@
               </span>
             {% endif %}
           </td>
-          <td style="padding:12px 14px;font-weight:600;color:#0a66c2">
-            {% if u.phone %}<a href="tel:{{ u.phone }}" style="color:#0a66c2;text-decoration:none">{{ u.phone }}</a>{% else %}<span style="color:#ccc">—</span>{% endif %}
+          <td style="padding:12px 14px;font-weight:600;color:#192338">
+            {% if u.phone %}<a href="tel:{{ u.phone }}" style="color:#192338;text-decoration:none">{{ u.phone }}</a>{% else %}<span style="color:#ccc">—</span>{% endif %}
           </td>
           <td style="padding:12px 14px;color:#555">{{ u.email|default:"—" }}</td>
           <td style="padding:12px 14px;color:#555">{{ u.city|default:"—" }}</td>
           <td style="padding:12px 14px">
-            {% if u.pincode %}<span style="background:#f0f6ff;color:#0a66c2;padding:3px 9px;border-radius:8px;font-size:12px;font-weight:700">{{ u.pincode }}</span>{% else %}<span style="color:#ccc">—</span>{% endif %}
+            {% if u.pincode %}<span style="background:#f0f6ff;color:#192338;padding:3px 9px;border-radius:8px;font-size:12px;font-weight:700">{{ u.pincode }}</span>{% else %}<span style="color:#ccc">—</span>{% endif %}
           </td>
           <td style="padding:12px 14px;color:#555">
             {% if u.user_type == 'company' and u.company %}{{ u.company.company_name }}

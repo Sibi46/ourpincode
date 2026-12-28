@@ -8,7 +8,7 @@
 
   <div class="stat-grid" style="margin-bottom:20px">
     <div class="stat-card"><div class="stat-num">{{ total }}</div><div class="stat-label">Total</div></div>
-    <div class="stat-card"><div class="stat-num" style="color:#f97316">{{ unverified }}</div><div class="stat-label">Pending</div></div>
+    <div class="stat-card"><div class="stat-num" style="color:#f2541b">{{ unverified }}</div><div class="stat-label">Pending</div></div>
     <div class="stat-card"><div class="stat-num" style="color:#059669">{{ verified }}</div><div class="stat-label">Approved</div></div>
     <div class="stat-card"><div class="stat-num" style="color:#dc2626">{{ rejected }}</div><div class="stat-label">Rejected</div></div>
   </div>
@@ -38,12 +38,12 @@
           <tr>
             <td>
               <div style="font-size:13px;font-weight:800;color:#0f172a">{{ c.name }}</div>
-              {% if c.category %}<div style="font-size:11px;color:#64748b">{{ c.category.name }}</div>{% endif %}
+              {% if c.category %}<div style="font-size:11px;color:#192338">{{ c.category.name }}</div>{% endif %}
             </td>
-            <td><span style="font-family:monospace;font-size:12px;font-weight:700;color:#1d4ed8">{{ c.page_id }}</span></td>
-            <td style="font-size:12px;color:#374151">{{ c.created_by.get_full_name }}</td>
-            <td style="font-size:12px;color:#64748b">{{ c.location }}, {{ c.pincode }}</td>
-            <td style="font-size:13px;font-weight:700;color:#1d4ed8;text-align:center">{{ c.member_count }}</td>
+            <td><span style="font-family:monospace;font-size:12px;font-weight:700;color:#192338">{{ c.page_id }}</span></td>
+            <td style="font-size:12px;color:#192338">{{ c.created_by.get_full_name }}</td>
+            <td style="font-size:12px;color:#192338">{{ c.location }}, {{ c.pincode }}</td>
+            <td style="font-size:13px;font-weight:700;color:#192338;text-align:center">{{ c.member_count }}</td>
             <td>
               {% if not c.is_active and not c.is_verified %}<span class="pbadge pbadge-red">Rejected</span>
               {% elif not c.is_active %}<span class="pbadge" style="background:#fee2e2;color:#7f1d1d">Suspended</span>

@@ -13,7 +13,7 @@
     <form method="post">
       {% csrf_token %}
       <div style="margin-bottom:14px">
-        <label style="font-size:13px;font-weight:700;color:#374151;display:block;margin-bottom:6px">Member *</label>
+        <label style="font-size:13px;font-weight:700;color:#192338;display:block;margin-bottom:6px">Member *</label>
         <select name="user_id" required style="width:100%;padding:10px 12px;border:1.5px solid #e5e7eb;border-radius:10px;font-size:13px;background:#f8fafc">
           <option value="">— Select Member —</option>
           {% for m in members %}
@@ -23,7 +23,7 @@
       </div>
 
       <div style="margin-bottom:14px">
-        <label style="font-size:13px;font-weight:700;color:#374151;display:block;margin-bottom:6px">Role *</label>
+        <label style="font-size:13px;font-weight:700;color:#192338;display:block;margin-bottom:6px">Role *</label>
         <select name="role" style="width:100%;padding:10px 12px;border:1.5px solid #e5e7eb;border-radius:10px;font-size:13px;background:#f8fafc">
           {% for val, lbl in roles %}
           <option value="{{ val }}">{{ lbl }}</option>
@@ -32,7 +32,7 @@
       </div>
 
       <div style="margin-bottom:14px">
-        <label style="font-size:13px;font-weight:700;color:#374151;display:block;margin-bottom:6px">Event <span style="font-weight:400;color:#94a3b8">optional</span></label>
+        <label style="font-size:13px;font-weight:700;color:#192338;display:block;margin-bottom:6px">Event <span style="font-weight:400;color:#94a3b8">optional</span></label>
         <select name="event_id" style="width:100%;padding:10px 12px;border:1.5px solid #e5e7eb;border-radius:10px;font-size:13px;background:#f8fafc">
           <option value="">— None —</option>
           {% for e in events %}
@@ -42,7 +42,7 @@
       </div>
 
       <div style="margin-bottom:14px">
-        <label style="font-size:13px;font-weight:700;color:#374151;display:block;margin-bottom:6px">Activity <span style="font-weight:400;color:#94a3b8">optional</span></label>
+        <label style="font-size:13px;font-weight:700;color:#192338;display:block;margin-bottom:6px">Activity <span style="font-weight:400;color:#94a3b8">optional</span></label>
         <select name="activity_id" style="width:100%;padding:10px 12px;border:1.5px solid #e5e7eb;border-radius:10px;font-size:13px;background:#f8fafc">
           <option value="">— None —</option>
           {% for a in activities %}
@@ -52,7 +52,7 @@
       </div>
 
       <div style="margin-bottom:14px">
-        <label style="font-size:13px;font-weight:700;color:#374151;display:block;margin-bottom:6px">Cause <span style="font-weight:400;color:#94a3b8">optional</span></label>
+        <label style="font-size:13px;font-weight:700;color:#192338;display:block;margin-bottom:6px">Cause <span style="font-weight:400;color:#94a3b8">optional</span></label>
         <select name="cause_id" style="width:100%;padding:10px 12px;border:1.5px solid #e5e7eb;border-radius:10px;font-size:13px;background:#f8fafc">
           <option value="">— None —</option>
           {% for c in causes %}
@@ -62,7 +62,7 @@
       </div>
 
       <div style="margin-bottom:20px">
-        <label style="font-size:13px;font-weight:700;color:#374151;display:block;margin-bottom:6px">Notes</label>
+        <label style="font-size:13px;font-weight:700;color:#192338;display:block;margin-bottom:6px">Notes</label>
         <textarea name="notes" rows="2" style="width:100%;padding:10px 12px;border:1.5px solid #e5e7eb;border-radius:10px;font-size:13px;resize:none;box-sizing:border-box" placeholder="Any notes about this participation…"></textarea>
       </div>
 

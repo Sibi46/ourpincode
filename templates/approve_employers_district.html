@@ -3,7 +3,7 @@
 
 {% block content %}
 <div class="ap-breadcrumb"><i class="fas fa-building"></i> District Admin / Employers</div>
-<div class="ap-page-title"><i class="fas fa-building" style="color:#0a66c2"></i> Employer Approvals</div>
+<div class="ap-page-title"><i class="fas fa-building" style="color:#192338"></i> Employer Approvals</div>
 <div class="ap-page-subtitle">Review and approve employer accounts in your district</div>
 
 {% if messages %}{% for msg in messages %}
@@ -29,7 +29,7 @@
               </div>
             </div>
           </td>
-          <td><span style="font-size:11px;font-weight:700;{% if emp.user_type == 'company' %}color:#0a66c2{% else %}color:#e65100{% endif %}">{{ emp.get_user_type_display }}</span></td>
+          <td><span style="font-size:11px;font-weight:700;{% if emp.user_type == 'company' %}color:#192338{% else %}color:#f2541b{% endif %}">{{ emp.get_user_type_display }}</span></td>
           <td>
             <div style="font-size:12px">
               <div><i class="fas fa-envelope" style="color:#888;width:14px"></i> {{ emp.email }}</div>

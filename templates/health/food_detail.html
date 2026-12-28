@@ -7,15 +7,15 @@
   .fd-hero img{width:100%;border-radius:14px;max-height:320px;object-fit:cover}
   .fd-hero .no-img{width:100%;height:250px;border-radius:14px;background:#dcfce7;display:flex;align-items:center;justify-content:center;font-size:5rem}
   .fd-info h1{font-size:1.6rem;margin:0 0 .25rem;color:#15803d}
-  .fd-info .sci-name{font-style:italic;color:#64748b;font-size:.9rem;margin-bottom:1rem}
-  .fd-fav{background:none;border:2px solid #e2e8f0;border-radius:999px;padding:.45rem 1rem;cursor:pointer;font-size:.9rem;color:#64748b;display:flex;align-items:center;gap:.4rem;margin-bottom:1.2rem}
+  .fd-info .sci-name{font-style:italic;color:#192338;font-size:.9rem;margin-bottom:1rem}
+  .fd-fav{background:none;border:2px solid #e2e8f0;border-radius:999px;padding:.45rem 1rem;cursor:pointer;font-size:.9rem;color:#192338;display:flex;align-items:center;gap:.4rem;margin-bottom:1.2rem}
   .fd-fav.active{border-color:#dc2626;color:#dc2626}
   .fd-section{margin-bottom:1.75rem}
   .fd-section h3{font-size:1rem;color:#16a34a;font-weight:700;margin-bottom:.75rem;display:flex;align-items:center;gap:.5rem}
   .nutrition-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:.6rem}
   .nut-cell{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:8px;padding:.6rem;text-align:center}
   .nut-cell .val{font-size:1.1rem;font-weight:700;color:#16a34a}
-  .nut-cell .lbl{font-size:.72rem;color:#475569;margin-top:.1rem}
+  .nut-cell .lbl{font-size:.72rem;color:#192338;margin-top:.1rem}
   .pill-green{display:inline-block;background:#dcfce7;color:#166534;border-radius:999px;padding:.25rem .7rem;font-size:.8rem;margin:.2rem}
   .pill-red{display:inline-block;background:#fee2e2;color:#991b1b;border-radius:999px;padding:.25rem .7rem;font-size:.8rem;margin:.2rem}
   .info-row{display:flex;gap:.75rem;flex-wrap:wrap;margin-bottom:1rem}
@@ -48,7 +48,7 @@
       </div>
 
       {% if food.description %}
-      <p style="color:#475569;line-height:1.6;font-size:.93rem">{{ food.description }}</p>
+      <p style="color:#192338;line-height:1.6;font-size:.93rem">{{ food.description }}</p>
       {% endif %}
     </div>
   </div>
@@ -77,7 +77,7 @@
     {% for cond in food.suitable_for.split|default:'' %}
     <span class="pill-green">{{ cond }}</span>
     {% endfor %}
-    <div style="margin-top:.5rem;color:#475569;font-size:.9rem">{{ food.suitable_for }}</div>
+    <div style="margin-top:.5rem;color:#192338;font-size:.9rem">{{ food.suitable_for }}</div>
   </div>
   {% endif %}
 
